@@ -1,5 +1,10 @@
 import mido
 import math
+import os
+import shutil
+import subprocess
+import wave
+import struct
 import numpy as np
 
 def note_name_to_number(name):
@@ -35,16 +40,49 @@ def get_scale_degree(pitch_class, root_note, scale_intervals):
          
     return 0.0 # Fallback
 
+# Mapeo unificado de modos griegos (intervalos acumulados desde la tónica en semitonos)
+MODE_INTERVALS = {
+    1: [0, 2, 4, 5, 7, 9, 11], # Jónico (Mayor)
+    2: [0, 2, 3, 5, 7, 9, 10], # Dórico
+    3: [0, 1, 3, 5, 7, 8, 10], # Frigio
+    4: [0, 2, 4, 6, 7, 9, 11], # Lidio
+    5: [0, 2, 4, 5, 7, 9, 10], # Mixolidio
+    6: [0, 2, 3, 5, 7, 8, 10], # Eólico (Menor Natural)
+    7: [0, 1, 3, 5, 6, 8, 10]  # Locrio
+}
+
+def resolve_scale_intervals(scale_type):
+    """Resuelve cualquier especificación de escala o modo a una lista de semitonos."""
+    if isinstance(scale_type, list):
+        return scale_type
+    if isinstance(scale_type, int) and scale_type in MODE_INTERVALS:
+        return MODE_INTERVALS[scale_type]
+    
+    st = str(scale_type).strip().lower()
+    if st in ['major', 'mayor', 'ionian', 'jónico', 'jonico', '1']:
+        return MODE_INTERVALS[1]
+    elif st in ['dorian', 'dórico', 'dorico', '2']:
+        return MODE_INTERVALS[2]
+    elif st in ['phrygian', 'frigio', '3']:
+        return MODE_INTERVALS[3]
+    elif st in ['lydian', 'lidio', '4']:
+        return MODE_INTERVALS[4]
+    elif st in ['mixolydian', 'mixolidio', '5']:
+        return MODE_INTERVALS[5]
+    elif st in ['minor', 'menor', 'aeolian', 'eólico', 'eolico', '6']:
+        return MODE_INTERVALS[6]
+    elif st in ['locrian', 'locrio', '7']:
+        return MODE_INTERVALS[7]
+    else:
+        # Fallback por defecto: Escala Mayor
+        return MODE_INTERVALS[1]
+
 def midi_to_matrix(midi_path, root_note_name='C', scale_type='major'):
     """
     Convierte un MIDI a la matriz numérica especificada.
     """
     mid = mido.MidiFile(midi_path)
-    
-    if scale_type == 'major':
-        scale_intervals = [0, 2, 4, 5, 7, 9, 11]
-    else:
-        raise ValueError(f"Tipo de escala '{scale_type}' no soportado.")
+    scale_intervals = resolve_scale_intervals(scale_type)
     
     root = note_name_to_number(root_note_name)
     
@@ -158,6 +196,220 @@ def matrix_to_midi(matrix, output_path='output.mid', start_note=60, bpm=120):
         
     mid.save(output_path)
     print(f"Archivo guardado: {output_path}")
+    return output_path
+
+# --- Síntesis y Reproducción de Audio ---
+_CURRENT_AUDIO_PROC = None
+
+def midi_pitch_to_freq(pitch):
+    """Convierte número de nota MIDI a frecuencia en Hertz."""
+    return 440.0 * (2.0 ** ((pitch - 69) / 12.0))
+
+def midi_file_to_wav(midi_path, wav_path=None, sample_rate=22050):
+    """
+    Sintetiza de forma directa y pura (sin depender de sintetizadores externos ni soundfonts)
+    cualquier archivo MIDI monofónico o polifónico a un archivo WAV de audio de alta fidelidad.
+    """
+    if wav_path is None:
+        src_dir = os.path.dirname(os.path.abspath(__file__))
+        wav_path = os.path.join(src_dir, "temp_reproduccion.wav")
+
+    mid = mido.MidiFile(midi_path)
+    ticks_per_beat = mid.ticks_per_beat or 480
+
+    # Determinar tempo (por defecto 120 bpm = 500,000 microsegundos por beat)
+    tempo = 500000
+    for track in mid.tracks:
+        for msg in track:
+            if msg.type == 'set_tempo':
+                tempo = msg.tempo
+                break
+
+    seconds_per_tick = (tempo / 1_000_000.0) / float(ticks_per_beat)
+
+    events = []
+    for track in mid.tracks:
+        cur_ticks = 0
+        for msg in track:
+            cur_ticks += msg.time
+            if msg.type in ['note_on', 'note_off']:
+                events.append((cur_ticks, msg))
+
+    events.sort(key=lambda x: x[0])
+
+    active_notes = {}
+    notes = []
+    for cur_ticks, msg in events:
+        if msg.type == 'note_on' and msg.velocity > 0:
+            active_notes[msg.note] = (cur_ticks, msg.velocity)
+        elif (msg.type == 'note_off') or (msg.type == 'note_on' and msg.velocity == 0):
+            if msg.note in active_notes:
+                start_tick, vel = active_notes.pop(msg.note)
+                dur_ticks = max(1, cur_ticks - start_tick)
+                notes.append({
+                    'pitch': msg.note,
+                    'start': start_tick,
+                    'duration': dur_ticks,
+                    'velocity': vel
+                })
+
+    if not notes:
+        audio_buffer = np.zeros(sample_rate // 2, dtype=np.float32)
+    else:
+        max_ticks = max(n['start'] + n['duration'] for n in notes)
+        total_samples = int((max_ticks * seconds_per_tick + 0.5) * sample_rate) + sample_rate // 2
+        audio_buffer = np.zeros(total_samples, dtype=np.float32)
+
+        for n in notes:
+            s_idx = int(n['start'] * seconds_per_tick * sample_rate)
+            d_samples = int(n['duration'] * seconds_per_tick * sample_rate)
+            if d_samples <= 0:
+                continue
+
+            t = np.arange(d_samples, dtype=np.float32) / sample_rate
+            freq = 440.0 * (2.0 ** ((n['pitch'] - 69) / 12.0))
+
+            # Timbre instrumental enriquecido: armónicos 1x, 2x y 3x
+            w = (
+                0.65 * np.sin(2.0 * np.pi * freq * t) +
+                0.25 * np.sin(4.0 * np.pi * freq * t) +
+                0.10 * np.sin(6.0 * np.pi * freq * t)
+            )
+
+            # Envolvente anti-clic con ataque y relajación suaves
+            env = np.ones(d_samples, dtype=np.float32)
+            att = min(int(0.005 * sample_rate), d_samples // 4)
+            if att > 0:
+                env[:att] = np.linspace(0.0, 1.0, att)
+            rel = min(int(0.015 * sample_rate), d_samples // 4)
+            if rel > 0:
+                env[-rel:] = np.linspace(1.0, 0.0, rel)
+
+            decay = np.linspace(1.0, 0.70, d_samples, dtype=np.float32)
+            vel_factor = max(0.2, min(1.0, n['velocity'] / 127.0))
+            sig = w * env * decay * vel_factor
+
+            end_idx = min(total_samples, s_idx + d_samples)
+            audio_buffer[s_idx:end_idx] += sig[:end_idx - s_idx]
+
+        max_val = np.max(np.abs(audio_buffer))
+        if max_val > 0:
+            audio_buffer = (audio_buffer / max_val) * 0.90
+
+    pcm = (audio_buffer * 32767.0).astype(np.int16)
+    with wave.open(wav_path, 'wb') as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sample_rate)
+        wf.writeframes(pcm.tobytes())
+
+    return wav_path
+
+def matrix_to_wav(matrix, wav_path='output.wav', bpm=120, start_note=60, sample_rate=22050):
+    """
+    Sintetiza la melodía de una matriz numérica directamente a un archivo WAV de audio.
+    Genera ondas suaves con envolvente ADSR corta para evitar chasquidos.
+    """
+    # 1 unidad de duración en la matriz = 1 semicorchea = 60 / (bpm * 4) segundos
+    seconds_per_unit = 60.0 / (bpm * 4.0)
+    current_pitch = start_note
+    all_frames = []
+
+    for row in matrix:
+        dur_units = max(0.1, float(row[1]))
+        duration_sec = dur_units * seconds_per_unit
+        
+        interval_tones = float(row[3])
+        semitones_delta = int(round(interval_tones * 2))
+        current_pitch += semitones_delta
+        pitch = max(21, min(108, int(current_pitch)))
+        
+        freq = midi_pitch_to_freq(pitch)
+        total_samples = int(sample_rate * duration_sec)
+        
+        # Envolvente: ataque 5ms, decaimiento exponencial suave
+        attack_samples = min(int(0.005 * sample_rate), total_samples // 4)
+        
+        for s in range(total_samples):
+            t = float(s) / sample_rate
+            # Envolvente
+            if s < attack_samples:
+                env = float(s) / max(1, attack_samples)
+            else:
+                # Decaimiento suave
+                rel = float(s - attack_samples) / max(1, total_samples - attack_samples)
+                env = max(0.05, (1.0 - 0.7 * rel))
+            
+            # Onda híbrida: fundamental + 2do armónico para timbre agradable de teclado/flauta
+            val1 = math.sin(2.0 * math.pi * freq * t)
+            val2 = 0.3 * math.sin(4.0 * math.pi * freq * t)
+            sample_val = int(32767.0 * 0.45 * env * (val1 + val2))
+            sample_val = max(-32767, min(32767, sample_val))
+            all_frames.append(struct.pack('<h', sample_val))
+
+    with wave.open(wav_path, 'wb') as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sample_rate)
+        wf.writeframes(b''.join(all_frames))
+        
+    return wav_path
+
+def play_audio(wav_or_midi_path):
+    """
+    Reproduce un archivo de audio (WAV o MIDI) en segundo plano.
+    Si se suministra un archivo MIDI (.mid o .midi), lo sintetiza al vuelo a WAV
+    garantizando reproducción auditiva inmediata en cualquier sistema Linux.
+    """
+    global _CURRENT_AUDIO_PROC
+    stop_audio()
+    
+    try:
+        if str(wav_or_midi_path).lower().endswith(('.mid', '.midi')):
+            src_dir = os.path.dirname(os.path.abspath(__file__))
+            temp_wav = os.path.join(src_dir, "temp_reproduccion.wav")
+            wav_path = midi_file_to_wav(wav_or_midi_path, temp_wav)
+        else:
+            wav_path = wav_or_midi_path
+
+        if not os.path.exists(wav_path):
+            print(f"Error: El archivo de audio '{wav_path}' no existe.")
+            return
+
+        cmd = None
+        if shutil.which('pw-play'):
+            cmd = ['pw-play', wav_path]
+        elif shutil.which('aplay'):
+            cmd = ['aplay', '-q', wav_path]
+        elif shutil.which('paplay'):
+            cmd = ['paplay', wav_path]
+        elif shutil.which('ffplay'):
+            cmd = ['ffplay', '-nodisp', '-autoexit', '-loglevel', 'quiet', wav_path]
+
+        if cmd:
+            _CURRENT_AUDIO_PROC = subprocess.Popen(
+                cmd,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL
+            )
+        else:
+            print("Aviso: No se encontró ningún reproductor compatible en el sistema (pw-play, aplay, paplay, ffplay).")
+    except Exception as e:
+        print(f"Error al reproducir audio: {e}")
+
+def stop_audio():
+    """Detiene cualquier reproducción activa de audio."""
+    global _CURRENT_AUDIO_PROC
+    if _CURRENT_AUDIO_PROC is not None:
+        try:
+            _CURRENT_AUDIO_PROC.terminate()
+            _CURRENT_AUDIO_PROC.wait(timeout=0.4)
+        except Exception:
+            try:
+                _CURRENT_AUDIO_PROC.kill()
+            except Exception:
+                pass
+        _CURRENT_AUDIO_PROC = None
 
 def create_test_midi(filename='test_output.mid'):
     """Crea un archivo MIDI simple: Escala de Do Mayor con una nota cromática."""

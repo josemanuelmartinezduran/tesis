@@ -1,0 +1,51 @@
+This is BibTeX, Version 0.99d (TeX Live 2025/dev/Debian)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: tesis.aux
+The style file: unsrt.bst
+Database file #1: capitulo1-3.bib
+Warning--can't use both volume and number fields in dong2018musegan
+Warning--empty publisher in molnar2020interpretable
+Warning--empty journal in papadopoulos1999ai
+Warning--empty journal in lippit2021computational
+You've used 117 entries,
+            1791 wiz_defined-function locations,
+            994 strings with 18097 characters,
+and the built_in function-call counts, 22275 in all, are:
+= -- 1975
+> -- 821
+< -- 10
++ -- 330
+- -- 213
+* -- 1131
+:= -- 3505
+add.period$ -- 354
+call.type$ -- 117
+change.case$ -- 74
+chr.to.int$ -- 0
+cite$ -- 121
+duplicate$ -- 1172
+empty$ -- 2466
+format.name$ -- 213
+if$ -- 5082
+int.to.chr$ -- 0
+int.to.str$ -- 117
+missing$ -- 146
+newline$ -- 588
+num.names$ -- 125
+pop$ -- 526
+preamble$ -- 1
+purify$ -- 0
+quote$ -- 0
+skip$ -- 417
+stack$ -- 0
+substring$ -- 1005
+swap$ -- 194
+text.length$ -- 10
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 0
+warning$ -- 4
+while$ -- 212
+width$ -- 120
+write$ -- 1226
+(There were 4 warnings)

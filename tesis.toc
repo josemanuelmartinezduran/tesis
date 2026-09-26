@@ -1,0 +1,120 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {chapter}{\numberline {1}Planteamiento del Problema}{14}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Definición del Problema}{14}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Preguntas de Investigación}{15}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}Pregunta General}{15}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2}Preguntas Específicas}{15}{subsection.1.2.2}%
+\contentsline {section}{\numberline {1.3}Propósito y Objetivos del Estudio}{16}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Justificación de la Investigación}{16}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Implicaciones y Delimitaciones}{17}{section.1.5}%
+\contentsline {chapter}{\numberline {2}Marco Teórico y Revisión de la Literatura}{19}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Fundamentos de la Música Simbólica y Teoría Musical}{19}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}La música como sistema de eventos discretos}{19}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Teoría de la Armonía Funcional, Contrapunto y Modos griegos}{24}{subsection.2.1.2}%
+\contentsline {subsubsection}{Armonía funcional}{25}{section*.4}%
+\contentsline {subsubsection}{Acordes con séptima}{26}{section*.5}%
+\contentsline {subsubsection}{Tensiones: 9, 11 y 13}{27}{section*.6}%
+\contentsline {subsubsection}{Contrapunto}{28}{section*.7}%
+\contentsline {subsubsection}{Modos griegos o modos eclesiásticos medievales}{30}{section*.8}%
+\contentsline {subsubsection}{Conclusión}{31}{section*.9}%
+\contentsline {subsection}{\numberline {2.1.3}Espacios geométricos musicales y conducción de voces}{31}{subsection.2.1.3}%
+\contentsline {section}{\numberline {2.2}Representación de Datos en IA Musical}{35}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Representaciones Absolutas vs. Relativas}{35}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}El concepto de Representación Matricial Relativa de Armonía Funcional}{38}{subsection.2.2.2}%
+\contentsline {section}{\numberline {2.3}Inteligencia artíficial para la generación musical}{42}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Redes neuronales como generadores musicales estocasticos}{42}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Árboles de Decisión como filtros de restricción armónica}{46}{subsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.3.3}Algoritmos Genéticos aplicados a las preferencias del usuario}{49}{subsection.2.3.3}%
+\contentsline {section}{\numberline {2.4}Estado de la generación musical}{53}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Modelos generativos contemporáneos}{53}{subsection.2.4.1}%
+\contentsline {chapter}{\numberline {3}Metodología}{57}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Enfoque de la Investigación}{57}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Tipo de estudio: Investigación y Desarrollo}{57}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Fases del desarrollo del sistema}{58}{subsection.3.1.2}%
+\contentsline {section}{\numberline {3.2}Formalización de la Representación Matricial Relativa}{59}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Abstracción de datos: Del evento absoluto al vector relativo}{60}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Algoritmo de mapeo de funciones armónicas y distancias interválicas}{61}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Normalización y preparación del dataset para el entrenamiento}{63}{subsection.3.2.3}%
+\contentsline {section}{\numberline {3.3}Diseño del Núcleo Generativo}{64}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Estructura e Implementación de la Red Neuronal Generativa}{65}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Arquitectura de la red neuronal}{66}{subsection.3.3.2}%
+\contentsline {subsection}{\numberline {3.3.3}Capas paramétricas enlazadas a genes}{67}{subsection.3.3.3}%
+\contentsline {subsection}{\numberline {3.3.4}Definición de la capa de salida}{68}{subsection.3.3.4}%
+\contentsline {section}{\numberline {3.4}Implementación de Filtros Deterministas}{68}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Codificación de tonalidades, modos e inducción de mutaciones}{70}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Lógica de poda y validación de secuencias candidatas}{74}{subsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.4.3}Interfaz de parametrización: Tonalidad y modo}{77}{subsection.3.4.3}%
+\contentsline {section}{\numberline {3.5}Optimización Evolutiva}{78}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}Definición del cromosoma}{79}{subsection.3.5.1}%
+\contentsline {subsection}{\numberline {3.5.2}Operadores genéticos: Cruce y mutación aplicados a la notación simbólica}{81}{subsection.3.5.2}%
+\contentsline {subsection}{\numberline {3.5.3}Interfaz de usuario para la selección de parámetros}{82}{subsection.3.5.3}%
+\contentsline {section}{\numberline {3.6}Integración de la Arquitectura y Workflow}{84}{section.3.6}%
+\contentsline {subsection}{\numberline {3.6.1}Comunicación entre módulos}{84}{subsection.3.6.1}%
+\contentsline {subsection}{\numberline {3.6.2}Pipeline de salida: Generación del archivo MIDI editable}{85}{subsection.3.6.2}%
+\contentsline {chapter}{\numberline {4}Resultados Experimentales y Análisis}{88}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Configuración Experimental y Entorno de Evaluación}{88}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Caracterización del corpus musical de prueba}{88}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}Entorno de ejecución: Plataforma de hardware, software y configuración de hiperparámetros}{90}{subsection.4.1.2}%
+\contentsline {subsection}{\numberline {4.1.3}Definición de escenarios de prueba y modelos de referencia}{93}{subsection.4.1.3}%
+\contentsline {subsection}{\numberline {4.1.4}Métricas objetivas de evaluación}{95}{subsection.4.1.4}%
+\contentsline {subsubsection}{1. Coherencia Tonal: Tasa de Notas No Diatónicas ($R_{\text {nondiat}}$)}{96}{section*.10}%
+\contentsline {subsubsection}{2. Coherencia Melódica: Ratio de Grado Conjunto y Control de Saltos}{96}{section*.11}%
+\contentsline {subsubsection}{3. Coherencia Rítmica: Detección de Patrones y Entropía Temporal}{97}{section*.12}%
+\contentsline {section}{\numberline {4.2}Evaluación de la Representación Matricial Relativa}{98}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Dinámica de convergencia y curvas de pérdida}{98}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Invariancia a la transposición y capacidad de generalización tonal}{101}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Eficiencia en la compresión del espacio de estados y consistencia interválica}{104}{subsection.4.2.3}%
+\contentsline {section}{\numberline {4.3}Desempeño y Validación de los Filtros Deterministas}{108}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Cuantificación y reducción de violaciones contrapuntísticas}{108}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Comparativa de pureza melódica: Secuencias crudas vs. filtradas}{111}{subsection.4.3.2}%
+\contentsline {subsubsection}{Preservación de la expresividad: Por qué el árbol de decisión no trivializa la melodía}{113}{section*.13}%
+\contentsline {subsection}{\numberline {4.3.3}Análisis de podas, sustituciones y preservación del contorno melódico}{115}{subsection.4.3.3}%
+\contentsline {subsubsection}{Contraste de los cuatro criterios antes y después de la poda}{117}{section*.14}%
+\contentsline {subsubsection}{Demostración empírica de no trivialización: Superación de modelos tradicionales y estocásticos}{118}{section*.15}%
+\contentsline {subsection}{\numberline {4.3.4}Comprobación del control de parametrización: Tonalidad, modo y métrica}{119}{subsection.4.3.4}%
+\contentsline {section}{\numberline {4.4}Análisis de la Optimización Genética Interactiva}{122}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Curvas de adaptación y evolución de funciones de adecuación basadas en preferencias del usuario}{122}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}Estudio de la deriva genética y diversidad fenotípica a través del historial de generaciones}{126}{subsection.4.4.2}%
+\contentsline {subsection}{\numberline {4.4.3}Impacto de las tasas de cruce y mutación sobre la coherencia y riqueza estética}{129}{subsection.4.4.3}%
+\contentsline {section}{\numberline {4.5}Rendimiento Computacional y Pipeline de Salida}{133}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}Tiempos de ejecución y latencia por fase (Preprocesamiento, Inferencia, Filtrado y Síntesis)}{133}{subsection.4.5.1}%
+\contentsline {subsubsection}{Escenario A: Crecimiento ante el incremento de datos de entrada ($N_{\text {in}}$)}{134}{section*.16}%
+\contentsline {subsubsection}{Escenario B: Crecimiento ante el incremento del tamaño de la salida ($N_{\text {out}}$)}{135}{section*.17}%
+\contentsline {subsubsection}{Crecimiento Computacional del Algoritmo Genético ($T_{\text {ga}}$)}{137}{section*.18}%
+\contentsline {subsection}{\numberline {4.5.2}Integridad y fidelidad del pipeline de exportación a formato estándar MIDI}{140}{subsection.4.5.2}%
+\contentsline {subsubsection}{Conformidad binaria y auditoría de eventos de canal}{141}{section*.19}%
+\contentsline {subsubsection}{Validación en software de notación: Importación en MuseScore}{143}{section*.20}%
+\contentsline {subsubsection}{Validación en hardware de síntesis acústica: Arturia AstroLab 37}{144}{section*.21}%
+\contentsline {subsection}{\numberline {4.5.3}Evaluación de compatibilidad y editabilidad en Estaciones de Trabajo de Audio Digital}{146}{subsection.4.5.3}%
+\contentsline {section}{\numberline {4.6}Análisis Comparativo Integral}{146}{section.4.6}%
+\contentsline {subsection}{\numberline {4.6.1}Comparación frente a arquitecturas generativas puramente estocásticas}{146}{subsection.4.6.1}%
+\contentsline {subsection}{\numberline {4.6.2}Balance entre determinismo teórico y creatividad generativa}{146}{subsection.4.6.2}%
+\contentsline {section}{\numberline {4.7}Discusión de Resultados}{146}{section.4.7}%
+\contentsline {subsection}{\numberline {4.7.1}Contraste de hallazgos empíricos respecto a las preguntas e hipótesis de investigación}{146}{subsection.4.7.1}%
+\contentsline {subsection}{\numberline {4.7.2}Análisis crítico de ventajas y limitaciones observadas en la implementación física}{146}{subsection.4.7.2}%
+\contentsline {chapter}{\numberline {5}Conclusiones, Recomendaciones y Trabajo Futuro}{147}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Conclusiones Generales}{148}{section.5.1}%
+\contentsline {subsection}{\numberline {5.1.1}Respuestas formales a las preguntas de investigación}{148}{subsection.5.1.1}%
+\contentsline {subsection}{\numberline {5.1.2}Síntesis de hallazgos del paradigma híbrido neuro-simbólico y evolutivo}{148}{subsection.5.1.2}%
+\contentsline {subsection}{\numberline {5.1.3}Impacto de la parametrización determinista frente a modelos de "caja negra"}{148}{subsection.5.1.3}%
+\contentsline {section}{\numberline {5.2}Comprobación de Objetivos e Hipótesis}{148}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Evaluación del cumplimiento del objetivo general y los objetivos específicos}{148}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Contraste y validación de la hipótesis de investigación}{148}{subsection.5.2.2}%
+\contentsline {section}{\numberline {5.3}Principales Contribuciones Científicas y Tecnológicas}{148}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Formalización de la Representación Matricial Relativa como estructura de datos musical}{148}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Arquitectura desacoplada de poda y corrección contrapuntística en tiempo de inferencia}{148}{subsection.5.3.2}%
+\contentsline {subsection}{\numberline {5.3.3}Mecanismo de optimización interactiva de hiperparámetros y pesos mediante algoritmos genéticos}{148}{subsection.5.3.3}%
+\contentsline {subsection}{\numberline {5.3.4}Publicación del artefacto de software y reproducibilidad del pipeline simbólico}{148}{subsection.5.3.4}%
+\contentsline {section}{\numberline {5.4}Limitaciones del Estudio}{148}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Delimitación a líneas melódicas monofónicas}{148}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Dependencia del juicio subjetivo humano y sesgo de fatiga en el algoritmo genético interactivo}{148}{subsection.5.4.2}%
+\contentsline {subsection}{\numberline {5.4.3}Complejidad en la resolución exhaustiva de especies contrapuntísticas polifónicas}{148}{subsection.5.4.3}%
+\contentsline {section}{\numberline {5.5}Recomendaciones}{148}{section.5.5}%
+\contentsline {subsection}{\numberline {5.5.1}Pautas metodológicas para el diseño de interfaces creativas asistidas por IA}{148}{subsection.5.5.1}%
+\contentsline {subsection}{\numberline {5.5.2}Recomendaciones para la industria de desarrollo de software musical y educación compositiva}{148}{subsection.5.5.2}%
+\contentsline {subsection}{\numberline {5.5.3}Consideraciones éticas y de autoría en la co-creación algorítmica}{148}{subsection.5.5.3}%
+\contentsline {section}{\numberline {5.6}Líneas de Trabajo Futuro}{148}{section.5.6}%
+\contentsline {subsection}{\numberline {5.6.1}Extensión de la arquitectura hacia contrapunto polifónico y orquestación multi-instrumental}{148}{subsection.5.6.1}%
+\contentsline {subsection}{\numberline {5.6.2}Incorporación de arquitecturas basadas en Transformers con capas de atención matricial relativa}{148}{subsection.5.6.2}%
+\contentsline {subsection}{\numberline {5.6.3}Implementación de plugins en tiempo real para integración con DAWs}{148}{subsection.5.6.3}%
+\contentsline {subsection}{\numberline {5.6.4}Modelado dinámico de expresividad acústica}{148}{subsection.5.6.4}%

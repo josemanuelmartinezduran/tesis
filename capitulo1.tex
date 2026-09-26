@@ -1,0 +1,47 @@
+\chapter{Planteamiento del Problema}
+
+\section{Definición del Problema}
+En los últimos años, los Modelos de Lenguaje de Gran Escala (LLM, por sus siglas en inglés) han transformado radicalmente el panorama de la Inteligencia Artificial, democratizando la creación de contenido en diversos dominios \cite{sengar2025}. En el ámbito musical, esta tendencia ha dado lugar a plataformas que generan composiciones completas a partir de descripciones textuales, tales como Suno o Udio, e incluso modelos capaces de transformar tarareos informales en arreglos instrumentales complejos o sintetizar voces que interpretan letras específicas con un realismo sorprendente \cite{wei2024}. No obstante, a pesar de su impacto mediático y su utilidad en la industria publicitaria y de contenidos rápidos, la mayoría de estos sistemas se centran en la producción de audio final (forma de onda), omitiendo la generación de notación musical simbólica editable. Esta carencia limita su uso en la composición profesional, donde la precisión técnica y la posibilidad de refinamiento mediante partituras son fundamentales \cite{batlle2024}.
+
+Los modelos actuales de Inteligencia Artificial Generativa Musical, predominantemente basados en el procesamiento de señales de audio o modelos de lenguaje secuenciales, presentan limitaciones significativas para su integración en flujos de trabajo de composición profesional. Estos sistemas operan frecuentemente como "cajas negras" que impiden la parametrización explícita de variables estructurales críticas, tales como tonalidad, métrica, modo y función armónica \cite{fernandez2023}.
+
+Adicionalmente, la salida de estos modelos suele ser en formato de onda de audio, lo que obstaculiza su edición y requiere procesos complejos de transcripción para su uso instrumental. Desde la perspectiva del entrenamiento, las representaciones de datos utilizadas (formas de onda o secuencias planas de notas) no capturan la semántica profunda de la música, ignorando las reglas de la armonía funcional y el contrapunto inherentes al razonamiento de un compositor humano \cite{kaliakatsos20}.
+
+\section{Preguntas de Investigación}
+
+\subsection{Pregunta General}
+¿En qué medida una arquitectura híbrida de aprendizaje automático, entrenada mediante un sistema de representación matricial relativa de armonía funcional, permite la generación de composiciones musicales paramétricas y estructuralmente coherentes?
+
+\subsection{Preguntas Específicas}
+\begin{itemize}
+    \item ¿Cómo mejora la representación matricial relativa la capacidad del modelo para aprender y replicar funciones armónicas y contrapuntísticas en comparación con representaciones absolutas lineales?
+    \item ¿De qué manera la integración de árboles de decisión y algoritmos genéticos permite controlar eficazmente los parámetros de composición (tonalidad, modo, métrica) sobre la salida generativa?
+    \item ¿Cómo afecta la imposición de restricciones estrictas (reglas de armonía) mediante árboles de decisión a la creatividad o varianza de las melodías generadas por el algoritmo genético?
+\end{itemize}
+
+\section{Propósito y Objetivos del Estudio}
+El propósito fundamental de esta investigación es cerrar la brecha entre la generación estocástica de audio y la composición técnica profesional. El objetivo general busca desarrollar y validar una arquitectura híbrida de inteligencia artificial que, mediante el uso de representaciones matriciales relativas, garantice la generación de música simbólica estructuralmente coherente y teóricamente correcta, enfocada en un usuario compositor musical.
+
+Para alcanzar esto, los objetivos específicos se centran en tres etapas críticas: 
+\begin{enumerate}
+\item Formalizar matemáticamente el algoritmo de conversión matricial, asegurando que la jerarquía armónica sea capturada fielmente.
+
+\item Implementar un sistema modular que integre redes neuronales para la creatividad melódica con árboles de decisión para el rigor técnico y algoritmos genéticos para la evolución estilística.
+
+\item Realización de un análisis comparativo exhaustivo que contraste la salida del sistema propuesto frente a modelos tradicionales, evaluando la reducción de errores armónicos.
+\end{enumerate}
+
+\section{Justificación de la Investigación}
+La relevancia de este estudio se sustenta en la transición necesaria de la inteligencia artificial como una herramienta de generación cerrada hacia un asistente creativo transparente y controlable. Actualmente, la industria musical demanda soluciones que no solo produzcan resultados estéticamente agradables, sino que respeten las leyes de la armonía funcional y el contrapunto, permitiendo a los compositores interactuar con el modelo en un nivel semántico profundo. Esta investigación aborda la problemática de la "caja negra" en los modelos generativos mediante una arquitectura híbrida que combina la potencia probabilística de las redes neuronales con la precisión lógica de los sistemas basados en reglas y la optimización de los algoritmos evolutivos.
+
+Al introducir la representación matricial relativa, se proporciona un marco de datos que entiende la música como un sistema de sintaxis lógica y no solo como una sucesión estadística de notas. Esto no solo posee un valor científico al proponer nuevas estructuras de datos para el aprendizaje profundo en contextos artísticos, sino que también ofrece una utilidad práctica inmediata: la capacidad de generar archivos MIDI editables que cumplen con estándares académicos rigorosos. Esto facilita el flujo de trabajo en estudios de grabación, orquestación cinematográfica y desarrollo de videojuegos, donde la coherencia estructural es innegociable y la IA debe actuar como un colaborador competente y no como un generador aleatorio.
+
+\section{Implicaciones y Delimitaciones}
+\begin{itemize}
+    \item \textbf{Diseño e Implementación de la Arquitectura Híbrida:} La investigación abarca el diseño, desarrollo y validación técnica de un sistema de software que integra algoritmos genéticos para la selección del estilo predilecto, árboles de decisión para la imposición de reglas estrictas de armonía y contrapunto, y redes neuronales para la generación de material melódico alternativo.
+    \item \textbf{Validación de la Representación Matricial Relativa:} El estudio se centra en la propuesta de un nuevo algoritmo de representación basado en matrices relativas. Se evaluará su efectividad comparativa frente a representaciones lineales en términos de retención de contexto armónico.
+    \item \textbf{Generación Simbólica y Parametrización:} El sistema se limita a la generación de salidas MIDI, permitiendo la manipulación de variables como tonalidad, modo y métrica.
+    \item \textbf{Dominio de la Armonía:} La evaluación de coherencia se circunscribe a la armonía funcional occidental y el contrapunto estricto. Se evaluará la capacidad para evitar errores técnicos como quintas paralelas o resoluciones incorrectas de tritonos.
+    \item \textbf{Exclusiones:} No se contemplan métricas estéticas subjetivas ni la generación automática de partituras visuales a partir del MIDI.
+\end{itemize}
+
