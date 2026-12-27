@@ -1,24 +1,25 @@
+"""
+Módulo de Optimización Evolutiva (Algoritmo Genético Interactivo)
+Tesis Doctoral - IA Generativa Paramétrica para Composición Musical
+Autor: José Manuel Martínez Durán
+
+Este módulo implementa:
+1. Población de cromosomas melódicos matriciales (matrices de 4 columnas).
+2. Operadores genéticos de cruce (crossover) y mutación localizada con coherencia tonal.
+3. Respaldo histórico de generaciones en 'matrices_entrada/historial/'.
+4. Integración con la neuroevolución de capas de red (optimizador_arquitectura.py).
+"""
+
 import os
 import shutil
 from datetime import datetime
 import numpy as np
 import procesador_midi as midi_processor
+import optimizador_arquitectura
 
-# Definición de rutas
 SRC_DIR = os.path.dirname(os.path.abspath(__file__))
 INPUT_DIR = os.path.join(SRC_DIR, 'matrices_entrada')
 HISTORY_DIR = os.path.join(INPUT_DIR, 'historial')
-
-# Intervalos de Modos Griegos
-MODE_INTERVALS = {
-    1: [0, 2, 4, 5, 7, 9, 11], # Jónico (Mayor)
-    2: [0, 2, 3, 5, 7, 9, 10], # Dórico
-    3: [0, 1, 3, 5, 7, 8, 10], # Frigio
-    4: [0, 2, 4, 6, 7, 9, 11], # Lidio
-    5: [0, 2, 4, 5, 7, 9, 10], # Mixolidio
-    6: [0, 2, 3, 5, 7, 8, 10], # Eólico (Menor Natural)
-    7: [0, 1, 3, 5, 6, 8, 10]  # Locrio
-}
 
 # Nombres de notas para mapeo de tónica
 TONIC_NAMES = {
@@ -72,7 +73,6 @@ def generate_random_individual(length, root_note, scale_intervals, start_note=60
         
         # Intervalo respecto al anterior (intentando mantener saltos suaves)
         test_pitch = pitch_class + 12 * (last_pitch // 12)
-        # Clampear para evitar registros demasiado lejanos
         if abs(test_pitch - last_pitch) > 6:
             test_pitch = test_pitch - 12 if test_pitch > last_pitch else test_pitch + 12
         interval = (test_pitch - last_pitch) / 2.0
@@ -137,10 +137,49 @@ def get_melody_string(matrix, root_note, scale_intervals):
     notes_names = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B']
     melody = []
     for row in matrix:
-        pc = int(round(row[0]))
+        pc = int(round(row[0])) % 12
         dur = row[1]
-        melody.append(f"{notes_names[pc]}({dur})")
+        melody.append(f"{notes_names[pc]}({dur:g})")
     return " -> ".join(melody[:6]) + ("..." if len(matrix) > 6 else "")
+
+def evolve_melodic_population(selected_parents, tonic=1, greek_mode=2, pop_size=10, prob_mut=0.15):
+    """
+    Evoluciona la población de matrices melódicas a partir de los padres seleccionados.
+    Aplica cruce (crossover) y mutación localizada con coherencia tonal.
+    """
+    root_note = (tonic - 1) % 12
+    scale_intervals = midi_processor.resolve_scale_intervals(greek_mode)
+    
+    if len(selected_parents) == 0:
+        return []
+        
+    os.makedirs(INPUT_DIR, exist_ok=True)
+    os.makedirs(HISTORY_DIR, exist_ok=True)
+    
+    # Backup de generación
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    gen_history_dir = os.path.join(HISTORY_DIR, f"generacion_{timestamp}")
+    os.makedirs(gen_history_dir, exist_ok=True)
+    
+    files = [f for f in os.listdir(INPUT_DIR) if f.startswith('individuo_') and f.endswith('.txt')]
+    for fname in files:
+        src_f = os.path.join(INPUT_DIR, fname)
+        dst_f = os.path.join(gen_history_dir, fname)
+        if os.path.exists(src_f):
+            shutil.copy(src_f, dst_f)
+            
+    # Generar descendientes
+    new_population = []
+    for idx in range(1, pop_size + 1):
+        parent_a = selected_parents[np.random.randint(0, len(selected_parents))]
+        parent_b = selected_parents[np.random.randint(0, len(selected_parents))]
+        
+        child = crossover(parent_a, parent_b)
+        child_mutated = mutate_melody(child, root_note, scale_intervals, prob_mut=prob_mut)
+        new_population.append(child_mutated)
+        save_matrix_to_file(child_mutated, os.path.join(INPUT_DIR, f'individuo_{idx}.txt'))
+        
+    return new_population
 
 def main():
     print("=" * 60)
@@ -162,7 +201,7 @@ def main():
         greek_mode = 2
         
     root_note = (tonic - 1) % 12
-    scale_intervals = MODE_INTERVALS.get(greek_mode, [0, 2, 4, 5, 7, 9, 11])
+    scale_intervals = midi_processor.resolve_scale_intervals(greek_mode)
     
     # Inicializar población si la carpeta está vacía
     files = [f for f in os.listdir(INPUT_DIR) if f.startswith('individuo_') and f.endswith('.txt')]
@@ -197,35 +236,29 @@ def main():
         print("No seleccionaste ningún individuo o la entrada fue inválida. Usando todos los individuos como padres.")
         selected_parents = [p[1] for p in population]
         
-    # Guardar historial (hacer backup de la generación anterior)
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    gen_history_dir = os.path.join(HISTORY_DIR, f"generacion_{timestamp}")
-    os.makedirs(gen_history_dir, exist_ok=True)
-    for filename, _ in population:
-        shutil.copy(os.path.join(INPUT_DIR, filename), os.path.join(gen_history_dir, filename))
-    print(f"\nHistorial guardado en: matrices_entrada/historial/generacion_{timestamp}")
-    
-    # Generar 10 nuevos individuos (Cruce y Mutación)
+    # Evolucionar población melódica
     print("\nGenerando nueva generación (10 nuevos individuos)...")
-    new_population = []
-    for idx in range(1, 11):
-        # Selección de padres aleatorios del grupo seleccionado
-        parent_a = selected_parents[np.random.randint(0, len(selected_parents))]
-        parent_b = selected_parents[np.random.randint(0, len(selected_parents))]
-        
-        # Cruce
-        child = crossover(parent_a, parent_b)
-        
-        # Mutación
-        child_mutated = mutate_melody(child, root_note, scale_intervals, prob_mut=0.15)
-        
-        new_population.append(child_mutated)
-        
-        # Guardar en archivo reemplazando los individuos actuales
-        save_matrix_to_file(child_mutated, os.path.join(INPUT_DIR, f'individuo_{idx}.txt'))
-        
-    print("\n¡Listo! Se ha creado la nueva generación de 10 individuos en la carpeta 'matrices_entrada'.")
-    print("Puedes volver a ejecutar este script para seguir evolucionando tus melodías.")
+    new_population = evolve_melodic_population(selected_parents, tonic=tonic, greek_mode=greek_mode)
+    print(f"\n¡Listo! Se ha creado la nueva generación de {len(new_population)} individuos en 'matrices_entrada'.")
+    
+    # Opción de Neuroevolución (mutar capas de red basadas en la melodía favorita)
+    try:
+        opt_net = input("\n¿Deseas ejecutar el Algoritmo Genético en las CAPAS de la Red Neuronal con tu melodía favorita? (s/n) [Por defecto: s]: ").strip().lower()
+        if opt_net in ['', 's', 'si', 'y', 'yes']:
+            preferred_melody = selected_parents[0]
+            print("\nIniciando optimización evolutiva de capas neuronales (Neuroevolución)...")
+            optimizador_arquitectura.run_neuroevolution(
+                preferred_melody,
+                tonic=tonic,
+                greek_mode=greek_mode,
+                pop_size=6,
+                generations=3,
+                callback=print
+            )
+    except Exception as e:
+        print(f"Aviso en optimización de arquitectura: {e}")
+
+    print("\nPuedes volver a ejecutar este script o abrir la interfaz gráfica con: python3 src/interfaz_grafica.py")
 
 if __name__ == "__main__":
     main()

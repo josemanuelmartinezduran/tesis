@@ -1,0 +1,36 @@
+Capítulo 4: Resultados Experimentales y Análisis
+
+4.1 Configuración Experimental y Entorno de Evaluación
+    4.1.1 Caracterización del corpus musical de prueba: Selección de obras para instrumentos solistas
+    4.1.2 Entorno de ejecución: Plataforma de hardware, software y configuración de hiperparámetros
+    4.1.3 Definición de escenarios de prueba y modelos de referencia (Línea base vs. Arquitectura híbrida)
+    4.1.4 Métricas objetivas de evaluación (Tasa de error armónico, entropía melódica y convergencia)
+
+4.2 Evaluación de la Representación Matricial Relativa
+    4.2.1 Dinámica de convergencia y curvas de pérdida (Representación relativa vs. Representación absoluta)
+    4.2.2 Invariancia a la transposición y capacidad de generalización tonal
+    4.2.3 Eficiencia en la compresión del espacio de estados y consistencia interválica
+
+4.3 Desempeño y Validación de los Filtros Deterministas
+    4.3.1 Cuantificación y reducción de violaciones contrapuntísticas (1ra a 4ta especie)
+    4.3.2 Comparativa de pureza melódica: Secuencias crudas (red neuronal) vs. Secuencias filtradas (árboles de decisión)
+    4.3.3 Análisis de podas, sustituciones y preservación del contorno melódico
+    4.3.4 Comprobación del control de parametrización: Tonalidad, modo y métrica
+
+4.4 Análisis de la Optimización Genética Interactiva
+    4.4.1 Curvas de adaptación y evolución de funciones de adecuación basadas en preferencias del usuario
+    4.4.2 Estudio de la deriva genética y diversidad fenotípica a través del historial de generaciones
+    4.4.3 Impacto de las tasas de cruce y mutación sobre la coherencia y riqueza estética
+
+4.5 Rendimiento Computacional y Pipeline de Salida
+    4.5.1 Tiempos de ejecución y latencia por fase (Preprocesamiento, Inferencia, Filtrado y Síntesis)
+    4.5.2 Integridad y fidelidad del pipeline de exportación a formato estándar MIDI
+    4.5.3 Evaluación de compatibilidad y editabilidad en Estaciones de Trabajo de Audio Digital (DAW)
+
+4.6 Análisis Comparativo Integral
+    4.6.1 Comparación frente a arquitecturas generativas puramente estocásticas ("Cajas Negras")
+    4.6.2 Balance entre determinismo teórico (rigor formal) y creatividad generativa (variabilidad)
+
+4.7 Discusión de Resultados
+    4.7.1 Contraste de hallazgos empíricos respecto a las preguntas e hipótesis de investigación
+    4.7.2 Análisis crítico de ventajas y limitaciones observadas en la implementación física
