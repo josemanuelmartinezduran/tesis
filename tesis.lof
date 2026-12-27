@@ -1,43 +1,25 @@
 \babel@toc {spanish}{}\relax 
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {2.1}{\ignorespaces Patrón de tonos (T) y semitonos (S) de la escala mayor diatónica}}{22}{figure.2.1}%
-\contentsline {figure}{\numberline {2.2}{\ignorespaces Escala de Do mayor \cite {krumhansl1982spatiotemporal}}}{22}{figure.2.2}%
-\contentsline {figure}{\numberline {2.3}{\ignorespaces Teclado con escala de Do Mayor \cite {sudnow2001ways}}}{23}{figure.2.3}%
-\contentsline {figure}{\numberline {2.4}{\ignorespaces Triada de Do mayor}}{23}{figure.2.4}%
-\contentsline {figure}{\numberline {2.5}{\ignorespaces Contruccion de la triada mayor y menor \cite {schoenberg1978}}}{24}{figure.2.5}%
-\contentsline {figure}{\numberline {2.6}{\ignorespaces Relaciones armónicas y círculo de quintas \cite {chew2014mathematical}}}{24}{figure.2.6}%
-\contentsline {figure}{\numberline {2.7}{\ignorespaces Grados de la escala mayor \cite {aldwell2018harmony}}}{26}{figure.2.7}%
-\contentsline {figure}{\numberline {2.8}{\ignorespaces Acordes diatonicos de la escala de do mayor}}{26}{figure.2.8}%
-\contentsline {figure}{\numberline {2.9}{\ignorespaces Acordes clasificados por su función armónica \cite {harrison1994harmonic}}}{27}{figure.2.9}%
-\contentsline {figure}{\numberline {2.10}{\ignorespaces Progresión armonica funcional \cite {rohrmeier2011generative}}}{27}{figure.2.10}%
-\contentsline {figure}{\numberline {2.11}{\ignorespaces Acordes de diatónicos de septima \cite {levine2011jazz}}}{28}{figure.2.11}%
-\contentsline {figure}{\numberline {2.12}{\ignorespaces Acordes diatonicos de septima en la escala de do mayor}}{28}{figure.2.12}%
-\contentsline {figure}{\numberline {2.13}{\ignorespaces Equivalencias de tensiones \cite {russell2001lydian}}}{29}{figure.2.13}%
-\contentsline {figure}{\numberline {2.14}{\ignorespaces Patrón de tensiones del acorde de do mayor}}{29}{figure.2.14}%
-\contentsline {figure}{\numberline {2.15}{\ignorespaces Ejemplo de contrapunto de primera especie}}{30}{figure.2.15}%
-\contentsline {figure}{\numberline {2.16}{\ignorespaces Modos griegos o modos eclesiásticos medievales}}{31}{figure.2.16}%
-\contentsline {figure}{\numberline {2.17}{\ignorespaces Representación de acordes como puntos}}{33}{figure.2.17}%
-\contentsline {figure}{\numberline {2.18}{\ignorespaces Red de tonos o Tonnetz \cite {catanzaro2011topological}}}{35}{figure.2.18}%
-\contentsline {figure}{\numberline {2.19}{\ignorespaces Interfaz de piano roll \cite {dong2018musegan}}}{37}{figure.2.19}%
-\contentsline {figure}{\numberline {2.20}{\ignorespaces Representación absoluta}}{37}{figure.2.20}%
-\contentsline {figure}{\numberline {2.21}{\ignorespaces Ejemplo de representación absoluta}}{38}{figure.2.21}%
-\contentsline {figure}{\numberline {2.22}{\ignorespaces Ejemplo de representación relativa}}{38}{figure.2.22}%
-\contentsline {figure}{\numberline {2.23}{\ignorespaces Progresión absoluta}}{40}{figure.2.23}%
-\contentsline {figure}{\numberline {2.24}{\ignorespaces Progresión absoluta en re mayor}}{40}{figure.2.24}%
-\contentsline {figure}{\numberline {2.25}{\ignorespaces Representación realativa de las progresiones}}{41}{figure.2.25}%
-\contentsline {figure}{\numberline {2.26}{\ignorespaces Representación computacional realativa de las progresiones \cite {christensen2002cambridge}}}{41}{figure.2.26}%
-\contentsline {figure}{\numberline {2.27}{\ignorespaces Respresentación visual de un grafo}}{42}{figure.2.27}%
-\contentsline {figure}{\numberline {2.28}{\ignorespaces Representación matemática de una capa neuronal funcional. \cite {goodfellow2016deep}}}{43}{figure.2.28}%
-\contentsline {figure}{\numberline {2.29}{\ignorespaces Función de transformación lineal y activación en una capa densa \cite {lecun2015deep}.}}{44}{figure.2.29}%
-\contentsline {figure}{\numberline {2.30}{\ignorespaces Representación matemática de la actualización del estado oculto en una Red Neuronal Recurrente (RNN).}}{44}{figure.2.30}%
-\contentsline {figure}{\numberline {2.31}{\ignorespaces Representación del vector de probabilidades de salida $\mathbf {p}_t$ en el instante discreto $t$.}}{46}{figure.2.31}%
-\contentsline {figure}{\numberline {2.32}{\ignorespaces Salida de la red neuronal}}{49}{figure.2.32}%
-\contentsline {figure}{\numberline {2.33}{\ignorespaces Función del arbol de decisión}}{49}{figure.2.33}%
-\contentsline {figure}{\numberline {2.34}{\ignorespaces Representación de un cromosoma \cite {young2015optimizing}}}{51}{figure.2.34}%
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Teclado con escala de Do mayor.}}{21}{figure.2.1}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces Construcción de la tríada mayor y menor}}{22}{figure.2.2}%
+\contentsline {figure}{\numberline {2.3}{\ignorespaces Relaciones armónicas y círculo de quintas}}{23}{figure.2.3}%
+\contentsline {figure}{\numberline {2.4}{\ignorespaces Acordes diatónicos de la escala de Do mayor.}}{25}{figure.2.4}%
+\contentsline {figure}{\numberline {2.5}{\ignorespaces Acordes diatónicos de séptima en la escala de Do mayor.}}{27}{figure.2.5}%
+\contentsline {figure}{\numberline {2.6}{\ignorespaces Ejemplo de contrapunto de primera especie.}}{28}{figure.2.6}%
+\contentsline {figure}{\numberline {2.7}{\ignorespaces Red de tonos o \textit {Tonnetz}}}{33}{figure.2.7}%
+\contentsline {figure}{\numberline {2.8}{\ignorespaces Interfaz de \textit {piano roll}}}{35}{figure.2.8}%
+\contentsline {figure}{\numberline {2.9}{\ignorespaces Representación visual de un grafo de transiciones armónicas.}}{39}{figure.2.9}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1}{\ignorespaces Arquitectura de la aplicación}}{61}{figure.3.1}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Arquitectura general de cuatro capas de la aplicación híbrida.}}{52}{figure.3.1}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Algoritmo iterativo del filtro determinista basado en árbol de decisión de contrapunto estricto.}}{63}{figure.3.2}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1}{\ignorespaces Impacto del árbol de decisión determinista sobre el contorno melódico frente a soluciones triviales.}}{116}{figure.4.1}%
-\contentsline {figure}{\numberline {4.2}{\ignorespaces Curvas de crecimiento temporal y primeras derivadas marginales: (a) Tiempo acumulado de ejecución $T(N)$ y (b) Tasa marginal $\frac {dT}{dN}$ en milisegundos por evento generado.}}{141}{figure.4.2}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Curvas reales de pérdida MSE durante 40 épocas en (a) escala nativa y (b) escala normalizada \textit {z-score}.}}{81}{figure.4.1}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Adherencia diatónica real en las 12 tonalidades mayores del temperamento igual.}}{84}{figure.4.2}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Infracciones acumuladas a las reglas de contrapunto de Fux en 500 compases generados.}}{86}{figure.4.3}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Perfil comparativo multidimensional sobre cuatro criterios normalizados (0--100).}}{89}{figure.4.4}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Ejemplo real de melodía cruda frente a melodía filtrada por intervención mínima y su \textit {cantus firmus}.}}{90}{figure.4.5}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Resultados reales del AG melódico: (a) convergencia de aptitud y diversidad circular en 20 generaciones; (b) barrido de cinco regímenes de mutación.}}{93}{figure.4.6}%
+\contentsline {figure}{\numberline {4.7}{\ignorespaces Escalabilidad computacional real ($N = 16 \dots 512$ notas): (a) inferencia neuronal y pipeline; (b) etapas simbólicas y evolutivas.}}{98}{figure.4.7}%
+\contentsline {figure}{\numberline {4.8}{\ignorespaces (a) Control determinista en los 7 modos griegos y 3 métricas; (b) auditoría binaria SMF 1.0 sobre 100 archivos MIDI.}}{101}{figure.4.8}%
 \addvspace {10\p@ }

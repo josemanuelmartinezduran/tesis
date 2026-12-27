@@ -1,57 +1,54 @@
-\chapter{Metodología} 
+\chapter{Metodología y Diseño de la Arquitectura Híbrida}
+\label{cap:metodologia}
 
 \section{Enfoque de la Investigación}
-A continuación veremos el proceso del desarrollo de un software basado en una arquitectura de cuatro capas. Dicho software será capaz de generar archivos en formato MIDI, así como modelos entrenados de redes neuronales y árboles de decisión. La comunicación entre estos tres componentes fundamentales (archivos MIDI, modelos neuronales y árboles de decisión) se llevará a cabo mediante el uso de matrices como estructura de datos principal. Estas matrices permitirán el intercambio eficiente de información entre las distintas capas de la arquitectura, asegurando la correcta integración y el flujo continuo de datos durante los procesos de entrenamiento y generación. De esta forma, se busca establecer un sistema coherente donde cada capa cumpla una función específica y la comunicación matricial garantice el funcionamiento sincronizado del software en su totalidad.
+\label{sec:enfoque}
+En el presente capítulo se detalla el diseño y desarrollo de un sistema de \textit{software} basado en una arquitectura híbrida de cuatro capas. Dicho sistema genera archivos editables en formato estándar MIDI (SMF 1.0) integrando cuatro componentes modulares: representación matricial relativa, modelos neuronales profundos, filtros deterministas basados en árboles de decisión y optimización mediante algoritmos genéticos. La comunicación entre todos los módulos se lleva a cabo mediante matrices numéricas bidimensionales como estructura de datos unificada, asegurando compatibilidad directa e intercambio eficiente de información durante el entrenamiento, la evolución y la inferencia.
 
 \subsection{Tipo de estudio: Investigación y Desarrollo}
-El estudio es de investigación aplicada de acuerdo con su finalidad ya que busca resolver un problema práctico (desarrollar software para generar MIDI y modelos de IA), no solo generar conocimiento teórico \cite{dresch2015}. 
+\label{subsec:tipo_estudio}
+El estudio corresponde a una investigación aplicada de tipo Investigación y Desarrollo (I+D) y ciencia del diseño (\textit{Design Science Research}), de acuerdo con su finalidad, ya que busca construir y validar un artefacto de \textit{software} que resuelva un problema práctico concreto en la composición musical asistida por inteligencia artificial \cite{dresch2015}.
 
-A su vez podemos clasificarlo como cuantitativo ya que se basa en matrices, entrenamiento de modelos (redes neuronales, árboles de decisión) y métricas de rendimiento que pueden medirse numéricamente, y expermental en el cual el investigador construye un sistema (arquitectura de 4 capas), manipula las variables (datos de entrada, parámetros de los modelos) y observa los resultados (archivos MIDI generados, precisión de los modelos) \cite{wohlin2012}.
+A su vez, el estudio es cuantitativo, pues se fundamenta en representaciones matriciales, entrenamiento de modelos y métricas numéricas objetivas de coherencia tonal, contrapuntística y rendimiento computacional; y experimental, dado que se construye un sistema controlado de cuatro capas, se manipulan variables independientes (representación de datos, tonalidad, modo griego, especie contrapuntística, métrica y tasas evolutivas) y se contrastan cuantitativamente sus salidas frente a modelos tradicionales de referencia \cite{wohlin2012}.
 
 \subsection{Fases del desarrollo del sistema}
-El sistema propuesto se estructura en cuatro etapas secuenciales, cada una de las cuales desempeña un papel fundamental en el proceso de generación y optimización de melodías. A continuación, se detalla cada una de ellas:
+\label{subsec:fases_sistema}
+El sistema propuesto se estructura en cuatro etapas integradas que conforman un ciclo generativo y evolutivo (Figura~\ref{fig:arquitectura_sistema}):
 
 \begin{itemize}
-    \item \textbf{Etapa 1: Representación de líneas melódicas en formato matricial.} 
-    En esta primera etapa, se implementa un algoritmo de conversión relativa para transformar las líneas melódicas en representaciones matriciales. Dicho algoritmo considera dos aspectos fundamentales: la tonalidad de la pieza musical y la distancia relativa de cada nota con respecto a la nota inmediatamente anterior. De esta forma, se obtiene una codificación matemática que preserva las relaciones interválicas y el contexto tonal, facilitando el procesamiento posterior por parte de los modelos de aprendizaje automático.
-    
-    \item \textbf{Etapa 2: Generador de melodías mediante aprendizaje profundo.} 
-    La segunda etapa emplea técnicas de aprendizaje profundo (deep learning) para generar nuevas melodías. El sistema produce secuencias melódicas representadas en el mismo formato matricial definido en la etapa anterior. Esta representación matricial actúa como interfaz de comunicación entre el generador neuronal y los bloques subsiguientes, asegurando la compatibilidad y el flujo coherente de los datos a lo largo de todo el sistema.
-    
-    \item \textbf{Etapa 3: Filtros determinísticos mediante árboles de decisión parametrizables.} 
-    En la tercera etapa se incorporan filtros determinísticos basados en árboles de decisión. Estos filtros son completamente parametrizables, lo que permite al usuario seleccionar diversos atributos musicales según sus preferencias. Entre los parámetros configurables se incluyen: la especie de contrapunto deseada, la tonalidad y el modo (mayor o menor). Los árboles de decisión evalúan las melodías generadas y filtran aquellas que no cumplen con las restricciones establecidas por el usuario.
-    
-    \item \textbf{Etapa 4: Optimización mediante algoritmos genéticos.} 
-    La cuarta y última etapa consiste en un proceso de optimización basado en algoritmos genéticos. A partir de las preferencias del usuario, el sistema retroalimenta los genes que definen las capas de la red neuronal empleada en la etapa dos. Dicha retroalimentación permite ajustar progresivamente los parámetros de la red, orientando la generación de melodías hacia aquellas que maximizan la satisfacción de las preferencias expresadas por el usuario. De esta forma, se establece un ciclo evolutivo de mejora continua.
+    \item \textbf{Etapa 1: Representación matricial relativa de líneas melódicas.}
+    Se implementa un algoritmo de conversión relativa (\texttt{procesador\_midi.py}) que transforma los archivos MIDI de entrada en matrices numéricas de dimensión $N \times 4$, capturando la clase de altura, la duración normalizada en semicorcheas, el grado funcional respecto a la tonalidad y el modo activos, y el intervalo relativo en tonos respecto a la nota inmediatamente anterior.
+
+    \item \textbf{Etapa 2: Núcleo generativo mediante aprendizaje profundo.}
+    Se construye dinámicamente una red neuronal profunda híbrida (\texttt{constructor\_red.py} y \texttt{generador\_melodias.py}) que consume ventanas deslizantes de la representación matricial relativa y predice de manera regresiva los cuatro atributos del siguiente evento melódico.
+
+    \item \textbf{Etapa 3: Filtros deterministas mediante árboles de decisión parametrizables.}
+    Sobre las secuencias candidatas propuestas por la red neuronal opera un filtro determinista (\texttt{filtro\_arbol\_decision.py}) que codifica las reglas de contrapunto estricto de 1.\textsuperscript{a} a 4.\textsuperscript{a} especie de Johann Joseph Fux, además de los parámetros de tonalidad, los siete modos griegos y la cuadratura métrica, aplicando correcciones locales de intervención mínima.
+
+    \item \textbf{Etapa 4: Optimización evolutiva en dos niveles mediante algoritmos genéticos.}
+    Se implementa un doble mecanismo evolutivo: (i) un algoritmo genético interactivo sobre poblaciones de matrices melódicas semilla (\texttt{optimizador\_genetico.py}) guiado por las preferencias del compositor, y (ii) un módulo de neuroevolución (\texttt{optimizador\_arquitectura.py}) que evoluciona los cromosomas paramétricos de las capas de la red neuronal almacenados en \texttt{arquitectura\_tensor.txt} y realiza ajuste fino (\textit{fine-tuning}) sobre la melodía predilecta.
 \end{itemize}
 
-Al final haremos una comparación contra una red neuronal tradicional sin lo propuesto en el presente estudio y por medio de sofware revisaremos si el capaz de generar musica coherrente a una escala modo y mejorar con el reentrenamiento de la red, de modo que de forma objetiva pdremos determinar la utilidad del presente.
-
-En conjunto, las cuatro etapas conforman un sistema híbrido que integra representación matricial, aprendizaje profundo, filtrado determinístico y optimización evolutiva. La comunicación entre bloques se realiza mediante matrices, lo que garantiza la homogeneidad de los datos y facilita la implementación computacional del modelo propuesto.
+Finalmente, el sistema desarrollado se somete a una batería experimental comparativa frente a modelos neuronales tradicionales entrenados con codificación absoluta, permitiendo evaluar objetivamente la reducción de errores armónicos y contrapuntísticos, la invarianza a la transposición y la editabilidad de los archivos MIDI resultantes.
 
 \begin{figure}[htbp]
     \centering
-    \begin{center}
-        \includegraphics[width=0.5\textwidth]{img/arquitecturaia.png} 
-    \end{center}
-    \caption{Arquitectura de la aplicación}
-    \label{fig:teclado_do_mayor} % Añadir una etiqueta para referencias cruzadas
+    \includegraphics[width=0.65\textwidth]{img/arquitecturaia.png}
+    \caption{Arquitectura general de cuatro capas de la aplicación híbrida.}
+    \label{fig:arquitectura_sistema}
 \end{figure}
 
-
-
-
 \section{Formalización de la Representación Matricial Relativa}
+\label{sec:representacion_matricial}
 
-La piedra angular de la presente investigación reside en la transición de un modelo de datos basado en eventos absolutos —típico de los sistemas de Inteligencia Artificial que operan sobre el estándar MIDI tradicional— hacia un paradigma de representación matricial relativa. Esta formalización no busca meramente codificar la altura de las notas, sino capturar la semántica subyacente de la armonía funcional y la jerarquía tonal. 
+La piedra angular de la presente investigación reside en la transición desde una codificación de eventos absolutos —característica de los sistemas de inteligencia artificial que operan directamente sobre enteros MIDI sin contexto tonal— hacia un paradigma de representación matricial relativa. Esta formalización busca capturar explícitamente la semántica de la armonía funcional y la conducción horizontal de voces.
 
-Como se observa en el desarrollo del módulo \texttt{procesador\_midi.py}, la música no se trata como una sucesión estadística de números de nota (0-127), sino como un sistema de relaciones vectoriales. La importancia de este enfoque radica en la \textit{invarianza tonal}: la capacidad de un modelo de aprendizaje profundo para reconocer una progresión armónica o una línea melódica independientemente de la tónica en la que se ejecute. Según \cite{tymoczko2011}, la música occidental se organiza en espacios geométricos donde la proximidad no es solo acústica, sino funcional; nuestra representación matricial formaliza esta proximidad mediante el cálculo dinámico de grados y distancias interválicas.
+Como se implementa en el módulo \texttt{procesador\_midi.py}, la música no se modela como una mera sucesión de números absolutos en $\{0, \dots, 127\}$, sino como un sistema de relaciones vectoriales respecto a la tónica y a la nota precedente. La relevancia de este enfoque radica en la \textit{invarianza tonal}: la capacidad del modelo para reconocer una función escalar o una figura interválica independientemente de la tonalidad en la que se ejecute. Según Tymoczko \cite{tymoczko2011}, la música occidental se organiza en espacios geométricos donde la proximidad es tanto acústica como funcional; la representación matricial propuesta formaliza dicha proximidad mediante grados escalares y distancias interválicas.
 
 \subsection{Abstracción de datos: Del evento absoluto al vector relativo}
+\label{subsec:abstraccion_datos}
 
-El proceso de abstracción comienza con la deconstrucción del archivo MIDI. Mientras que el estándar MIDI define una nota mediante un entero absoluto $p \in [0, 127]$, nuestro sistema descompone esta variable en dos componentes críticos: la \textbf{Clase de Altura} (\textit{Pitch Class}) y el \textbf{Grado Escalar}.
-
-En el código fuente de \texttt{procesador\_midi.py}, esta abstracción se materializa en la extracción inicial de la clase de altura mediante la operación de módulo:
+El proceso de abstracción comienza con la decodificación de los eventos \textit{Note On} y \textit{Note Off} del archivo MIDI. Mientras que el estándar MIDI define una altura mediante un entero absoluto $p \in \{0, 1, \dots, 127\}$, el conversor extrae inicialmente la \textbf{clase de altura} (\textit{pitch class}) mediante aritmética modular en $\mathbb{Z}_{12}$:
 
 \begin{verbatim}
 # Extracción de la clase de altura en procesador_midi.py
@@ -60,467 +57,356 @@ pitch_class = midi_pitch % 12
 row.append(float(pitch_class))
 \end{verbatim}
 
-Sin embargo, el \texttt{pitch\_class} por sí solo es insuficiente para la composición profesional. La abstracción propuesta añade una dimensión de temporalidad relativa. En lugar de utilizar marcas de tiempo absolutas (ticks), el sistema normaliza la duración basándose en la resolución del archivo (\texttt{ticks\_per\_beat}), permitiendo que el modelo aprenda ritmos independientemente del \textit{tempo} (BPM) seleccionado:
+Para garantizar invarianza respecto al \textit{tempo} (pulsaciones por minuto, BPM), las duraciones en \textit{ticks} se normalizan respecto a la duración de una semicorchea ($\mathrm{ticks\_per\_unit} = \mathrm{ticks\_per\_beat} / 4$):
 
 \begin{verbatim}
-# Normalización rítmica relativa
+# Normalización rítmica relativa (1.00 = 1 semicorchea)
+ticks_per_unit = ticks_per_beat / 4.0
 duration_units = note['duration'] / ticks_per_unit
 row.append(round(duration_units, 2))
 \end{verbatim}
 
-Esta primera capa de abstracción transforma un evento discreto en un vector bi-dimensional inicial $[PC, D]$, donde $PC$ es la clase de altura y $D$ es la duración relativa. Este paso es fundamental para mitigar el problema de la dispersión de datos en redes neuronales; al reducir el dominio de 128 notas a 12 clases de altura normalizadas rítmicamente, se facilita la convergencia del entrenamiento \cite{briot2020deep}.
+Esta primera abstracción proyecta cada evento discreto a un par inicial $[\mathrm{pc}, d]$, reduciendo el dominio de 128 alturas absolutas a 12 clases de altura y desacoplando el ritmo de la velocidad de reproducción \cite{briot2020deep}.
 
 \subsection{Algoritmo de mapeo de funciones armónicas y distancias interválicas}
+\label{subsec:mapeo_armonico}
 
-El núcleo innovador del conversor es el algoritmo de mapeo de grados escalares. A diferencia de modelos como \textit{MusicTransformer} \cite{huang2018music}, que dependen de la atención posicional para inferir la tonalidad, nuestro sistema inyecta el conocimiento teórico de la escala directamente en la matriz de entrada.
+El núcleo formal del conversor es el mapeo de grados escalares. A diferencia de modelos como \textit{Music Transformer} \cite{huang2018music}, que infieren el contexto tonal únicamente mediante autoatención posicional, el sistema propuesto inyecta explícitamente la estructura interválica de la escala activa en cada vector de entrada.
 
-La función \texttt{get\_scale\_degree} implementa un mapeo matemático que proyecta la nota actual sobre el espacio de la tónica definida. Sea $P$ la clase de altura de la nota, $T$ la tónica y $S$ el conjunto de intervalos de la escala (ej. $S_{Mayor} = \{0, 2, 4, 5, 7, 9, 11\}$). El Grado Escalar $G$ se define como:
+Sea $\mathrm{pc} \in \mathbb{Z}_{12}$ la clase de altura de la nota, $t_0 \in \mathbb{Z}_{12}$ la clase de altura de la tónica y $S = (s_0, s_1, \dots, s_6)$ la tupla ordenada de intervalos acumulados en semitonos de la escala activa (p. ej., $S_{\text{jónico}} = (0, 2, 4, 5, 7, 9, 11)$). La altura relativa módulo octava $R$ y el grado escalar funcional $G$ se definen mediante las Ecuaciones~\eqref{eq:altura_relativa} y~\eqref{eq:grado_escalar}:
 
 \begin{equation}
-R = (P - T) \mod 12
+    R = (\mathrm{pc} - t_0) \bmod 12,
+    \label{eq:altura_relativa}
 \end{equation}
 \begin{equation}
-G = 
-\begin{cases} 
-index(R, S) + 1 & \text{si } R \in S \\
-(i + 1) + 0.5 & \text{si } S_i < R < S_{i+1} \\
-|S| + 0.5 & \text{si } R > max(S)
-\end{cases}
+    G(\mathrm{pc}, t_0, S) =
+    \begin{cases}
+        \operatorname{index}(R, S) + 1 & \text{si } R \in S, \\
+        (i + 1) + 0.5 & \text{si } s_i < R < s_{i+1}, \\
+        |S| + 0.5 & \text{si } R > \max(S).
+    \end{cases}
+    \label{eq:grado_escalar}
 \end{equation}
 
-Esta lógica permite manejar no solo notas diatónicas (grados enteros), sino también notas cromáticas o "alteraciones accidentales" (grados fraccionarios), lo cual es esencial para el contrapunto avanzado y la armonía de intercambio modal. El código implementa esta jerarquía de la siguiente manera:
+Esta formulación distingue de forma continua y ordenada las notas diatónicas (grados enteros $1.0, 2.0, \dots, 7.0$) de las alteraciones cromáticas intermedias (grados semienteros $1.5, 2.5, \dots, 7.5$), lo que resulta esencial para detectar disonancias y cromatismos accidentales:
 
 \begin{verbatim}
 def get_scale_degree(pitch_class, root_note, scale_intervals):
     relative_pitch = (pitch_class - root_note) % 12
-    
     if relative_pitch in scale_intervals:
         return float(scale_intervals.index(relative_pitch) + 1)
-    
     for i in range(len(scale_intervals) - 1):
-        lower = scale_intervals[i]
-        upper = scale_intervals[i+1]
-        if lower < relative_pitch < upper:
+        if scale_intervals[i] < relative_pitch < scale_intervals[i + 1]:
             return float((i + 1) + 0.5)
-    # ... (manejo de bordes)
+    if relative_pitch > scale_intervals[-1]:
+        return float(len(scale_intervals) + 0.5)
+    return 0.0
 \end{verbatim}
 
-Adicionalmente, se integra el cálculo de la \textbf{distancia interválica relativa} entre notas consecutivas. Esta columna de la matriz permite que el algoritmo genético evalúe la "suavidad" de la conducción de voces (\textit{voice leading}). En \texttt{procesador\_midi.py}, el intervalo se normaliza a unidades de tono (donde 0.5 es un semitono), alineándose con la teoría de \cite{chew2014mathematical} sobre el modelado matemático de la tensión melódica:
+Complementariamente, la cuarta columna registra la \textbf{distancia interválica relativa} entre notas consecutivas en unidades de tono ($0.5$ equivale a un semitono), capturando directamente la suavidad de conducción de voces (\textit{voice leading}) en concordancia con la modelización matemática de tensión tonal de Chew \cite{chew2014mathematical}:
 
 \begin{verbatim}
-# Cálculo de intervalo relativo en tonos
+# Cálculo del intervalo melódico relativo en tonos (j = 0 -> 0.0)
 semitones = midi_pitch - last_note_pitch
 interval = semitones / 2.0
 row.append(interval)
 \end{verbatim}
 
-\subsection{Normalización y preparación del dataset para el entrenamiento}
+\subsection{Normalización y preparación del conjunto de datos para el entrenamiento}
+\label{subsec:normalizacion_dataset}
 
-La fase final de la formalización es la estructuración de la matriz resultante para su consumo por arquitecturas de aprendizaje profundo (RNN/LSTM). La matriz final posee una topología de $N \times 4$, donde cada fila representa un evento musical con cuatro parámetros:
+Al aplicar el conversor a una obra de $N$ eventos se obtiene una matriz $\mathbf{M} \in \mathbb{R}^{N \times 4}$, cuya fila $j \in \{0, 1, \dots, N-1\}$ conforma el vector de características (Ecuación~\eqref{eq:vector_evento}):
+\begin{equation}
+    \mathbf{v}_j = [\mathrm{pc}_j,\; d_j,\; \mathrm{deg}_j,\; \mathrm{int}_j],
+    \label{eq:vector_evento}
+\end{equation}
+donde:
 \begin{enumerate}
-    \item \textbf{Clase de Altura (Absoluta Octava):} Proporciona el color de la nota dentro del total cromático.
-    \item \textbf{Duración (Relativa):} Cuantiza el ritmo en unidades de tiempo musical (corcheas, semicorcheas).
-    \item \textbf{Grado Escalar (Funcional):} Define la posición de la nota respecto a la jerarquía de la escala, facilitando el aprendizaje de resoluciones armónicas.
-    \item \textbf{Intervalo (Melódico):} Captura el movimiento horizontal de la voz.
+    \item \textbf{Clase de altura ($\mathrm{pc}_j \in \{0,\dots,11\}$):} Identifica la nota módulo octava dentro del sistema temperado de doce semitonos.
+    \item \textbf{Duración relativa ($d_j \in \mathbb{R}^+$):} Cuantiza la duración del evento en unidades de semicorchea ($1.0 = 1/16$, $2.0 = \text{corchea}$, $4.0 = \text{negra}$, $8.0 = \text{blanca}$).
+    \item \textbf{Grado escalar funcional ($\mathrm{deg}_j \in [1.0, 7.5]$):} Indica la jerarquía tonal invariante a la transposición respecto a la tónica y el modo detectados para la obra.
+    \item \textbf{Intervalo melódico relativo ($\mathrm{int}_j \in \mathbb{R}$):} Expresa el desplazamiento vertical en tonos respecto a la nota precedente ($\mathrm{int}_0 = 0.0$).
 \end{enumerate}
 
-La preparación del dataset implica la vectorización de estas matrices. Dado que las redes recurrentes requieren secuencias de longitud fija, se implementa un sistema de \textit{sliding window} (ventana deslizante). Sin embargo, a diferencia de otros datasets simbólicos que solo guardan la nota, nuestra preparación conserva la \textbf{metadata de la tonalidad}. 
-
-Esto permite realizar una \textit{normalización tonal activa}: durante el entrenamiento, se pueden trasponer todas las piezas a una tónica común de forma matemática, garantizando que el modelo aprenda que un grado "5.0" (Dominante) siempre tiende a resolver a un "1.0" (Tónica), independientemente de si la pieza original estaba en Fa sostenido o Do mayor. Este proceso es fundamental para alcanzar el objetivo de "generación paramétrica estructuralmente coherente" planteado en el Capítulo 1, ya que reduce drásticamente el espacio de búsqueda del algoritmo genético al operar sobre un dataset pre-estructurado bajo leyes armónicas \cite{hadjeres2017deepbach}.
-
-\begin{verbatim}
-# Estructura final de la fila de la matriz para entrenamiento
-# [PitchClass, DurationUnits, ScaleDegree, IntervalTones]\end{algorithmic}
-result_matrix = midi_to_matrix(target_file, root_note_name='C', scale_type='major')
-\end{verbatim}
-
-En conclusión, el conversor implementado no es solo una herramienta de transformación de formato, sino un motor de extracción de características teóricas. La representación resultante permite que el sistema híbrido de IA actúe como un compositor instruido que "entiende" la función de cada nota dentro de un contexto tonal, superando las limitaciones de la generación estocástica convencional.
+Para el entrenamiento supervisado autorregresivo de las redes secuenciales, cada matriz se segmenta mediante una ventana deslizante (\textit{sliding window}) de longitud $L = 4$ eventos consecutivos ($\mathbf{X}_k \in \mathbb{R}^{4 \times 4}$ para predecir $\mathbf{y}_k = \mathbf{v}_{k+4} \in \mathbb{R}^4$). Antes de construir la matriz de cada obra del corpus, se estima su centro tonal y modo mediante correlación con los perfiles tonales de Krumhansl--Kessler \cite{krumhansl1982spatiotemporal}, garantizando que los grados funcionales ($\mathrm{deg}_j$) y los intervalos ($\mathrm{int}_j$) preserven la equivalencia armónica (p. ej., la resolución del grado $5.0$ hacia $1.0$) independientemente de la tonalidad original de la obra.
 
 \section{Diseño del Núcleo Generativo}
-El núcleo generativo del sistema propuesto se fundamenta en una arquitectura híbrida que combina el aprendizaje profundo con mecanismos de control determinista. El componente central de esta arquitectura es una red neuronal recurrente diseñada para procesar y predecir secuencias de eventos musicales representados mediante una estructura matricial relativa. Este enfoque permite que el sistema no solo aprenda patrones melódicos estadísticos, sino que también mantenga una coherencia teórica al operar sobre intervalos y grados de la escala en lugar de valores absolutos.
+\label{sec:nucleo_generativo}
 
-\subsection{Estructura e Implementación de la Red Neuronal Generativa}
-
-El núcleo generativo del sistema de composición automatizada se fundamenta en una red neuronal artificial híbrida construida y compilada de manera paramétrica mediante la función \texttt{build\_dynamic\_model} en el módulo \texttt{constructor\_red.py}. La entrada del modelo está diseñada para consumir tensores secuenciales de dimensiones $(L, F)$, donde $L$ (SEQ\_LENGTH) representa la longitud de la ventana temporal (fijada en 4 notas o eventos musicales previos) y $F$ (NUM\_FEATURES) representa la dimensión del vector de características por nota (fijada en 4 parámetros: clase de altura, duración rítmica, grado de la escala diatónica activa e intervalo en tonos respecto a la nota previa).
-
-La arquitectura profunda está organizada en una topología secuencial secuenciada a través de las siguientes capas especializadas:
-\begin{enumerate}
-    \item \textbf{Capa de Convolución Temporal (Conv1D):} Recibe el tensor de entrada y actúa como un extractor de características locales a nivel de sub-frase musical. Utiliza 32 filtros y un tamaño de kernel de 2. Esta capa extrae patrones intervalares y de contorno rítmico inmediatos antes de alimentar las unidades recurrentes.
-    \item \textbf{Capa de Memoria a Corto y Largo Plazo (LSTM):} Compuesta por 64 unidades con función de activación ReLU. Esta capa recurrente captura las dependencias temporales y la memoria formal a largo plazo de la secuencia musical, permitiendo mantener la coherencia armónica a lo largo de los compases. Si se definen múltiples capas recurrentes en la matriz, el sistema infiere y activa de forma automática el parámetro \texttt{return\_sequences=True} en las capas previas.
-    \item \textbf{Capa de Regularización (Dropout):} Aplica una tasa de descarte aleatorio de conexiones de $0.20$ ($20\%$). Esta capa actúa como un regulador indispensable para evitar el sobreajuste (overfitting) del modelo ante la memorización directa del conjunto de entrenamiento.
-    \item \textbf{Capa Densa Intermedia (Dense):} Una capa totalmente conectada compuesta por 32 neuronas con activación ReLU, la cual actúa como un extractor de representaciones abstractas finales antes de la síntesis de salida.
-    \item \textbf{Capa de Salida (Dense con Regresión):} A diferencia de los modelos clasificadores de lenguaje tradicionales, esta capa final consta de un número de unidades igual a \texttt{NUM\_FEATURES} (4 neuronas) con una función de activación lineal. Esto convierte el problema en una regresión lineal multivariada, estimando valores continuos para los cuatro atributos de la siguiente nota.
-\end{enumerate}
-
-El modelo se compila utilizando el optimizador Adam, el cual aplica tasas de aprendizaje adaptativas para acelerar la convergencia, y la función de pérdida del error cuadrático medio (MSE), alineada con la naturaleza continua del espacio métrico y de alturas. Este diseño permite que la red proponga melodías fluidas e inéditas basadas en la herencia estilística de los datos de entrada, las cuales son posteriormente normalizadas y corregidas por la capa del árbol de decisión determinista.
+El núcleo generativo constituye el motor estocástico de la arquitectura híbrida. Opera directamente sobre secuencias de vectores relativos $\mathbf{v}_j$ y genera predicciones continuas del siguiente evento musical, las cuales posteriormente son auditadas por el filtro determinista.
 
 \subsection{Arquitectura de la red neuronal}
-La arquitectura implementada utiliza un modelo de tipo \textit{Sequential} basado en redes de Memoria a Corto y Largo Plazo (LSTM), seleccionadas por su capacidad superior para capturar dependencias temporales en secuencias musicales. La estructura de la red se define de la siguiente manera:
+\label{subsec:arquitectura_red}
 
+La red neuronal se construye y compila de forma dinámica mediante la función \texttt{build\_dynamic\_model} del módulo \texttt{constructor\_red.py} a partir de una especificación matricial persistida en \texttt{arquitectura\_tensor.txt}. Su entrada recibe tensores de forma $(L, F) = (4, 4)$, donde $L$ (\texttt{SEQ\_LENGTH}) es la longitud de la ventana temporal y $F$ (\texttt{NUM\_FEATURES}) el número de atributos por nota.
+
+La arquitectura base híbrida —y sus variantes evolucionadas mediante neuroevolución— articula una topología secuencial de cinco bloques funcionales:
 \begin{enumerate}
-    \item \textbf{Capa de Entrada:} Recibe tensores con una forma de $(L, F)$, donde $L$ (SEQ\_LENGTH) es la longitud de la secuencia (fijada en 4 eventos) y $F$ (NUM\_FEATURES) es el número de características por evento.
-    \item \textbf{Capa LSTM:} Una capa de 64 unidades con función de activación ReLU. Esta capa procesa la secuencia temporal y retorna un vector de características que resume el contexto musical previo.
-    \item \textbf{Capa Densa Intermedia:} Una capa totalmente conectada de 32 neuronas con activación ReLU, que actúa como un extractor de características de alto nivel para refinar la predicción.
+    \item \textbf{Capa de convolución temporal (\textit{Conv1D}):} Extrae patrones interválicos y rítmicos locales dentro de la ventana de cuatro eventos (32 a 64 filtros, tamaño de \textit{kernel} $k \in \{2, 3\}$, relleno \texttt{same}, activación ReLU).
+    \item \textbf{Capa recurrente LSTM (\textit{Long Short-Term Memory}):} Modela las dependencias secuenciales y la continuidad melódica (64 a 256 unidades con activación ReLU o $\tanh$; cuando existen capas recurrentes apiladas o procesamiento secuencial posterior, el constructor activa automáticamente \texttt{return\_sequences=True}).
+    \item \textbf{Capa de regularización (\textit{Dropout}):} Aplica descarte estocástico de neuronas (tasa $p \in [0.10, 0.40]$, por defecto $0.20$--$0.30$) para prevenir el sobreajuste (\textit{overfitting}) sobre el corpus de entrenamiento.
+    \item \textbf{Capa densa intermedia (\textit{Dense}):} Proyecta la representación latente a un espacio compacto (32 a 64 neuronas, activación ReLU), precedida automáticamente de una capa \textit{Flatten} cuando el tensor previo conserva dimensión temporal.
+    \item \textbf{Capa de salida de regresión (\textit{Dense}):} Compuesta por 4 neuronas con activación lineal para estimar el vector continuo $\hat{\mathbf{v}}_{t+1}$.
 \end{enumerate}
 
-El modelo utiliza el optimizador \textit{Adam} y una función de pérdida de error cuadrático medio (MSE), lo que orienta el aprendizaje hacia un problema de regresión para la estimación precisa de los parámetros musicales.
+El entrenamiento se realiza con el optimizador \textit{Adam} \cite{kingma2014adam} ($\eta = 10^{-3}$) minimizando la función de pérdida de error cuadrático medio (MSE), con partición del $85\%$ para entrenamiento y $15\%$ para validación, y detención temprana (\textit{EarlyStopping}) monitoreando la pérdida de validación.
 
 \subsection{Capas paramétricas enlazadas a genes}
-En el contexto de la arquitectura híbrida, las características de entrada y salida de la red actúan como los "genes" que definen la identidad del material musical generado. El sistema utiliza una representación de 4 características fundamentales (genes paramétricos):
-\begin{itemize}
-    \item \textbf{Nota:} Valor de altura relativo.
-    \item \textbf{Duración:} Magnitud temporal del evento.
-    \item \textbf{Grado:} Posición dentro de la escala diatónica activa.
-    \item \textbf{Intervalo:} Distancia semitonal respecto a la nota anterior.
-\end{itemize}
-Estos parámetros permiten que el algoritmo genético, mencionado en el planteamiento del problema, opere directamente sobre la configuración de la red, ajustando las tendencias generativas según las preferencias estéticas del usuario y las restricciones de los árboles de decisión.
+\label{subsec:capas_genes}
+
+A diferencia de las redes neuronales de topología fija, el módulo \texttt{constructor\_red.py} desacopla la definición de la red del código fuente mediante una codificación matricial de capas. Cada fila del archivo \texttt{arquitectura\_tensor.txt} actúa como un gen estructural de cinco valores numéricos:
+\begin{equation}
+    \mathbf{c}_l = [\tau_l,\; p_{l,1},\; p_{l,2},\; p_{l,3},\; p_{l,4}],
+    \label{eq:gen_arquitectura}
+\end{equation}
+donde $\tau_l \in \{1, 2, 3, 4, 5, 6\}$ codifica el tipo de capa ($1$: \textit{Dense}, $2$: \textit{Conv2D}, $3$: \textit{LSTM}, $4$: \textit{Dropout}, $5$: \textit{Flatten}, $6$: \textit{Conv1D}), y los parámetros $p_{l,1}\dots p_{l,4}$ especifican unidades o filtros, tamaño de \textit{kernel}, código numérico de activación ($0$: lineal, $1$: ReLU, $2$: $\tanh$, $3$: sigmoide, $5$: SELU, $6$: ELU), retorno de secuencias y relleno.
+
+Gracias a esta parametrización matricial, el módulo de neuroevolución (\texttt{optimizador\_arquitectura.py}) puede aplicar cruce y mutación directamente sobre la matriz de capas $\mathbf{C}$ para explorar configuraciones adaptadas a la melodía preferida por el compositor, mientras que la representación de cuatro atributos $[\mathrm{pc}_j, d_j, \mathrm{deg}_j, \mathrm{int}_j]$ garantiza una interfaz invariante entre las capas neuronales y el resto de la arquitectura.
 
 \subsection{Definición de la capa de salida}
-La capa de salida consiste en una capa densa con un número de unidades igual a \texttt{NUM\_FEATURES} (4). A diferencia de los modelos de clasificación categórica comunes en la generación de texto, esta capa utiliza una activación lineal para realizar una \textbf{regresión multivariada}. Los cuatro valores continuos resultantes representan la predicción del próximo evento en el espacio paramétrico definido. Este diseño permite una mayor fluidez en la generación de duraciones e intervalos, los cuales son posteriormente post-procesados y cuantizados por el sistema de reglas para asegurar su validez dentro de la teoría musical convencional.
+\label{subsec:capa_salida}
+
+La capa de salida está conformada por una transformación afín con cuatro neuronas (\texttt{NUM\_FEATURES} $= 4$) y activación lineal, formulando la predicción del siguiente evento como una regresión multivariada continua:
+\begin{equation}
+    \hat{\mathbf{v}}_{t+1} = \mathbf{W}_{\text{out}} \mathbf{h}_{\text{final}} + \mathbf{b}_{\text{out}} \in \mathbb{R}^4.
+    \label{eq:capa_salida}
+\end{equation}
+
+Durante la inferencia autorregresiva, se añade una perturbación gaussiana escalada por un parámetro de temperatura $\tau \ge 0$ ($\boldsymbol{\varepsilon} \sim \mathcal{N}(\mathbf{0}, (0.08\,\tau)^2 \mathbf{I})$) para controlar la diversidad creativa, seguida de acotamiento a rangos musicales admisibles ($\mathrm{pc} \in \{0,\dots,11\}$, $d \in [1.0, 8.0]$, $\mathrm{deg} \in [1.0, 7.5]$, $\mathrm{int} \in [-6.0, 6.0]$). La secuencia cruda generada pasa entonces al filtro determinista para su validación contrapuntística y métrica.
 
 \section{Implementación de Filtros Deterministas}
+\label{sec:filtros_deterministas}
 
-En los sistemas contemporáneos de composición automatizada e inteligencia artificial aplicada a la música, uno de los desafíos teóricos y prácticos más significativos radica en la conciliación del comportamiento estocástico y creativo de los modelos de aprendizaje profundo con las restricciones normativas y formales descritas por la teoría musical clásica. Las redes neuronales profundas, tales como las redes de memoria a corto y largo plazo (LSTM) o los modelos basados en mecanismos de atención (Transformers), demuestran una capacidad sobresaliente para aprender representaciones complejas, transiciones de probabilidad y estilos a partir de corpus masivos de datos. Sin embargo, al estar fundamentadas en optimizaciones probabilísticas y de mínimos cuadrados (tales como la pérdida del error cuadrático medio, MSE), estas redes carecen intrínsecamente de un mecanismo determinista para garantizar el cumplimiento de restricciones rígidas (`hard constraints`). 
+Las redes neuronales entrenadas mediante optimización estadística carecen de garantías deterministas para satisfacer restricciones rígidas (\textit{hard constraints}) de la teoría musical académica. Para resolver esta limitación sin incurrir en el alto costo computacional del rechazo y regeneración iterativa, el módulo \texttt{filtro\_arbol\_decision.py} implementa un filtro neurosimbólico determinista que opera bajo el \textbf{principio de intervención correctiva mínima}: localiza cada infracción teórica y proyecta la nota conflictiva hacia la altura válida más cercana, preservando el contorno melódico original propuesto por la red.
 
-Por ejemplo, una red neuronal entrenada para la generación melódica puede sugerir un intervalo de novena menor o una nota extremadamente disonante fuera de la escala base simplemente porque la distribución de probabilidad local del modelo de lenguaje musical presentaba un residuo estocástico propicio en dicho punto. Si bien este comportamiento puede ser tolerado en contextos de improvisación libre o música contemporánea no tonal, resulta inaceptable bajo los marcos de la armonía tonal académica y el contrapunto estricto, donde errores como la resolución incorrecta de disonancias o la existencia de saltos melódicos no cantables invalidan la estructura de la pieza.
+\subsection{Codificación de reglas de contrapunto estricto (\texorpdfstring{1.\textsuperscript{a} a 4.\textsuperscript{a}}{1.a a 4.a} especie)}
+\label{subsec:reglas_contrapunto}
 
-Para resolver esta limitación, el presente trabajo introduce una arquitectura híbrida de carácter neurosimbólico, estructurada en múltiples capas. En esta arquitectura, el componente de aprendizaje profundo (la red neuronal generativa parametrizada) actúa como un motor creativo de exploración libre que propone secuencias de notas candidatas con base en el estilo aprendido del conjunto de datos. Simultáneamente, el componente simbólico, constituido por un filtro determinista estructurado como un árbol de decisión parametrizable, interviene en la salida del modelo generativo. Este árbol actúa como un validador normativo de tipo "`hard constraint satisfaction`" (satisfacción de restricciones duras) que evalúa y modifica localmente la secuencia musical antes de su codificación en formato MIDI.
-
-El ciclo dinámico de inferencia y post-procesamiento híbrido se formaliza de la siguiente manera. Sea una melodía candidata generada por la red neuronal expresada como una matriz $\mathbf{M} \in \mathbb{R}^{N \times 4}$, donde cada fila $j \in \{0, 1, \dots, N-1\}$ representa un evento musical compuesto por el vector:
-\begin{equation}
-    \mathbf{v}_j = [pc_j, d_j, deg_j, int_j]
-\end{equation}
-Donde $pc_j$ es la clase de altura (pitch class), $d_j$ es la duración temporal en unidades relativas de semicorchea, $deg_j$ representa el grado relativo a la escala activa, y $int_j$ es el intervalo en tonos respecto a la nota inmediatamente anterior. La matriz pasa a través de la función de filtrado determinista del árbol de decisión $f_{\text{árbol}}: \mathbb{R}^{N \times 4} \to \mathbb{R}^{N \times 4}$, la cual evalúa y corrige las desviaciones respecto a los límites teóricos parametrizados por el usuario. 
-
-A diferencia de los enfoques tradicionales de generación restringida, los cuales descartan por completo las secuencias que no cumplen con los requisitos mínimos (lo que genera un costo computacional inasumible debido a la continua re-generación estocástica), el árbol de decisión propuesto opera bajo una estrategia de "reparación local". El árbol identifica el punto exacto de la desviación normativa y aplica una corrección matemática directa sobre la nota conflictiva y sus vecindades. Esto preserva la coherencia temática del modelo neuronal mientras asegura el cumplimiento inequívoco de las leyes de la teoría armónica.
-
-\subsection{Codificación de tonalidades, modos e inducción de mutaciones}
-
-Para parametrizar matemáticamente el comportamiento del filtro y del algoritmo genético, se requiere una formalización algebraica estricta del espacio de alturas y modos musicales. La clase de alturas (pitch class) se modela sobre el anillo cociente $\mathbb{Z}_{12} = \{0, 1, 2, \dots, 11\}$, donde cada entero representa una nota musical del temperamento igual, tomando a Do ($C$) como el origen de coordenadas $0$:
-\begin{equation}
-    C \equiv 0, \quad C\# \equiv 1, \quad D \equiv 2, \quad \dots, \quad B \equiv 11
-\end{equation}
-
-La tónica de la escala se codifica mediante un parámetro entero $T \in \{1, 2, \dots, 12\}$, el cual se transforma linealmente al espacio $\mathbb{Z}_{12}$ a través de la función de proyección:
-\begin{equation}
-    t_0 = (T - 1) \pmod{12}
-\end{equation}
-Esta tónica sirve como el origen tonal absoluto de la composición.
-
-Los modos eclesiásticos o modos griegos diatónicos se codifican mediante un parámetro de modo $M \in \{1, 2, \dots, 7\}$. Cada modo $M$ se define matemáticamente como un conjunto ordenado de siete intervalos relativos $\mathcal{I}_M = \{i_0, i_1, \dots, i_6\} \subset \mathbb{Z}_{12}$ que representan las distancias en semitonos desde el centro tonal $t_0$. Los modos se estructuran algebraicamente según los siguientes vectores de intervalos:
+Para formalizar las restricciones tonales y modales, la tónica seleccionada por el usuario $T \in \{1, 2, \dots, 12\}$ se proyecta al anillo $\mathbb{Z}_{12}$ como $t_0 = (T - 1) \bmod 12$, y el modo griego $M \in \{1, \dots, 7\}$ define la tupla de intervalos acumulados $\mathcal{I}_M$:
 \begin{align}
-    \mathcal{I}_1 \text{ (Jónico)} &= \{0, 2, 4, 5, 7, 9, 11\} \\
-    \mathcal{I}_2 \text{ (Dórico)} &= \{0, 2, 3, 5, 7, 9, 10\} \\
-    \mathcal{I}_3 \text{ (Frigio)} &= \{0, 1, 3, 5, 7, 8, 10\} \\
-    \mathcal{I}_4 \text{ (Lidio)} &= \{0, 2, 4, 6, 7, 9, 11\} \\
-    \mathcal{I}_5 \text{ (Mixolidio)} &= \{0, 2, 4, 5, 7, 9, 10\} \\
-    \mathcal{I}_6 \text{ (Eólico)} &= \{0, 2, 3, 5, 7, 8, 10\} \\
-    \mathcal{I}_7 \text{ (Locrio)} &= \{0, 1, 3, 5, 6, 8, 10\}
+    \mathcal{I}_1 \text{ (Jónico)} &= (0, 2, 4, 5, 7, 9, 11), &
+    \mathcal{I}_2 \text{ (Dórico)} &= (0, 2, 3, 5, 7, 9, 10), \nonumber \\
+    \mathcal{I}_3 \text{ (Frigio)} &= (0, 1, 3, 5, 7, 8, 10), &
+    \mathcal{I}_4 \text{ (Lidio)} &= (0, 2, 4, 6, 7, 9, 11), \label{eq:modos_griegos} \\
+    \mathcal{I}_5 \text{ (Mixolidio)} &= (0, 2, 4, 5, 7, 9, 10), &
+    \mathcal{I}_6 \text{ (Eólico)} &= (0, 2, 3, 5, 7, 8, 10), \nonumber \\
+    \mathcal{I}_7 \text{ (Locrio)} &= (0, 1, 3, 5, 6, 8, 10). \nonumber
 \end{align}
 
-Dado un par de parámetros $(T, M)$, la escala diatónica activa en el sistema se denota como el conjunto $\mathcal{D}_{T,M} \subset \mathbb{Z}_{12}$, definido formalmente como la traslación del conjunto de intervalos modales respecto a la tónica:
+La escala diatónica activa $\mathcal{D}_{T,M} \subset \mathbb{Z}_{12}$ queda definida por la traslación modular:
 \begin{equation}
-    \mathcal{D}_{T,M} = \{ (t_0 + i) \pmod{12} \mid i \in \mathcal{I}_M \}
+    \mathcal{D}_{T,M} = \{(t_0 + i) \bmod 12 \mid i \in \mathcal{I}_M\}.
+    \label{eq:escala_diatonica}
 \end{equation}
 
-Una nota representada por una clase de altura $pc$ se define como diatónica si y solo si $pc \in \mathcal{D}_{T,M}$. En caso contrario, se define como una nota cromática o no diatónica.
+Para evaluar el contrapunto a dos voces cuando el compositor no provee un bajo externo, el sistema genera de forma determinista un \textit{cantus firmus} funcional $\mathbf{c} = (c_0, c_1, \dots, c_{N-1})$ en tesitura de bajo (MIDI $[36, 55]$) siguiendo la progresión funcional $\mathrm{I}-\mathrm{IV}-\mathrm{V}-\mathrm{I}-\mathrm{vi}-\mathrm{ii}-\mathrm{V}-\mathrm{I}$ adaptada al modo activo. Sea $p_i$ la altura MIDI de la voz melódica y $c_{k(i)}$ la nota simultánea del \textit{cantus firmus}, con intervalo vertical $v_i = (p_i - c_{k(i)}) \bmod 12$ y restricción de no cruzamiento ($p_i > c_{k(i)}$). El conjunto de consonancias válidas de Fux es $\mathcal{C} = \{0, 3, 4, 7, 8, 9\}$ (unísono/octava, terceras, quinta justa y sextas), siendo $\mathcal{C}_{\text{perf}} = \{0, 7\}$ las consonancias perfectas y $\{1, 2, 5, 6, 10, 11\}$ las disonancias prohibidas en tiempo fuerte (incluyendo la cuarta justa a dos voces). Las cuatro especies de Fux \cite{fux1965study} se codifican en nodos condicionales explícitos:
 
-En el marco evolutivo del sistema, el algoritmo genético interactivo opera sobre una población de cromosomas. Cada cromosoma es una matriz de melodía $\mathbf{M}$ de dimensiones $N \times 4$. La optimización de la red neuronal y la búsqueda de trayectorias melódicas estéticas dependen de los operadores genéticos de cruce y mutación aplicados a estas matrices. 
-
-El operador de cruce (crossover) recibe dos matrices progenitoras $\mathbf{P}_A, \mathbf{P}_B \in \mathbb{R}^{N \times 4}$ y genera un hijo $\mathbf{H} \in \mathbb{R}^{N \times 4}$ mediante un corte de punto único. Sea $k \in \{1, 2, \dots, N-2\}$ un punto de corte aleatorio. El hijo resultante se construye mediante la concatenación vertical:
-\begin{equation}
-    \mathbf{H} = \begin{bmatrix} \mathbf{P}_A[0 \dots k-1] \\ \mathbf{P}_B[k \dots N-1] \end{bmatrix}
-\end{equation}
-
-El operador de mutación introduce variabilidad en el cromosoma con una probabilidad por gen de $p_m$. Para asegurar que las mutaciones generen individuos que posean sentido biológico y técnico para la red neuronal recurrente, las mutaciones se especializan de acuerdo a las características físicas del parámetro alterado:
 \begin{enumerate}
-    \item \textbf{Mutación de la Duración ($d_j$):} Si el parámetro rítmico de la nota en la posición $j$ es seleccionado para mutar, su valor se altera aleatoriamente sustituyéndose por un elemento del conjunto discreto de duraciones musicales válidas:
-    \begin{equation}
-        d_j \in \mathcal{U}_{\text{duraciones}} = \{0.25, 0.50, 0.75, 1.00, 1.50, 2.00, 3.00, 4.00\}
-    \end{equation}
-    Este conjunto discreto representa subdivisiones que van desde la semicorchea ($0.25$) hasta la redonda ($4.00$) en términos relativos, asegurando la consistencia rítmica de la partitura.
-    
-    \item \textbf{Mutación de la Altura ($pc_j$) con sentido estructural:} Si la altura de la nota en la posición $j$ muta, el sistema selecciona de manera uniforme un nuevo valor de clase de altura $pc'_j \in \mathcal{D}_{T,M}$. La asignación directa de una nota arbitraria destruiría la coherencia interválica local de la melodía y generaría saltos melódicos no deseados de gran amplitud. Para evitar este efecto, se calcula la diferencia en semitonos $\delta \in \mathbb{Z}$ entre la nueva nota y la nota antigua:
-    \begin{equation}
-        \delta = pc'_j - pc_j
-    \end{equation}
-    Esta diferencia se normaliza al intervalo diatónico más corto mediante:
-    \begin{equation}
-        \delta_n = \begin{cases} \delta - 12 & \text{si } \delta > 6 \\ \delta + 12 & \text{si } \delta \le -6 \\ \delta & \text{en otro caso} \end{cases}
-    \end{equation}
-    
-    Para inducir la mutación de forma que "haga sentido" al codificador y al decodificador matricial, el algoritmo actualiza localmente tres variables de la matriz de forma simultánea:
-    \begin{itemize}
-        \item La clase de altura del gen mutado se actualiza: $pc_j \leftarrow pc'_j$.
-        \item El grado de la escala se re-calcula usando la función de correspondencia diatónica: $deg_j \leftarrow g(pc'_j, t_0, \mathcal{I}_M)$.
-        \item Se ajustan de forma balanceada las relaciones interválicas adyacentes para encapsular la mutación. El intervalo en tonos del evento actual se incrementa sumando la mitad de la desviación de semitonos:
-        \begin{equation}
-            int_j \leftarrow int_j + \frac{\delta_n}{2}
-        \end{equation}
-        Para evitar que esta alteración desplace de forma absoluta e indeseada todas las notas subsiguientes de la melodía (lo que arruinaría la progresión temática previa), se sustrae exactamente la misma cantidad al intervalo de la siguiente nota:
-        \begin{equation}
-            int_{j+1} \leftarrow int_{j+1} - \frac{\delta_n}{2}
-        \end{equation}
-        Si $j = N-1$ (la última nota de la secuencia), solo se altera $int_j$. Este mecanismo de conservación garantiza la preservación del contorno de alturas absoluto aguas abajo de la mutación.
-    \end{itemize}
+    \item \textbf{Primera especie ($1:1$, nota contra nota):} Cada nota $p_i$ se alinea con $c_i$ ($k(i) = i$) y debe satisfacer $v_i \in \mathcal{C}$. Se prohíben quintas paralelas ($v_{i-1} = v_i = 7$), octavas o unísonos paralelos ($v_{i-1} = v_i = 0$) y paralelismos ocultos/directos (movimiento directo $(p_i - p_{i-1})(c_i - c_{i-1}) > 0$ hacia $v_i \in \mathcal{C}_{\text{perf}}$ con salto $|p_i - p_{i-1}| > 2$).
+    \item \textbf{Segunda especie ($2:1$, dos notas contra una):} $k(i) = \lfloor i/2 \rfloor$. En tiempo fuerte ($i \equiv 0 \pmod{2}$) se exige consonancia y ausencia de paralelas/ocultas; en tiempo débil ($i \equiv 1 \pmod{2}$) se admite disonancia únicamente si constituye una \textit{nota de paso} válida: $|p_i - p_{i-1}| \in \{1, 2\}$, $|p_{i+1} - p_i| \in \{1, 2\}$ y $(p_i - p_{i-1})(p_{i+1} - p_i) > 0$.
+    \item \textbf{Tercera especie ($4:1$, cuatro notas contra una):} $k(i) = \lfloor i/4 \rfloor$. En tiempo fuerte ($i \equiv 0 \pmod{4}$) se exige consonancia; en tiempos débiles se admiten disonancias únicamente como nota de paso, \textit{bordadura} ($|p_i - p_{i-1}| \in \{1, 2\}$ con $p_{i+1} = p_{i-1}$) o \textit{cambiata} de Fux (salto descendente de tercera $p_{i+1} - p_i \in \{-3, -4\}$ seguido de grado conjunto ascendente $p_{i+2} - p_{i+1} \in \{1, 2\}$).
+    \item \textbf{Cuarta especie (síncopas y retardos):} $k(i) = \lfloor i/2 \rfloor$. La nota preparada en tiempo débil se liga al tiempo fuerte siguiente ($p_i = p_{i-1}$ para $i > 0$ par); si resulta disonante frente al nuevo bajo $c_{k(i)}$, debe resolver obligatoriamente en el tiempo débil siguiente por grado conjunto descendente ($p_{i-1} - p_i \in \{1, 2\}$) hacia una consonancia ($v_i \in \mathcal{C}$).
 \end{enumerate}
 
+Adicionalmente, el sistema provee un \textbf{modo completo híbrido} (\texttt{ESPECIE\_COMPLETA}) que combina diatonía estricta, consonancia en tiempos fuertes, supresión de paralelas/ocultas y admisión de notas de paso, bordaduras y \textit{cambiata} en tiempos débiles, así como un \textbf{modo libre} (\texttt{ESPECIE\_LIBRE}) que aplica cotas configurables sobre alteraciones cromáticas (\texttt{max\_non\_diatonic}), saltos de tercera (\texttt{max\_skips}, $\Delta \in \{3, 4\}$) y saltos amplios (\texttt{max\_leaps}, $\Delta \ge 5$), preservando también los unísonos ($\Delta = 0$).
+
 \subsection{Lógica de poda y validación de secuencias candidatas}
+\label{subsec:logica_poda}
 
-El proceso de validación y poda de las melodías candidatas propuestas por el modelo estocástico se efectúa de manera secuencial a través de un árbol de decisión determinista. Este árbol analiza cada evento melódico y sus relaciones interválicas previas para detectar violaciones a las restricciones tonales y de conducción de voces.
+El filtro determinista recorre iterativamente la secuencia reconstruida $P = (p_0, p_1, \dots, p_{N-1})$ con $p_0 = \mathrm{start\_note}$ y $p_i = p_{i-1} + \operatorname{round}(2\,\mathrm{int}_i)$ para $i \ge 1$. Cuando un evento $p_i$ infringe alguna regla del nodo de decisión activo, se resuelve el problema discreto de proyección mínima (Ecuación~\eqref{eq:proyeccion_cap3}):
+\begin{equation}
+    \hat{p}_i = \arg\min_{\substack{q \in [53, 84] \\ q \bmod 12 \in \mathcal{D}_{T,M},\; \Psi_E(q)=1}} |q - p_i|,
+    \label{eq:proyeccion_cap3}
+\end{equation}
+donde $\Psi_E(q) = 1$ indica que el candidato $q$ satisface todas las restricciones de la especie $E$ respecto a $p_{i-1}$, $c_{k(i)}$, $c_{k(i-1)}$ y el contexto $p_{i+1}, p_{i+2}$. La Figura~\ref{fig:algoritmo_arbol} formaliza el algoritmo iterativo de validación y poda implementado en \texttt{filtro\_arbol\_decision.py}.
 
-En la teoría de conducción de voces y contrapunto, los intervalos musicales se clasifican rigurosamente por su amplitud física en semitonos absolutos $\Delta = |p_t - p_{t-1}|$:
-\begin{itemize}
-    \item \textbf{Paso o Grado Conjunto (Step):} Movimiento de $1$ o $2$ semitonos (segunda menor o segunda mayor). Representa la máxima suavidad melódica.
-    \item \textbf{Salto Corto (Skip):} Movimiento de $3$ o $4$ semitonos (tercera menor o tercera mayor). Introduce una tensión moderada pero fluida.
-    \item \textbf{Salto Largo (Leap):} Movimiento de $5$ o más semitonos (cuarta justa, quinta justa o mayores). Introduce una gran tensión y debe resolverse de forma contraria para mantener la cantabilidad.
-\end{itemize}
+\begin{figure}[H]
+\centering
+\fbox{\begin{minipage}{0.95\textwidth}
+\small
+\textbf{Algoritmo 1:} Árbol de decisión determinista para validación contrapuntística y métrica (\texttt{apply\_decision\_tree\_filter}).\\[-0.4em]
+\hrule
+\vspace{0.4em}
+\textbf{Entrada:} Matriz candidata $\mathbf{M} \in \mathbb{R}^{N \times 4}$; tónica $T \in \{1,\dots,12\}$; modo $M \in \{1,\dots,7\}$; especie $E \in \{0,\dots,5\}$; \textit{cantus firmus} $\mathbf{c}$ (opcional); signatura métrica $(n_{\text{num}}, n_{\text{den}})$; nota inicial $p_{\text{ini}}$.\\
+\textbf{Salida:} Matriz filtrada y normalizada $\mathbf{M}' \in \mathbb{R}^{N \times 4}$.
+\begin{enumerate}\setlength{\itemsep}{2pt}
+    \item Calcular $t_0 \leftarrow (T - 1) \bmod 12$ y construir la escala diatónica $\mathcal{D}_{T,M}$ (Ec.~\eqref{eq:escala_diatonica}).
+    \item Si $\mathbf{c}$ es nulo, generar el bajo funcional determinista $\mathbf{c} = (c_0, \dots, c_{N-1})$.
+    \item Reconstruir alturas crudas $P = (p_0, \dots, p_{N-1})$ a partir de $p_{\text{ini}}$ y la columna $\mathrm{int}_j$.
+    \item \textbf{Para} $i = 0, 1, \dots, N-1$:
+    \begin{enumerate}\setlength{\itemsep}{1pt}
+        \item Determinar el índice del bajo $k(i)$ y si el pulso $i$ es tiempo fuerte según la especie $E$.
+        \item \textit{Nodo 1 (Diatonía):} Verificar $(p_i \bmod 12) \in \mathcal{D}_{T,M}$ (o cuota \texttt{max\_non\_diatonic} en modo libre).
+        \item \textit{Nodo 2 (Consonancia / Suspensión):} Si $E \neq 0$, verificar consonancia en tiempo fuerte (o ligadura/resolución descendente si $E = 4$).
+        \item \textit{Nodo 3 (Paralelismos):} Verificar ausencia de $5.\textsuperscript{as}$ y $8.\textsuperscript{as}$ paralelas u ocultas frente a $(p_{i-1}, c_{k(i-1)})$.
+        \item \textit{Nodo 4 (Disonancias débiles):} En tiempos débiles ($E \in \{2, 3, 5\}$), validar nota de paso, bordadura o \textit{cambiata}.
+        \item Si algún nodo marca infracción, proyectar $\hat{p}_i$ mediante intervención mínima (Ec.~\eqref{eq:proyeccion_cap3}); en caso contrario, conservar $\hat{p}_i \leftarrow p_i$.
+    \end{enumerate}
+    \item Si se especificó signatura métrica $(n_{\text{num}}, n_{\text{den}})$, cuantizar las duraciones $d_j$ a la cuadrícula rítmica del compás ($n_{\text{num}} \cdot 16 / n_{\text{den}}$ semicorcheas).
+    \item Recalcular en $\mathbf{M}'$ las columnas $\mathrm{pc}_i = \hat{p}_i \bmod 12$, $\mathrm{deg}_i = G(\mathrm{pc}_i, t_0, \mathcal{I}_M)$ e $\mathrm{int}_i = (\hat{p}_i - \hat{p}_{i-1})/2$ (con $\hat{p}_{-1} = p_{\text{ini}}$).
+    \item \textbf{Retornar} $\mathbf{M}'$.
+\end{enumerate}
+\end{minipage}}
+\caption{Algoritmo iterativo del filtro determinista basado en árbol de decisión de contrapunto estricto.}
+\label{fig:algoritmo_arbol}
+\end{figure}
 
-El árbol de decisión opera sobre la secuencia melódica aplicando un algoritmo recursivo de validación. La lógica interna de este árbol se describe mediante la secuencia de pruebas lógicas y ramificaciones condicionales estructuradas a continuación:
+Este mecanismo de reparación local evita que la melodía sea destruida o colapsada a secuencias triviales, corrigiendo únicamente las desviaciones puntuales y manteniendo una alta similitud de contorno melódico.
 
-\begin{verbatim}
-\caption{Algoritmo del Árbol de Decisión para Corrección de Melodías}
-\begin{algorithmic}[1]
-\REQUIRE Matriz de melodía original $\mathbf{M}$, parámetros $T, M, \text{max\_skips}, \text{max\_leaps}, \text{max\_non\_diatonic}$
-\ENSURE Matriz de melodía filtrada y corregida $\mathbf{M}'$
-\STATE Obtener la escala diatónica activa $\mathcal{D}_{T,M}$ y la tónica $t_0$.
-\STATE Inicializar contadores: $c_{\text{crom}} \leftarrow 0$, $c_{\text{skips}} \leftarrow 0$, $c_{\text{leaps}} \leftarrow 0$.
-\STATE Reconstruir las alturas MIDI absolutas $P = \{p_0, p_1, \dots, p_{N-1}\}$ a partir de la columna de intervalos de $\mathbf{M}$.
-\FOR{$i = 0$ \TO $N-1$}
-    \STATE $pc \leftarrow p_i \pmod{12}$
-    \COMMENT{\textbf{Nodo de Decisión 1: Diatonicidad}}
-    \IF{$pc \notin \mathcal{D}_{T,M}$}
-        \COMMENT{\textbf{Nodo de Decisión 2: Límite Cromático}}
-        \IF{$c_{\text{crom}} \ge \text{max\_non\_diatonic}$}
-            \STATE Modificar $p_i \leftarrow \text{get\_nearest\_diatonic}(p_i, \mathcal{D}_{T,M})$
-            \STATE Actualizar $pc \leftarrow p_i \pmod{12}$
-        \ELSE
-            \STATE $c_{\text{crom}} \leftarrow c_{\text{crom}} + 1$
-        \ENDIF
-    \ENDIF
-    \IF{$i > 0$}
-        \STATE $\text{intervalo} \leftarrow p_i - p_{i-1}$
-        \STATE $\Delta \leftarrow |\text{intervalo}|$
-        \COMMENT{\textbf{Nodo de Decisión 3: Clasificación de Saltos}}
-        \IF{$\Delta \in \{3, 4\}$}
-            \COMMENT{\textbf{Nodo de Decisión 4: Límite de Skips}}
-            \IF{$c_{\text{skips}} \ge \text{max\_skips}$}
-                \STATE $\text{dirección} \leftarrow \text{signo}(\text{intervalo})$
-                \STATE $\text{step\_size} \leftarrow \text{diatonic\_step}(p_{i-1}, \text{dirección}, \mathcal{D}_{T,M})$
-                \STATE $p_i \leftarrow p_{i-1} + \text{dirección} \times \text{step\_size}$
-                \STATE Asegurar $p_i$ diatónico.
-            \ELSE
-                \STATE $c_{\text{skips}} \leftarrow c_{\text{skips}} + 1$
-            \ENDIF
-        \ELSIF{$\Delta \ge 5$}
-            \COMMENT{\textbf{Nodo de Decisión 5: Límite de Leaps}}
-            \IF{$c_{\text{leaps}} \ge \text{max\_leaps}$}
-                \STATE $\text{dirección} \leftarrow \text{signo}(\text{intervalo})$
-                \COMMENT{\textbf{Intento de degradación suave a Skip}}
-                \IF{$c_{\text{skips}} < \text{max\_skips}$}
-                    \STATE $p_i \leftarrow p_{i-1} + \text{dirección} \times 3$
-                    \IF{$p_i \pmod{12} \notin \mathcal{D}_{T,M}$}
-                        \STATE $p_i \leftarrow p_{i-1} + \text{dirección} \times 4$
-                    \ENDIF
-                    \STATE Asegurar $p_i$ diatónico.
-                    \STATE $c_{\text{skips}} \leftarrow c_{\text{skips}} + 1$
-                \ELSE
-                    \COMMENT{\textbf{Forzar reducción estricta a Step}}
-                    \STATE $\text{step\_size} \leftarrow \text{diatonic\_step}(p_{i-1}, \text{dirección}, \mathcal{D}_{T,M})$
-                    \STATE $p_i \leftarrow p_{i-1} + \text{dirección} \times \text{step\_size}$
-                    \STATE Asegurar $p_i$ diatónico.
-                \ENDIF
-            \ELSE
-                \STATE $c_{\text{leaps}} \leftarrow c_{\text{leaps}} + 1$
-            \ENDIF
-        \ENDIF
-    \ENDIF
-\ENDFOR
-\STATE Re-calcular los parámetros de la matriz $\mathbf{M}'$ basándose en las nuevas alturas corregidas $P$.
-\RETURN $\mathbf{M}'$
-\end{verbatim}
+\subsection{Interfaz de parametrización: Tonalidad, modo y métrica}
+\label{subsec:interfaz_parametrizacion}
 
-La función $\text{diatonic\_step}(pitch, dir, \text{escala})$ calcula la distancia al siguiente grado de la escala en la dirección indicada. Si la escala activa requiere un movimiento de $2$ semitonos, la función retorna $2$. Si el grado diatónico se encuentra a una distancia de segunda menor, retorna $1$.
+El control determinista del compositor se gestiona mediante los parámetros expuestos en la interfaz gráfica y de línea de comandos, resumidos en la Tabla~\ref{tab:harmonic-filter-parameters}.
 
-Este mecanismo de poda asegura que si la red neuronal propone una melodía que salta abruptamente de forma repetida (ej. una sucesión de quintas y octavas disjuntas), el árbol de decisión interviene y "poda" la curva melódica, aproximando las notas a pasos diatónicos más cercanos. La validación se realiza de forma secuencial y cronológica para imitar el proceso humano de corrección y revisión melódica.
-
-\subsection{Interfaz de parametrización: Tonalidad y modo}
-
-El control creativo del sistema híbrido se canaliza mediante una interfaz de parametrización interactiva que actúa sobre los umbrales lógicos del árbol de decisión y los operadores evolutivos. Esta parametrización otorga al usuario un control exhaustivo sobre el nivel de disonancia, la agilidad de los saltos y el rigor estructural del material generado. 
-
-La parametrización se gestiona de forma interactiva y permite regular las siguientes restricciones fundamentales:
 \begin{table}[H]
 \centering
-\caption{Parámetros de la interfaz condicional del filtro armónico.}
+\caption{Parámetros de la interfaz condicional del filtro armónico y contrapuntístico.}
 \label{tab:harmonic-filter-parameters}
-
-\begin{tabular}{|l|c|p{8cm}|}
-\hline
-\textbf{Parámetro} &
-\textbf{Rango de Entrada} &
-\textbf{Efecto en la Salida Melódica}
-\\ \hline
-
-\texttt{tonic} &
-$1 \leq T \leq 12$ &
-Define el centro tonal absoluto de la composición.
-\\ \hline
-
-\texttt{greek\_mode} &
-$1 \leq M \leq 7$ &
-Selecciona la distribución intervalar diatónica correspondiente al modo griego.
-\\ \hline
-
-\texttt{max\_skips} &
-$\geq 0$ &
-Controla la cantidad máxima de intervalos de tercera (3 o 4 semitonos).
-\\ \hline
-
-\texttt{max\_leaps} &
-$\geq 0$ &
-Controla la cantidad máxima de saltos amplios ($\geq 5$ semitonos).
-\\ \hline
-
-\texttt{max\_non\_diatonic} &
-$\geq 0$ &
-Regula la presencia de notas cromáticas o alteraciones accidentales.
-\\ \hline
-
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.4cm} >{\centering\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{7.4cm}}
+\toprule
+\textbf{Parámetro} & \textbf{Dominio} & \textbf{Efecto en la salida melódica} \\
+\midrule
+\texttt{tonic} & $T \in \{1,\dots,12\}$ & Define el centro tonal absoluto ($\mathrm{Do}=1, \dots, \mathrm{Si}=12$). \\
+\texttt{greek\_mode} & $M \in \{1,\dots,7\}$ & Selecciona la distribución interválica de uno de los siete modos griegos. \\
+\texttt{species\_mode} & $E \in \{0,\dots,5\}$ & Elige el nivel de rigor contrapuntístico (libre, 1.\textsuperscript{a}--4.\textsuperscript{a} especie o completo). \\
+\texttt{time\_signature} & $(n_{\text{num}}, n_{\text{den}})$ & Impone cuadratura métrica por compás (p. ej., $4/4$, $3/4$, $6/8$) y metaevento SMF. \\
+\texttt{max\_skips} & $\mathbb{Z}_{\ge 0}$ & Controla el máximo de saltos de tercera ($3$ o $4$ semitonos) en modo libre. \\
+\texttt{max\_leaps} & $\mathbb{Z}_{\ge 0}$ & Controla el máximo de saltos amplios ($\ge 5$ semitonos) en modo libre. \\
+\texttt{max\_non\_diatonic} & $\mathbb{Z}_{\ge 0}$ & Regula la cuota de notas cromáticas accidentales en modo libre ($0$ en modo estricto). \\
+\bottomrule
 \end{tabular}
 \end{table}
 
-
-La interacción de estos parámetros define el comportamiento del sistema en un continuo que va desde la rigidez académica hasta la experimentación libre:
-\begin{itemize}
-    \item \textbf{Configuración de Contrapunto Estricto:} Si el usuario parametriza $\text{max\_non\_diatonic} = 0$, $\text{max\_leaps} = 0$ y $\text{max\_skips} = 2$, el árbol de decisión podará de forma agresiva cualquier intento del modelo neuronal de realizar cromatismos o saltos melódicos pronunciados. El resultado será una melodía suave, principalmente por grados conjuntos, muy alineada con el estilo vocal del Renacimiento y las reglas de conducción clásicas.
-    
-    \item \textbf{Configuración de Expresividad Cromática Moderada:} Al relajar los parámetros a $\text{max\_non\_diatonic} = 3$, $\text{max\_skips} = 5$ y $\text{max\_leaps} = 2$, el árbol de decisión amplía su umbral de tolerancia. Esto permite la aparición controlada de notas accidentales de paso y saltos expresivos (ej. intervalos de quinta o sexta justa), dotando a la melodía de una estética más cercana al romanticismo o al jazz modal, sin llegar a colapsar en la atonalidad desorganizada.
-\end{itemize}
-
-Esta modularidad demuestra que la arquitectura neurosimbólica no limita la expresividad artística de la red neuronal. Por el contrario, la encauza mediante un conjunto dinámico de directrices técnicas controladas por el compositor. Esto permite al investigador explorar diferentes estilos musicales y regular de manera precisa el equilibrio entre la exploración probabilística del modelo recurrente y la explotación normativa del sistema de reglas simbólicas.
+La combinación de los parámetros de la Tabla~\ref{tab:harmonic-filter-parameters} permite transitar de manera continua desde un régimen de \textbf{contrapunto estricto} ($E \in \{1,\dots,5\}$, $\mathrm{max\_non\_diatonic} = 0$, adherencia diatónica del $100\%$) hasta configuraciones de \textbf{expresividad cromática moderada} en modo libre ($E = 0$, tolerando alteraciones accidentales y saltos expresivos como quintas justas o sextas mayores y menores), sin perder nunca la coherencia estructural ni el control métrico.
 
 \section{Optimización Evolutiva}
+\label{sec:optimizacion_evolutiva}
 
-La generación de material musical mediante inteligencia artificial a menudo se enfrenta al problema de la formalización objetiva de la estética. Mientras que la precisión técnica de una red neuronal puede medirse mediante pérdidas matemáticas tradicionales, las cualidades expresivas y estilísticas del arte son esquivas a las métricas computacionales puras. Para solventar este distanciamiento entre la cuantificación algorítmica y la valoración artística, se integra un Algoritmo Genético Interactivo (IGA, por sus siglas en inglés). Esta técnica evolutiva incorpora al compositor directamente en el bucle de optimización ("`human-in-the-loop`"), utilizando la preferencia humana como la función de aptitud o \textit{fitness} que guía el proceso selectivo y dirige la convergencia de la población hacia territorios melódicos estéticamente satisfactorios.
-
-El ciclo evolutivo del algoritmo propuesto sigue un flujo estructurado de cinco etapas:
+Para incorporar las preferencias estilísticas del compositor dentro del ciclo generativo sin depender exclusivamente de la pérdida estadística MSE, la arquitectura integra un subsistema evolutivo de dos niveles que combina la participación humana (\enquote{\textit{human-in-the-loop}}) \cite{takagi2001interactive} con evaluación automática de arquitecturas neuronales \cite{stanley2019designing}:
 \begin{enumerate}
-    \item \textbf{Inicialización:} Se genera una población inicial de 10 cromosomas (matrices de melodía) de forma aleatoria, bajo las restricciones diatónicas básicas de la tonalidad y modo seleccionados.
-    \item \textbf{Evaluación y Selección Interactiva:} El usuario analiza las melodías representadas simbólicamente y selecciona de forma directa aquellos individuos que se alinean con sus preferencias estéticas.
-    \text{Backup de Generación:} Las matrices seleccionadas y el resto de la población se guardan en un registro histórico indexado temporalmente para permitir auditorías y retrocesos.
-    \item \textbf{Cruce (Crossover):} Se eligen aleatoriamente parejas de padres del grupo seleccionado y se recombinan para heredar estructuras motivacionales a los descendientes.
-    \item \textbf{Mutación:} Se introducen perturbaciones estocásticas localizadas en los genes de altura y duración rítmica, asegurando la diversidad genotípica y evitando la convergencia prematura.
+    \item \textbf{Nivel 1 — Algoritmo genético interactivo de poblaciones melódicas (\texttt{optimizador\_genetico.py}):} Evoluciona una población de $P = 10$ cromosomas matriciales de melodía ($\mathbf{M} \in \mathbb{R}^{N \times 4}$) mediante inicialización diatónica, evaluación y selección interactiva del compositor, respaldo histórico indexado temporalmente en \texttt{matrices\_entrada/historial/}, cruce de punto único con continuidad interválica y mutación localizada.
+    \item \textbf{Nivel 2 — Neuroevolución de la arquitectura neuronal (\texttt{optimizador\_arquitectura.py}):} A partir de la melodía predilecta seleccionada por el compositor, evoluciona una población de cromosomas arquitectónicos (matrices de capas $\mathbf{C}$ de \texttt{arquitectura\_tensor.txt}) durante $G$ generaciones evaluando una función de aptitud que combina ajuste a la melodía predilecta (inverso de MSE), adherencia diatónica, suavidad de conducción y parsimonia paramétrica, actualizando la arquitectura campeona y ejecutando ajuste fino (\textit{fine-tuning}) del modelo.
 \end{enumerate}
 
-\subsection{Definición del cromosoma}
+\subsection{Definición del cromosoma: Representación de la estructura musical y estilo}
+\label{subsec:definicion_cromosoma}
 
-En el contexto de este algoritmo, el genotipo de cada individuo melódico se codifica mediante un cromosoma matricial $\mathbf{M} \in \mathbb{R}^{N \times 4}$, donde $N$ representa la longitud de la melodía expresada en número de notas consecutivas. Cada locus $j \in \{0, 1, \dots, N-1\}$ dentro del cromosoma representa un gen compuesto por cuatro alelos específicos que determinan la física de la nota musical:
-\begin{equation}
-    \mathbf{g}_j = \big[ pc_j, d_j, deg_j, int_j \big]
-\end{equation}
-
-Los alelos que componen cada gen se definen teóricamente a continuación:
+En el Nivel 1 (evolución melódica), el genotipo de cada individuo es una matriz $\mathbf{M} \in \mathbb{R}^{N \times 4}$, donde cada fila o gen $\mathbf{g}_j = [\mathrm{pc}_j, d_j, \mathrm{deg}_j, \mathrm{int}_j]$ ($j \in \{0, \dots, N-1\}$) encapsula cuatro alelos:
 \begin{itemize}
-    \item \textbf{Clase de Altura ($pc_j \in \mathbb{Z}_{12}$):} Primer alelo, codificado como un entero modular que representa la nota musical en el temperamento igual de doce tonos. Captura la identidad absoluta de la nota en la octava base (ej. $0$ para Do, $7$ para Sol).
-    \item \textbf{Duración Rítmica ($d_j \in \mathbb{R}^+$):} Segundo alelo, codificado como un valor real que representa la magnitud temporal del evento musical en unidades relativas, tomando como unidad base ($1.00$) la duración de una semicorchea o un pulso de subdivisión del reloj.
-    \item \textbf{Grado Escalar ($deg_j \in \mathbb{R}$):} Tercer alelo, que indica el valor armónico relativo de la nota dentro de la escala activa. Es un número que identifica si la nota es diatónica estricta (ej. $1.0, 2.0, \dots$) o si presenta alteraciones cromáticas intermedias (ej. $1.5, 2.5$).
-    \item \textbf{Intervalo Relativo ($int_j \in \mathbb{R}$):} Cuarto alelo, que describe la diferencia de altura en tonos entre la nota actual y la nota precedente. Este gen es fundamental para capturar el perfil de alturas o contorno melódico de la secuencia musical.
+    \item \textbf{Clase de altura ($\mathrm{pc}_j \in \mathbb{Z}_{12}$):} Identidad cromática de la nota módulo octava (p. ej., $0$ para Do, $7$ para Sol).
+    \item \textbf{Duración rítmica ($d_j \in \mathcal{U}_{\text{dur}}$):} Magnitud temporal expresada en unidades de semicorchea ($1.0 = \text{semicorchea}$, $2.0 = \text{corchea}$, $4.0 = \text{negra}$, $8.0 = \text{blanca}$), asegurando consistencia dimensional directa con \texttt{procesador\_midi.py}.
+    \item \textbf{Grado escalar ($\mathrm{deg}_j \in [1.0, 7.5]$):} Posición funcional respecto a la escala diatónica activa $\mathcal{D}_{T,M}$.
+    \item \textbf{Intervalo relativo ($\mathrm{int}_j \in [-6.0, 6.0]$):} Diferencia de altura en tonos respecto a la nota precedente.
 \end{itemize}
 
-Esta estructura matricial híbrida destaca por su capacidad de representar de forma simultánea tanto las propiedades absolutas del evento musical ($pc_j, d_j$) como sus relaciones estructurales y gramaticales respecto al entorno y el tiempo ($deg_j, int_j$). Esto dota al cromosoma de una gran robustez frente a las operaciones de cruce y mutación, manteniendo la coherencia interna de los datos.
+En el Nivel 2 (neuroevolución), el cromosoma arquitectónico $\mathbf{C} = [\mathbf{c}_1; \dots; \mathbf{c}_K]$ agrupa $K \in [3, 5]$ genes de capa descritos en la Ecuación~\eqref{eq:gen_arquitectura}, determinando la capacidad representacional del núcleo generativo que asimilará el estilo del compositor.
 
 \subsection{Operadores genéticos: Cruce y mutación aplicados a la notación simbólica}
+\label{subsec:operadores_geneticos}
 
-Los operadores de cruce y mutación son los encargados de guiar la exploración en el espacio de diseño melódico. En el sistema desarrollado, estos operadores se han adaptado de forma estricta a la notación simbólica y matricial del modelo.
+En el Nivel 1, los operadores genéticos están adaptados para preservar la consistencia interna entre los cuatro alelos de la matriz melódica:
 
-El operador de cruce (crossover) hereda la estructura formal de las melodías progenitoras dividiendo las matrices en un punto de corte aleatorio. Dadas dos matrices progenitoras seleccionadas por el usuario, $\mathbf{P}_A$ y $\mathbf{P}_B$, el operador selecciona uniformemente un índice de nota $k \in \{1, 2, \dots, N-2\}$ y ensambla al hijo $\mathbf{H}$ según la ecuación:
-\begin{equation}
-    \mathbf{H} = \begin{bmatrix} \mathbf{P}_A[0 \dots k-1] \\ \mathbf{P}_B[k \dots N-1] \end{bmatrix}
-\end{equation}
-Este cruzamiento de bloque único permite preservar los pequeños motivos melódicos de $k$ notas provenientes del progenitor A, y la resolución temática o sección final proveniente del progenitor B, imitando de esta forma el desarrollo musical formal por frases.
-
-El operador de mutación introduce variaciones estocásticas controladas en los alelos de altura y duración rítmica con una probabilidad de mutación de $p_m$. Para asegurar que la variación tenga sentido biológico y no genere atonalidad, el operador de mutación implementa las siguientes reglas específicas sobre los genes de la nota $j$:
 \begin{itemize}
-    \item \textbf{Mutación Rítmica:} Si se selecciona el alelo de duración $d_j$, se modifica su valor por otro miembro seleccionado al azar de la escala de subdivisiones convencionales:
+    \item \textbf{Cruce simbólico de punto único con empalme interválico:} Dadas dos matrices progenitoras $\mathbf{P}_A, \mathbf{P}_B \in \mathbb{R}^{N \times 4}$ ($N \ge 3$), se selecciona un punto de corte $k \in \{1, \dots, N-2\}$ y se construye el descendiente $\mathbf{H}$ mediante concatenación vertical:
     \begin{equation}
-        d_j \leftarrow \text{random\_choice}(\{0.25, 0.50, 0.75, 1.00, 1.50, 2.00, 3.00, 4.00\})
+        \mathbf{H} = \begin{bmatrix} \mathbf{P}_A[0 \dots k-1] \\ \mathbf{P}_B[k \dots N-1] \end{bmatrix}.
+        \label{eq:cruce_melodico}
     \end{equation}
-    \item \textbf{Mutación de Altura Localizada:} Si el alelo de altura $pc_j$ es seleccionado, se escoge aleatoriamente una nueva clase de altura diatónica $pc'_j$ dentro de la escala activa $\mathcal{D}_{T,M}$. Para evitar que este cambio desplace de manera absoluta e indeseada todo el perfil de alturas de la melodía que le sigue, se ejecuta un ajuste interválico localizado. 
-    
-    Sea $\delta_n$ la distancia en semitonos normalizada más corta en la octava entre $pc'_j$ y $pc_j$. Se actualiza la clase de altura $pc_j \leftarrow pc'_j$ y se re-calcula su grado diatónico $deg_j$. Para absorber el salto localmente y que no se propague, se modifica el gen de intervalo del evento actual sumando el incremento de tonos:
+    A fin de evitar discontinuidades de altura en la reconstrucción acumulada, el alelo de intervalo en la fila de empalme $k$ se recalcula respecto a $\mathrm{pc}_{k-1}$ mediante la distancia cromática más corta en $\mathbb{Z}_{12}$: $\mathrm{int}_k \leftarrow \delta_n(\mathrm{pc}_k - \mathrm{pc}_{k-1}) / 2$.
+
+    \item \textbf{Mutación rítmica:} Con probabilidad $p_m$ por gen, si se selecciona el alelo de duración, se sustituye uniformemente en el conjunto discreto en semicorcheas:
     \begin{equation}
-        int_j \leftarrow int_j + \frac{\delta_n}{2}
+        d_j \leftarrow \mathcal{U}_{\text{dur}} = \{1.0,\; 2.0,\; 3.0,\; 4.0,\; 6.0,\; 8.0\}.
+        \label{eq:mutacion_duracion}
     \end{equation}
-    Y se resta exactamente el mismo incremento al gen de intervalo de la nota siguiente:
+
+    \item \textbf{Mutación de altura localizada:} Si se selecciona el alelo de altura en la posición $j$, se escoge una nueva clase de altura diatónica $\mathrm{pc}'_j \in \mathcal{D}_{T,M}$ y se calcula la diferencia cromática más corta en la octava:
     \begin{equation}
-        int_{j+1} \leftarrow int_{j+1} - \frac{\delta_n}{2}
+        \delta_n = \begin{cases}
+            (\mathrm{pc}'_j - \mathrm{pc}_j) - 12 & \text{si } \mathrm{pc}'_j - \mathrm{pc}_j > 6, \\
+            (\mathrm{pc}'_j - \mathrm{pc}_j) + 12 & \text{si } \mathrm{pc}'_j - \mathrm{pc}_j \le -6, \\
+            \mathrm{pc}'_j - \mathrm{pc}_j & \text{en otro caso.}
+        \end{cases}
+        \label{eq:delta_circular}
     \end{equation}
-    Este par de correcciones contrapuestas cancela el desplazamiento acumulativo de tonos aguas abajo, manteniendo fija la afinación absoluta del resto de la melodía y encapsulando el efecto de la mutación a un único evento melódico.
+    Se actualizan simultáneamente $\mathrm{pc}_j \leftarrow \mathrm{pc}'_j$, $\mathrm{deg}_j \leftarrow G(\mathrm{pc}'_j, t_0, \mathcal{I}_M)$ y los intervalos adyacentes para encapsular la perturbación sin transponer el resto de la melodía:
+    \begin{equation}
+        \mathrm{int}_j \leftarrow \mathrm{int}_j + \frac{\delta_n}{2}, \qquad
+        \mathrm{int}_{j+1} \leftarrow \mathrm{int}_{j+1} - \frac{\delta_n}{2} \quad (\text{si } j < N-1).
+        \label{eq:mutacion_altura}
+    \end{equation}
 \end{itemize}
 
-\subsection{Interfaz de usuario para la selección de parámetros}
+En el Nivel 2 (neuroevolución), el cruce recombina bloques de capas entre dos arquitecturas progenitoras y la mutación altera aleatoriamente el número de unidades/filtros, tamaño de \textit{kernel}, activación, tasa de \textit{dropout} o inserción/eliminación de una capa intermedia respetando la compatibilidad tensorial.
 
-Para habilitar la interacción entre el compositor humano y el algoritmo genético, se desarrolla una interfaz interactiva de consola. Esta interfaz permite al usuario definir las bases físicas y armónicas del espacio de búsqueda antes de dar inicio al ciclo evolutivo de selección.
+\section{Integración de la Arquitectura y Flujo de Trabajo}
+\label{sec:integracion_workflow}
 
-La interfaz de usuario implementa las siguientes funciones operativas principales:
-\begin{enumerate}
-    \item \textbf{Entrada de Parámetros de Escala:} Solicita al usuario definir la tónica tonal y la escala diatónica base. El usuario introduce valores enteros para la tónica ($1 \leq T \leq 12$, mapeados de Do a Si) y para el modo griego ($1 \leq M \leq 7$, mapeados de Jónico a Locrio). Esto configura la matriz de intervalos modales activos.
-
-    \item \textbf{Visualización de Individuos en Tiempo Real:} Lee los archivos de texto correspondientes a los 10 individuos de la población y los convierte a una notación simbólica simplificada de notas y duraciones relativas (por ejemplo, $C(0.25)\rightarrow D(0.50)\rightarrow F(1.00)$). Esto permite al compositor leer y previsualizar rápidamente el contorno melódico y el ritmo de cada candidato.
-
-    \item \textbf{Captura de Retroalimentación Estética:} Presenta una lista numerada del 1 al 10. El compositor introduce, mediante una entrada separada por comas, los índices de los individuos que desea seleccionar como padres de la siguiente generación (por ejemplo, \texttt{1,3,6}).
-
-    \item \textbf{Gestión de Archivo Histórico:} Al ingresar la selección, la interfaz crea un subdirectorio con la fecha y hora actuales dentro de la carpeta \texttt{historial/} y copia las 10 matrices de la generación previa. Esta base de datos temporal asegura la trazabilidad del proceso creativo y permite analizar la deriva genética inducida por las decisiones artísticas del usuario.
-
-    \item \textbf{Evolución y Escritura Automatizada:} Con base en los padres seleccionados, el sistema ejecuta los operadores de cruce y mutación localizada. Posteriormente, escribe los 10 nuevos individuos en archivos con formato \texttt{matrices\_entrada/individuo\_X.txt}, reemplazando los anteriores y preparando el entorno para la siguiente generación evolutiva.
-\end{enumerate}
-
-Este diseño interactivo desacopla la formulación matemática de los operadores evolutivos de la experiencia directa del usuario. Permite al músico interactuar directamente con la teoría contrapuntística y melódica de forma simbólica y creativa, guiando la deriva de las secuencias generadas hacia resultados estilísticamente valiosos y personalizados.
-
-\section{Integración de la Arquitectura y Workflow}
-
-La arquitectura del sistema propuesto se integra mediante un flujo de trabajo modular ("`workflow`"), estructurado en cuatro capas diferenciadas: la capa de adquisición e interpretación de datos, la capa generativa probabilística, la capa simbólica determinista y la capa evolutiva interactiva. Este diseño desacoplado permite aislar el procesamiento de señales físicas (archivos MIDI), la optimización matemática de redes profundas, la aplicación normativa de restricciones de armonía y la selección heurística basada en las preferencias estéticas del compositor. 
-
-La integración formal del flujo de trabajo sigue una secuencia lineal y cíclica. En primer lugar, los datos del conjunto de entrenamiento son pre-procesados para su consumo por el modelo recurrente. Seguidamente, el compositor utiliza el algoritmo genético interactivo para guiar la deriva genotípica de las melodías candidatas. Las matrices seleccionadas por el compositor sirven de entrada y estímulo para la red neuronal recurrente, la cual propone nuevas secuencias de notas de forma autónoma. Finalmente, estas secuencias son tamizadas y corregidas en tiempo real por el filtro del árbol de decisión determinista, asegurando su coherencia antes de su exportación al pipeline de salida.
+La arquitectura híbrida se articula en un flujo de trabajo (\textit{workflow}) modular donde los cuatro subsistemas operan de forma desacoplada a través de archivos de configuración y tensores matriciales compartidos, coordinados tanto por consola como mediante la interfaz gráfica (\texttt{interfaz\_grafica.py}).
 
 \subsection{Comunicación entre módulos}
+\label{subsec:comunicacion_modulos}
 
-La comunicación y transferencia de información entre los distintos componentes de la arquitectura se efectúa mediante una estructura de datos unificada: una matriz numérica bidimensional implementada como un arreglo de NumPy. Esta matriz posee una topología fija de $N \times 4$, donde cada fila representa un evento musical y las columnas corresponden a las variables relativas de nota, duración, grado de la escala e intervalo. Al utilizar la matriz como protocolo común de comunicación, se elimina la necesidad de serializaciones complejas o conversiones redundantes de formatos, garantizando la compatibilidad inmediata entre módulos escritos bajo distintos paradigmas.
-
-El protocolo de transferencia de datos se describe según los siguientes flujos de comunicación entre archivos:
+La transferencia de datos entre módulos emplea arreglos bidimensionales de NumPy de forma $N \times 4$, eliminando serializaciones intermedias redundantes:
 \begin{itemize}
-    \item \textbf{De Señal Física a Matriz de Datos:} El módulo \texttt{procesador\_midi.py} analiza los archivos MIDI de entrada almacenados en el directorio \texttt{datos\_entrada/}, extrayendo los eventos de encendido (\textit{Note On}) y apagado (\textit{Note Off}). Convierte estos datos en matrices numéricas relativas compatibles con el optimizador y la red.
-    \item \textbf{De Población Evolutiva a Datos de Entrenamiento:} El script \texttt{optimizador\_genetico.py} inicializa y evoluciona la población de cromosomas matriciales, guardando cada individuo de forma independiente en archivos de texto en la carpeta \texttt{matrices\_entrada/}.
-    \item \textbf{De Matriz de Entrada a Red Neuronal:} El generador melódico \texttt{generador\_melodias.py} importa \texttt{constructor\_red.py} para construir la red recurrente a partir de la configuración matricial cargada desde \texttt{arquitectura\_tensor.txt}. Consume las matrices evolucionadas para entrenar el modelo y proponer nuevas predicciones.
-    \item \textbf{De Predicción Estocástica a Validación Simbólica:} La matriz resultante de la red se transfiere directamente al módulo \texttt{filtro\_arbol\_decision.py}, donde es evaluada secuencialmente para corregir saltos melódicos o cromatismos no permitidos.
-    \item \textbf{De Matriz Validada a Señal Física:} La matriz corregida por el árbol se transfiere de vuelta a \texttt{procesador\_midi.py} para su conversión final en archivos MIDI ejecutables.
+    \item \textbf{Adquisición simbólica (\texttt{procesador\_midi.py}):} Lee el corpus MIDI almacenado en \texttt{datos\_entrada/}, estima tonalidad/modo y genera las matrices relativas $N \times 4$.
+    \item \textbf{Entrenamiento e inferencia (\texttt{constructor\_red.py}, \texttt{generador\_melodias.py}):} Construye la red neuronal desde \texttt{arquitectura\_tensor.txt}, entrena con las ventanas del corpus (y opcionalmente realiza ajuste fino sobre melodías evolucionadas) y genera secuencias candidatas crudas.
+    \item \textbf{Evolución estilística y arquitectónica (\texttt{optimizador\_genetico.py}, \texttt{optimizador\_arquitectura.py}):} Gestiona las poblaciones melódicas en \texttt{matrices\_entrada/} y evoluciona las topologías de red respaldando cada generación en \texttt{historial\_arquitecturas/}.
+    \item \textbf{Validación simbólica (\texttt{filtro\_arbol\_decision.py}):} Recibe la matriz candidata de la red neuronal y devuelve la matriz depurada bajo las reglas de Fux, tonalidad, modo y métrica.
+    \item \textbf{Exportación física (\texttt{procesador\_midi.py}):} Sintetiza tanto la secuencia cruda como la secuencia filtrada (y el \textit{cantus firmus} acompañante) a archivos estándar MIDI editables.
 \end{itemize}
 
-\subsection{Pipeline de salida: Generación del archivo MIDI editable}
+\subsection{Flujo de salida: Generación del archivo MIDI editable}
+\label{subsec:pipeline_salida}
 
-La etapa final del workflow consiste en el pipeline de salida, responsable de la síntesis y codificación de la matriz filtrada en un archivo de formato estándar MIDI (SMF, tipo 0 o tipo 1). Este proceso es implementado por la función \texttt{matrix\_to\_midi} dentro del módulo \texttt{procesador\_midi.py}, utilizando la biblioteca de manipulación de mensajes de hardware \texttt{mido}.
-
-El pipeline opera de forma inversa a la adquisición de datos, reconstruyendo la trayectoria de alturas absolutas mediante un acumulador lineal. La conversión de la matriz $\mathbf{M}'$ al flujo MIDI físico se realiza según los siguientes pasos lógicos:
+La etapa final del sistema (\texttt{matrix\_to\_midi} en \texttt{procesador\_midi.py}, implementada con \texttt{mido}) sintetiza la matriz filtrada $\mathbf{M}'$ en un archivo MIDI estándar SMF 1.0 (tipo 0, resolución $\mathrm{PPQ} = 480$ \textit{ticks} por negra):
 \begin{enumerate}
-    \item \textbf{Inicialización del Tempo:} Se escribe un mensaje de metadatos de tempo al inicio del track MIDI, mapeando los microsegundos por pulso en función del parámetro de velocidad $BPM$ seleccionado por el usuario (ej. $120$ BPM).
-    \item \textbf{Reconstrucción de Altura Absoluta (Pitch):} La primera nota de la melodía toma como referencia inicial un tono absoluto central (generalmente Do central, nota MIDI $60$). Para cada fila $j$, el sistema recupera la columna de intervalo relativo $int_j$ (expresado en tonos) y calcula la diferencia de semitonos enteros redondeando el valor escalado por dos:
+    \item \textbf{Emisión de metaeventos normativos:} Al inicio de la pista ($t = 0$) se insertan explícitamente los metaeventos \texttt{track\_name} (\texttt{0xFF 0x03}), \texttt{set\_tempo} (\texttt{0xFF 0x51}, $\text{tempo} = 60\,000\,000 / \mathrm{BPM}$ en $\mu\mathrm{s}/\text{pulso}$), \texttt{time\_signature} (\texttt{0xFF 0x58}) y \texttt{key\_signature} (\texttt{0xFF 0x59}) derivados de la tónica y el modo seleccionados.
+    \item \textbf{Reconstrucción de alturas MIDI:} Partiendo de la referencia inicial $P_{-1} = \mathrm{start\_note}$ (ajustada a la tónica activa en la octava central, p. ej., $60$ para Do4), para cada fila $j \in \{0, \dots, N-1\}$ se calcula el incremento entero en semitonos y se acumula la altura:
     \begin{equation}
-        \Delta_{\text{semitonos}} = \text{round}(int_j \times 2)
+        P_j = \operatorname{clip}\!\left(P_{j-1} + \operatorname{round}(\mathrm{int}_j \times 2),\; 0,\; 127\right),
+        \label{eq:reconstruccion_pitch}
     \end{equation}
-    La nota absoluta actual se obtiene sumando este incremento acumulado:
+    acotando estrictamente cada nota al dominio válido del protocolo MIDI $\{0, \dots, 127\}$.
+    \item \textbf{Cálculo de duración en \textit{ticks}:} Dado que $d_j = 1.0$ equivale a una semicorchea ($\mathrm{PPQ} / 4 = 120$ \textit{ticks}), la duración exacta en \textit{ticks} resulta:
     \begin{equation}
-        P_j = P_{j-1} + \Delta_{\text{semitonos}}
+        \mathrm{ticks}_j = \max\!\left(1,\; \operatorname{round}\!\left(d_j \times \frac{\mathrm{PPQ}}{4}\right)\right).
+        \label{eq:reconstruccion_ticks}
     \end{equation}
-    El valor de altura resultante se clampa al rango estándar MIDI $\{0, \dots, 127\}$.
-    
-    \item \textbf{Cálculo de Ticks Temporales:} El valor decimal de la duración relativas de semicorchea $d_j$ se multiplica por la resolución de ticks del reloj de sincronización del archivo (ticks per beat, por defecto $480$):
-    \begin{equation}
-        \text{ticks}_j = \text{int}\left( d_j \times \frac{\text{ticks\_per\_beat}}{4} \right)
-    \end{equation}
-    
-    \item \textbf{Generación de Eventos Físicos:} Se inserta un evento de Nota Encendida (\textit{Note On}) con velocidad fija de pulsación (ej. $64$). Inmediatamente después, con un delta de tiempo correspondiente a $\text{ticks}_j$, se añade un evento de Nota Apagada (\textit{Note Off}), delimitando la duración de la nota de forma precisa en el secuenciador.
+    \item \textbf{Generación de eventos de canal y cierre:} Por cada fila se emite un evento \textit{Note On} (\texttt{0x90}, velocidad $64$, $\Delta t = 0$) seguido de su correspondiente \textit{Note Off} (\texttt{0x80}, $\Delta t = \mathrm{ticks}_j$), garantizando paridad estricta $1:1$ (cero notas colgadas) y cerrando la pista con el metaevento \texttt{end\_of\_track} (\texttt{0xFF 0x2F}).
 \end{enumerate}
 
-Este pipeline genera dos archivos MIDI independientes: \texttt{melodia\_generada\_ia\_cruda.mid} (melodía estocástica cruda de la red) y \texttt{melodia\_generada\_ia\_filtrada.mid} (melodía estructurada y corregida). Ambos archivos son completamente editables en cualquier estación de trabajo de audio digital (DAW) o software de notación musical, cerrando el ciclo entre computación y composición práctica.
+Este flujo de salida genera archivos independientes (\texttt{melodia\_generada\_ia\_cruda.mid}, \texttt{melodia\_generada\_ia\_filtrada.mid} y \texttt{bajo\_cantus\_firmus.mid}) directamente importables y editables en programas de notación musical y estaciones de trabajo de audio digital (DAW).
 
+\section{Estrategia de Validación y Pruebas}
+\label{sec:estrategia_validacion}
 
+Para contrastar rigurosamente la hipótesis formulada en el Capítulo~\ref{cap:planteamiento} y garantizar la reproducibilidad científica del estudio \cite{ince2012case, yang2020evaluation}, se diseña un protocolo experimental automatizado y reproducible (\texttt{src/ejecutar\_experimentos\_reales.py}) estructurado en métricas objetivas y escenarios comparativos controlados.
+
+\subsection{Definición de métricas de error armónico y calidad simbólica}
+\label{subsec:metricas_error}
+
+La evaluación objetiva prescinde de criterios meramente impresionistas y se apoya en cinco familias de métricas cuantitativas:
+\begin{enumerate}
+    \item \textbf{Coherencia tonal ($R_{\text{nondiat}}$):} Porcentaje de notas cuya clase de altura no pertenece a la escala diatónica activa $\mathcal{D}_{T,M}$ (y su complemento, la adherencia diatónica $100\% - R_{\text{nondiat}}$).
+    \item \textbf{Integridad contrapuntística ($V_{\text{Fux}}$):} Número total y tasa normalizada (errores por cada 100 compases) de infracciones a las reglas de 1.\textsuperscript{a} a 4.\textsuperscript{a} especie de Fux frente al \textit{cantus firmus}, desglosado en quintas/octavas paralelas, paralelas ocultas, disonancias en tiempo fuerte, disonancias débiles no preparadas y retardos mal resueltos.
+    \item \textbf{Conducción melódica ($R_{\text{step}}$, $R_{\text{leap}}$ y $S_{\text{unres}}$):} Porcentaje de movimientos por grado conjunto ($\Delta \le 2$ semitonos), porcentaje de saltos amplios o tritonos ($\Delta \ge 8$ o $\Delta = 6$) y tasa de saltos amplios ($\Delta \ge 5$) no compensados por grado conjunto en dirección contraria.
+    \item \textbf{Diversidad y preservación de contorno ($H_{\text{pc}}$, $C_{\text{sim}}$ y $r$):} Entropía de Shannon sobre clases de altura $H_{\text{pc}} \in [0, \log_2 12]$ bits (para verificar no trivialización), coeficiente de similitud de contorno direccional de Schmuckler ($C_{\text{sim}}$) \cite{schmuckler1999testing} y correlación de Pearson ($r$) entre la melodía cruda y la filtrada.
+    \item \textbf{Eficiencia computacional y conformidad binaria:} Tiempos de ejecución medidos en reloj de pared por fase para longitudes $N \in \{16, 32, 64, 128, 256, 512\}$, análisis de complejidad empírica mediante regresión lineal ordinaria y auditoría binaria SMF 1.0 sobre 100 archivos MIDI generados.
+\end{enumerate}
+
+\subsection{Diseño de los experimentos comparativos}
+\label{subsec:experimentos_comparativos}
+
+El diseño experimental compara el sistema híbrido propuesto frente a cuatro referencias de control entrenadas y evaluadas sobre el mismo corpus barroco de 50 obras en \texttt{src/datos\_entrada/}:
+\begin{itemize}
+    \item \textbf{Línea base absoluta MLP (\texttt{dense\_baseline}):} Red densa predefinida (\texttt{Flatten} $\to$ \texttt{Dense(64)} $\to$ \texttt{Dropout(0.2)} $\to$ \texttt{Dense(32)} $\to$ \texttt{Dense(4)}) entrenada sobre codificación absoluta ($\mathrm{Do}=1,\dots,\mathrm{Si}=12$, sin contexto tonal ni filtro).
+    \item \textbf{Línea base absoluta LSTM (\texttt{lstm\_baseline}):} Red recurrente \texttt{LSTM(64)} $\to$ \texttt{Dropout(0.2)} $\to$ \texttt{Dense(32)} $\to$ \texttt{Dense(4)} entrenada sobre la misma codificación absoluta, permitiendo aislar el efecto de la representación relativa respecto a la recurrencia.
+    \item \textbf{Sistema híbrido crudo (sin filtro):} Salida directa del núcleo neuronal relativo (\texttt{Conv1D+LSTM+Dense}) antes de la intervención del árbol de decisión (estudio de ablación).
+    \item \textbf{Controles extremos (aleatorio y filtro trivial):} Generador uniforme en tesitura vocal y filtro constante en tónica, empleados para acotar el desempeño por azar y demostrar que el filtro no trivializa la melodía.
+\end{itemize}
+
+Para el contraste estadístico formal ($\alpha = 0.01$) se generan $N = 100$ secuencias de 20 notas (500 compases en $4/4$, 2\,000 eventos) por modelo. Dado que las secuencias de las líneas base y las del sistema híbrido provienen de generadores independientes, se aplican la prueba $t$ de Welch para muestras independientes y la prueba no paramétrica $U$ de Mann--Whitney (acompañadas del tamaño del efecto $d$ de Cohen); para evaluar el efecto directo del árbol de decisión sobre las mismas 100 secuencias neuronales crudas (estudio de ablación emparejado), se aplican la prueba $t$ de Student para muestras emparejadas y la prueba de rangos con signo de Wilcoxon. Los resultados empíricos completos se presentan y analizan en el Capítulo~\ref{cap:resultados}.

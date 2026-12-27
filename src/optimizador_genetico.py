@@ -52,7 +52,7 @@ def generate_random_individual(length, root_note, scale_intervals, start_note=60
     Garantiza consistencia entre notas, grados y relaciones interválicas.
     """
     diatonic_notes = [(root_note + interval) % 12 for interval in scale_intervals]
-    durations = [0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 4.0]
+    durations = [1.0, 2.0, 3.0, 4.0, 6.0, 8.0]  # Unidades de semicorchea (1/16 a blanca)
     
     matrix_list = []
     last_pitch = start_note
@@ -84,14 +84,26 @@ def generate_random_individual(length, root_note, scale_intervals, start_note=60
     return np.array(matrix_list)
 
 def crossover(parent_a, parent_b):
-    """Realiza un cruce en un punto aleatorio entre dos matrices."""
+    """
+    Realiza un cruce en un punto aleatorio entre dos matrices y recalcula el intervalo
+    en el punto de empalme para garantizar la continuidad interválica.
+    """
     len_a = len(parent_a)
     len_b = len(parent_b)
     min_len = min(len_a, len_b)
     if min_len <= 2:
         return parent_a.copy()
     point = np.random.randint(1, min_len - 1)
-    child = np.vstack([parent_a[:point], parent_b[point:]])
+    child = np.vstack([parent_a[:point], parent_b[point:]]).copy()
+    # Recalcular intervalo en el empalme (fila `point`) respecto a `point - 1`
+    prev_pc = int(round(child[point - 1][0])) % 12
+    curr_pc = int(round(child[point][0])) % 12
+    diff = curr_pc - prev_pc
+    if diff > 6:
+        diff -= 12
+    elif diff <= -6:
+        diff += 12
+    child[point][3] = diff / 2.0
     return child
 
 def mutate_melody(matrix, root_note, scale_intervals, prob_mut=0.15):
@@ -103,7 +115,7 @@ def mutate_melody(matrix, root_note, scale_intervals, prob_mut=0.15):
     """
     mutated = matrix.copy()
     n_notes = len(mutated)
-    durations = [0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 4.0]
+    durations = [1.0, 2.0, 3.0, 4.0, 6.0, 8.0]  # Unidades de semicorchea (1/16 a blanca)
     
     for j in range(n_notes):
         if np.random.rand() < prob_mut:

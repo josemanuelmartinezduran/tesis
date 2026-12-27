@@ -61,13 +61,13 @@ Cualquier adición o modificación al Capítulo 3 debe alinearse rigurosamente c
 ## 4. Estándares de Redacción y Formato LaTeX
 
 - **Estilo y Tono**: Lenguaje académico formal, impersonal, característico de disertación doctoral en ingeniería y computación.
-- **Archivo Principal**: `capitulos 1-3.tex` ([capitulos 1-3.tex](file:///home/data/Documentos/Doctorado/Tesis%20III/capitulos%201-3.tex))
-- **Módulos TeX Asociados**:
-  - `conversor.tex` (Representación Matricial Relativa)
-  - `neuronal.tex` (Núcleo Generativo)
-  - `arboles_decision.tex` (Filtros Deterministas)
-  - `geneticos.tex` (Optimización Evolutiva)
-  - `workflow.tex` / `explicacion.tex` (Workflow e Integración)
+- **Archivo Principal**: `tesis.tex` ([tesis.tex](file:///home/data/Documentos/Doctorado/Tesis%20III/tesis.tex))
+- **Módulos TeX de Capítulos**:
+  - `capitulo1.tex` (Planteamiento del Problema)
+  - `capitulo2.tex` (Marco Teórico y Revisión de la Literatura)
+  - `capitulo3.tex` (Metodología y Diseño de la Arquitectura Híbrida)
+  - `capitulo4.tex` (Resultados Experimentales y Análisis)
+  - `capitulo5.tex` (Conclusiones, Recomendaciones y Trabajo Futuro)
 - **Motor LaTeX y Paquetes**: `\documentclass[12pt]{report}`, `babel` en español (`spanish,es-nodecimaldot,es-noshorthands`), `amsmath`, `amssymb`, `graphicx`, `hyperref`, `csquotes`, `float`.
 - **Gestión Bibliográfica**: Uso estricto de BibTeX con la base de datos `capitulo1-3.bib` ([capitulo1-3.bib](file:///home/data/Documentos/Doctorado/Tesis%20III/capitulo1-3.bib)). Todas las afirmaciones teóricas y antecedentes deben incluir sus respectivas citas (`\cite{...}`).
 - **Formalización Matemática**: Expresar ecuaciones, vectores, funciones de adecuación (fitness) y espacios de estados mediante sintaxis limpia de `amsmath`.
@@ -77,7 +77,7 @@ Cualquier adición o modificación al Capítulo 3 debe alinearse rigurosamente c
 ## 5. Directrices de Acción para el Agente Antigravity
 
 1. **Rigor Académico y Científico**: Priorizar explicaciones formales, formulaciones matemáticas claras, pseudocódigo estructurado y diagramas explicativos.
-2. **Modularidad**: Al editar contenido del Capítulo 3, mantener la división en archivos `.tex` modulares incluidos o compilados en el documento maestro `capitulos 1-3.tex`.
-3. **Verificación de Compilación**: Tras realizar cambios significativos en los archivos `.tex`, ejecutar la compilación de prueba (v.gr., `pdflatex -interaction=nonstopmode "capitulos 1-3.tex"`) y revisar el archivo `.log` para asegurar cero errores críticos de compilación o referencias rotas.
+2. **Modularidad**: Mantener la división en archivos `.tex` modulares (`capitulo1.tex` a `capitulo5.tex`) incluidos en el documento maestro `tesis.tex`.
+3. **Verificación de Compilación**: Tras realizar cambios significativos en los archivos `.tex`, ejecutar la compilación de prueba (v.gr., `pdflatex -interaction=nonstopmode tesis.tex`) y revisar el archivo `.log` para asegurar cero errores críticos de compilación o referencias rotas.
 4. **Cuidado de la Bibliografía**: Asegurarse de mantener las entradas BibTeX bien estructuradas en `capitulo1-3.bib` sin duplicados.
 5. **No Suposiciones**: En caso de duda sobre especificaciones del algoritmo o requerimientos del comité de disertación, consultar formalmente al usuario antes de modificar postulados teóricos centrales.

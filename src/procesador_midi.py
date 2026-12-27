@@ -147,55 +147,92 @@ def midi_to_matrix(midi_path, root_note_name='C', scale_type='major'):
         
     return np.array(matrix_list)
 
-def matrix_to_midi(matrix, output_path='output.mid', start_note=60, bpm=120):
+# Mapeo de (tónica 1-12, modo 1-7) a armadura MIDI estándar soportada por mido
+_MAJOR_KEYS_MIDO = {
+    1: 'C', 2: 'Db', 3: 'D', 4: 'Eb', 5: 'E', 6: 'F',
+    7: 'F#', 8: 'G', 9: 'Ab', 10: 'A', 11: 'Bb', 12: 'B'
+}
+_MINOR_KEYS_MIDO = {
+    1: 'Cm', 2: 'C#m', 3: 'Dm', 4: 'D#m', 5: 'Em', 6: 'Fm',
+    7: 'F#m', 8: 'Gm', 9: 'G#m', 10: 'Am', 11: 'Bbm', 12: 'Bm'
+}
+# Desplazamiento en semitonos desde la tónica modal hacia su relativa mayor (Jónica)
+_MODE_TO_RELATIVE_MAJOR_OFFSET = {
+    1: 0,   # Jónico
+    2: -2,  # Dórico -> -2 st (ej. D Dórico = C Mayor)
+    3: -4,  # Frigio -> -4 st (ej. E Frigio = C Mayor)
+    4: -5,  # Lidio -> -5 st (ej. F Lidio = C Mayor)
+    5: -7,  # Mixolidio -> -7 st (ej. G Mixolidio = C Mayor)
+    6: 3,   # Eólico -> armadura menor directa
+    7: 1    # Locrio -> +1 st (ej. B Locrio = C Mayor)
+}
+
+def resolve_mido_key_signature(tonic=1, greek_mode=1):
+    """Devuelve la cadena de armadura MIDI estándar para mido (MetaMessage 'key_signature')."""
+    if greek_mode == 6:
+        return _MINOR_KEYS_MIDO.get(tonic, 'Am')
+    offset = _MODE_TO_RELATIVE_MAJOR_OFFSET.get(greek_mode, 0)
+    rel_major_tonic = ((tonic - 1 + offset) % 12) + 1
+    return _MAJOR_KEYS_MIDO.get(rel_major_tonic, 'C')
+
+def matrix_to_midi(matrix, output_path='output.mid', start_note=60, bpm=120,
+                   time_signature=(4, 4), key_signature='C', track_name='Melodia_IA_Filtrada',
+                   verbose=True):
     """
-    Reconstruye un archivo MIDI a partir de la matriz numérica.
-    Usa la columna de 'Intervalo' para calcular la altura de las notas.
+    Reconstruye un archivo MIDI estándar (SMF 1.0) a partir de la matriz numérica.
+    Emite explícitamente metaeventos de nombre de pista, tempo, compás y armadura,
+    y usa la columna de 'Intervalo' (en tonos) para calcular la altura de las notas.
     """
-    mid = mido.MidiFile()
+    mid = mido.MidiFile(type=0)
     track = mido.MidiTrack()
     mid.tracks.append(track)
-    
-    # Configuración de tiempo
+
+    # Configuración de resolución temporal (PPQ = 480)
     ticks_per_beat = 480
     mid.ticks_per_beat = ticks_per_beat
-    # Tempo: microsegundos por beat = 60,000,000 / bpm
+
+    # Metaeventos normativos SMF 1.0 (0xFF 0x03, 0xFF 0x51, 0xFF 0x58, 0xFF 0x59)
+    if track_name:
+        track.append(mido.MetaMessage('track_name', name=str(track_name), time=0))
+
     tempo = int(60000000 / bpm)
-    track.append(mido.MetaMessage('set_tempo', tempo=tempo))
-    
-    # 1/16 de nota en ticks (Duration = 1.0 en la matriz)
+    track.append(mido.MetaMessage('set_tempo', tempo=tempo, time=0))
+
+    if time_signature is not None:
+        num, den = int(time_signature[0]), int(time_signature[1])
+        track.append(mido.MetaMessage('time_signature', numerator=num, denominator=den,
+                                      clocks_per_click=24, notated_32nd_notes_per_beat=8, time=0))
+
+    if key_signature is not None:
+        track.append(mido.MetaMessage('key_signature', key=str(key_signature), time=0))
+
+    # 1/16 de nota (semicorchea) en ticks (Duration = 1.0 en la matriz)
     ticks_per_unit = int(ticks_per_beat / 4)
-    
-    current_pitch = start_note
-    
+
+    current_pitch = int(start_note)
+
     # La matriz tiene: [PitchClass, Duration, Degree, Interval]
-    
     for row in matrix:
         # 1. Calcular Duración
-        duration_val = max(0.1, float(row[1])) # Evitar duracion 0 o negativa
-        duration_ticks = int(duration_val * ticks_per_unit)
-        
-        # 2. Calcular Pitch
-        # Usamos la columna 3 (Intervalo) para movernos desde la nota anterior
-        # Intervalo está en Tonos. 1 Tono = 2 Semitonos (MIDI pitch units)
+        duration_val = max(0.25, float(row[1]))
+        duration_ticks = max(1, int(round(duration_val * ticks_per_unit)))
+
+        # 2. Calcular Pitch (1 tono = 2 semitonos MIDI)
         interval_tones = float(row[3])
         semitones_delta = int(round(interval_tones * 2))
-        
-        # Aplicar intervalo (La primera nota usa el intervalo tal cual, 
-        # asumimos que la fila 0 tiene intervalo 0 o relativo a la 'nada')
         current_pitch += semitones_delta
-        
-        # Clampear pitch a rango MIDI válido (0-127)
+
+        # Acotar altura al rango MIDI válido [0, 127]
         mid_pitch = max(0, min(127, int(current_pitch)))
-        
-        # 3. Crear eventos MIDI
-        # Nota Encendida (Note On)
+
+        # 3. Crear eventos MIDI con paridad estricta 1:1 Note On / Note Off
         track.append(mido.Message('note_on', note=mid_pitch, velocity=64, time=0))
-        # Nota Apagada (Note Off - el tiempo delta va aquí para dar la duración)
         track.append(mido.Message('note_off', note=mid_pitch, velocity=64, time=duration_ticks))
-        
+
+    track.append(mido.MetaMessage('end_of_track', time=0))
     mid.save(output_path)
-    print(f"Archivo guardado: {output_path}")
+    if verbose:
+        print(f"Archivo guardado: {output_path}")
     return output_path
 
 # --- Síntesis y Reproducción de Audio ---

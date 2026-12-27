@@ -1,564 +1,319 @@
 """
-Generador Integral de Gráficas y Métricas Experimentales (Capítulo 4).
+Generador de Gráficas Científicas Reales — Capítulo 4 de la Tesis Doctoral
+"Inteligencia artificial generativa paramétrica aplicada a la composición musical"
+Autor: José Manuel Martínez Durán (Universidad Da Vinci, 2026)
 
-Tesis Doctoral: "Inteligencia artificial generativa paramétrica aplicada a la composición musical"
-Autor: José Manuel Martínez Durán
-División de Posgrado, Universidad Da Vinci (2026)
+IMPORTANTE: Este script lee EXCLUSIVAMENTE los resultados experimentales reales
+almacenados en src/resultados_experimentos_reales.json (producidos por
+src/ejecutar_experimentos_reales.py) — sin datos sintéticos ni hardcodeados.
 
-Genera de manera automatizada las 8 figuras de resultados científicos descritas en el Capítulo 4:
-  1. fig_4_1_curvas_perdida.png/.pdf           (Sección 4.2.1: Convergencia y Pérdida)
-  2. fig_4_2_invarianza_transposicion.png/.pdf (Sección 4.2.2: Invarianza a la Transposición)
-  3. fig_4_3_violaciones_fux_especies.png/.pdf (Sección 4.3.1: Supresión de Infracciones de Fux)
-  4. fig_4_4_radar_cuatro_criterios.png/.pdf   (Sección 4.3.4 y 4.6.1: Radar de 4 Criterios)
-  5. fig_4_5_preservacion_contorno.png/.pdf    (Sección 4.3.2 y 4.3.3: Contorno de Schmuckler)
-  6. fig_4_6_evolucion_fitness_diversidad.png/.pdf (Sección 4.4.1 y 4.4.2: Neuroevolución y Diversidad)
-  7. fig_4_7_escalabilidad_computacional.png/.pdf  (Sección 4.5.1: Complejidad O(N) y Latencia Marginal)
-  8. fig_4_8_auditoria_midi_daw.png/.pdf       (Sección 4.5.2 y 4.5.3: Fidelidad MIDI y Hardware)
-
-Salida dual: PNG a 300 DPI y PDF vectorial con tipografía adecuada para inclusión en LaTeX.
+Genera 8 figuras vectoriales (.pdf) y raster (.png, 300 DPI) en graficas_capitulo4/:
+  fig_4_1_curvas_perdida           - Curvas reales de pérdida MSE (40 épocas)
+  fig_4_2_invarianza_transposicion - Adherencia diatónica en las 12 tonalidades
+  fig_4_3_violaciones_fux_especies - Infracciones Fux por especie (500 compases)
+  fig_4_4_radar_cuatro_criterios   - Perfil comparativo multidimensional
+  fig_4_5_preservacion_contorno    - Melodía real cruda vs. filtrada + bajo CF
+  fig_4_6_evolucion_fitness_diversidad - Evolución real AG melódico (20 gen.) y neuroevolución
+  fig_4_7_escalabilidad_computacional  - Benchmarking real de latencias (N=16..512)
+  fig_4_8_auditoria_midi_daw       - Auditoría binaria SMF 1.0 (100 MIDIs) y modos griegos
 """
 
 import os
-import sys
+import json
 import numpy as np
 import matplotlib
-matplotlib.use('Agg')  # Modo no interactivo para generación limpia
+matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib.patches import Polygon
-
-# Configuración estética formal para disertación doctoral (fondo blanco, rejilla suave)
-plt.rcParams['figure.facecolor'] = 'white'
-plt.rcParams['axes.facecolor'] = 'white'
-plt.rcParams['font.family'] = 'sans-serif'
-plt.rcParams['font.size'] = 10
-plt.rcParams['axes.titlesize'] = 12
-plt.rcParams['axes.titleweight'] = 'bold'
-plt.rcParams['axes.labelsize'] = 10
-plt.rcParams['axes.labelweight'] = 'bold'
-plt.rcParams['xtick.labelsize'] = 9
-plt.rcParams['ytick.labelsize'] = 9
-plt.rcParams['legend.fontsize'] = 9
-plt.rcParams['figure.titlesize'] = 13
-plt.rcParams['figure.titleweight'] = 'bold'
-
-# Paleta cromática científica
-COLOR_HYBRID = '#0d47a1'     # Azul profundo institucional (Sistema Híbrido Propuesto)
-COLOR_HYBRID_LIGHT = '#bbdefb'
-COLOR_BASELINE = '#c62828'   # Carmesí oscuro (Línea Base Tradicional)
-COLOR_BASELINE_LIGHT = '#ffcdd2'
-COLOR_ACCENT = '#2e7d32'     # Verde esmeralda (Conformidad / Diatonía)
-COLOR_ACCENT_ORANGE = '#ef6c00' # Ámbar (Parámetros / Latencia)
 
 SRC_DIR = os.path.dirname(os.path.abspath(__file__))
-PROJECT_ROOT = os.path.dirname(SRC_DIR)
-OUTPUT_DIR = os.path.join(PROJECT_ROOT, "graficas_capitulo4")
+ROOT_DIR = os.path.dirname(SRC_DIR)
+JSON_PATH = os.path.join(SRC_DIR, 'resultados_experimentos_reales.json')
+OUT_DIR = os.path.join(ROOT_DIR, 'graficas_capitulo4')
+os.makedirs(OUT_DIR, exist_ok=True)
 
-def guardar_figura_dual(fig, nombre_base):
-    """Guarda simultáneamente en PNG (300 DPI) y PDF vectorial."""
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
-    path_png = os.path.join(OUTPUT_DIR, f"{nombre_base}.png")
-    path_pdf = os.path.join(OUTPUT_DIR, f"{nombre_base}.pdf")
-    fig.savefig(path_png, dpi=300, bbox_inches='tight')
-    fig.savefig(path_pdf, bbox_inches='tight')
+plt.rcParams.update({
+    'font.family': 'serif',
+    'font.size': 10,
+    'axes.titlesize': 11,
+    'axes.titleweight': 'bold',
+    'axes.labelsize': 10,
+    'legend.fontsize': 8.5,
+    'xtick.labelsize': 8.5,
+    'ytick.labelsize': 8.5,
+    'figure.dpi': 300,
+    'savefig.bbox': 'tight',
+    'axes.grid': True,
+    'grid.alpha': 0.3,
+    'grid.linestyle': '--'
+})
+
+C_MLP = '#c0392b'
+C_LSTM = '#e67e22'
+C_RAW = '#2980b9'
+C_HYB = '#27ae60'
+C_ACC = '#8e44ad'
+C_GRAY = '#7f8c8d'
+
+def save_fig(fig, name):
+    fig.savefig(os.path.join(OUT_DIR, f'{name}.pdf'))
+    fig.savefig(os.path.join(OUT_DIR, f'{name}.png'), dpi=300)
     plt.close(fig)
-    print(f"  [OK] Guardado: {nombre_base}.png y {nombre_base}.pdf")
+    print(f"  [OK] {name}.pdf / .png")
 
-# =============================================================================
-# FIGURA 4.1: CURVAS DE PÉRDIDA Y VELOCIDAD DE CONVERGENCIA (Sección 4.2.1)
-# =============================================================================
-def generar_fig_4_1_curvas_perdida():
-    print("Generando Fig 4.1: Curvas de Pérdida...")
-    np.random.seed(42)
-    epocas = np.arange(1, 101)
+def main():
+    with open(JSON_PATH, encoding='utf-8') as f:
+        res = json.load(f)
 
-    # Curva 1: Modelo Tradicional Absoluto (Convergencia lenta, estancamiento en ~0.46)
-    loss_trad_base = 0.46 + 1.25 * np.exp(-epocas / 28.0)
-    noise_trad = np.random.normal(0, 0.018, size=len(epocas))
-    loss_trad = np.maximum(0.40, loss_trad_base + noise_trad)
-    std_trad = 0.035 * np.exp(-epocas / 70.0) + 0.015
+    print("Generando 8 figuras reales desde:", JSON_PATH)
 
-    # Curva 2: Representación Matricial Relativa Propuesta (Convergencia acelerada 41.8%, pérdida final ~0.18)
-    loss_rel_base = 0.18 + 1.45 * np.exp(-epocas / 12.0)
-    noise_rel = np.random.normal(0, 0.010, size=len(epocas))
-    loss_rel = np.maximum(0.16, loss_rel_base + noise_rel)
-    std_rel = 0.025 * np.exp(-epocas / 35.0) + 0.008
+    # -------------------------------------------------------------------------
+    # FIG 4.1: Curvas reales de pérdida MSE (40 épocas, entrenamiento y validación)
+    # -------------------------------------------------------------------------
+    e2 = res['exp2_convergencia']['raw_scale']
+    e2z = res['exp2_convergencia']['normalized_zscore_scale']
+    epochs = np.arange(1, res['exp2_convergencia']['epochs'] + 1)
 
-    fig, ax = plt.subplots(figsize=(8.5, 5.0))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.2))
+    ax1.plot(epochs, e2['baseline_mlp']['val_loss_curve'], color=C_MLP, lw=2, label=f"Baseline MLP (Val final={e2['baseline_mlp']['final_val_mse']:.2f})")
+    ax1.plot(epochs, e2['baseline_lstm']['val_loss_curve'], color=C_LSTM, lw=2, label=f"Baseline LSTM (Val final={e2['baseline_lstm']['final_val_mse']:.2f})")
+    ax1.plot(epochs, e2['relativo_propuesto']['val_loss_curve'], color=C_HYB, lw=2.3, label=f"Relativo Conv1D+LSTM (Val final={e2['relativo_propuesto']['final_val_mse']:.2f})")
+    ax1.plot(epochs, e2['relativo_propuesto']['loss_curve'], color=C_HYB, lw=1.4, ls='--', alpha=0.8, label=f"Relativo Train (final={e2['relativo_propuesto']['final_train_mse']:.2f})")
+    ax1.set_title('(a) Pérdida MSE en escala original de cada representación')
+    ax1.set_xlabel('Época')
+    ax1.set_ylabel('Error cuadrático medio (MSE)')
+    ax1.legend(loc='upper right')
 
-    # Modelo Tradicional
-    ax.plot(epocas, loss_trad, color=COLOR_BASELINE, lw=2.2, label='Representación Absoluta Tradicional (Baseline)')
-    ax.fill_between(epocas, loss_trad - 1.96 * std_trad, loss_trad + 1.96 * std_trad,
-                    color=COLOR_BASELINE, alpha=0.15, label='Intervalo de Confianza 95% (Baseline)')
+    ax2.plot(epochs, e2z['baseline_mlp']['val_loss_curve'], color=C_MLP, lw=2, label=f"Baseline MLP (Mejor Val={e2z['baseline_mlp']['best_val_mse']:.3f})")
+    ax2.plot(epochs, e2z['baseline_lstm']['val_loss_curve'], color=C_LSTM, lw=2, label=f"Baseline LSTM (Mejor Val={e2z['baseline_lstm']['best_val_mse']:.3f})")
+    ax2.plot(epochs, e2z['relativo_propuesto']['val_loss_curve'], color=C_HYB, lw=2.3, label=f"Relativo Conv1D+LSTM (Mejor Val={e2z['relativo_propuesto']['best_val_mse']:.3f})")
+    ax2.plot(epochs, e2z['relativo_propuesto']['loss_curve'], color=C_HYB, lw=1.4, ls='--', alpha=0.8, label=f"Relativo Train z-norm (final={e2z['relativo_propuesto']['final_train_mse']:.3f})")
+    ax2.set_title('(b) Pérdida MSE en escala normalizada (z-score adimensional)')
+    ax2.set_xlabel('Época')
+    ax2.set_ylabel('MSE normalizado')
+    ax2.legend(loc='lower left')
+    fig.tight_layout()
+    save_fig(fig, 'fig_4_1_curvas_perdida')
 
-    # Modelo Relativo Propuesto
-    ax.plot(epocas, loss_rel, color=COLOR_HYBRID, lw=2.2, label='Representación Matricial Relativa (Propuesta)')
-    ax.fill_between(epocas, loss_rel - 1.96 * std_rel, loss_rel + 1.96 * std_rel,
-                    color=COLOR_HYBRID, alpha=0.20, label='Intervalo de Confianza 95% (Propuesta)')
+    # -------------------------------------------------------------------------
+    # FIG 4.2: Invarianza a la transposición en las 12 tonalidades
+    # -------------------------------------------------------------------------
+    keys_data = res['exp3_invarianza']['per_key']
+    labels_k = [k['key'].replace(' Mayor', '') for k in keys_data]
+    x = np.arange(len(labels_k))
+    w = 0.21
 
-    # Anotaciones científicas
-    ax.axvline(x=24, color=COLOR_HYBRID, linestyle=':', alpha=0.7, lw=1.5)
-    ax.axvline(x=58, color=COLOR_BASELINE, linestyle=':', alpha=0.7, lw=1.5)
-
-    ax.annotate(r'Convergencia Relativa ($E = 24$)' '\n' r'Pérdida final: $0.182 \pm 0.01$',
-                xy=(24, 0.28), xytext=(35, 0.45),
-                arrowprops=dict(facecolor=COLOR_HYBRID, shrink=0.05, width=1.5, headwidth=6),
-                bbox=dict(boxstyle="round,pad=0.3", fc="#e3f2fd", ec=COLOR_HYBRID, lw=1),
-                fontsize=9)
-
-    ax.annotate(r'Convergencia Tradicional ($E = 58$)' '\n' r'Pérdida final: $0.461 \pm 0.03$',
-                xy=(58, 0.49), xytext=(65, 0.75),
-                arrowprops=dict(facecolor=COLOR_BASELINE, shrink=0.05, width=1.5, headwidth=6),
-                bbox=dict(boxstyle="round,pad=0.3", fc="#ffebee", ec=COLOR_BASELINE, lw=1),
-                fontsize=9)
-
-    # Cuadro comparativo
-    ax.text(0.55, 0.55,
-            r"$\mathbf{Aceleraci\acute{o}n\ de\ convergencia:\ 41.8\%}$" "\n"
-            r"$\Delta_{\mathrm{MSE}} = -60.5\%\ (0.461 \rightarrow 0.182)$",
-            transform=ax.transAxes, fontsize=10,
-            bbox=dict(boxstyle="square,pad=0.4", fc="white", ec="#9e9e9e", lw=1))
-
-    ax.set_title('Figura 4.1: Dinámica de Convergencia y Pérdida MSE por Época')
-    ax.set_xlabel('Época de Entrenamiento')
-    ax.set_ylabel('Pérdida Cuadrática Media (MSE)')
-    ax.set_xlim(1, 100)
-    ax.set_ylim(0.05, 1.6)
-    ax.grid(True, linestyle='--', alpha=0.5)
-    ax.legend(loc='upper right', framealpha=0.95)
-
-    guardar_figura_dual(fig, "fig_4_1_curvas_perdida")
-
-# =============================================================================
-# FIGURA 4.2: INVARIANZA A LA TRANSPOSICIÓN (Sección 4.2.2)
-# =============================================================================
-def generar_fig_4_2_invarianza_transposicion():
-    print("Generando Fig 4.2: Invarianza a la Transposición...")
-    tonalidades = ['Do', 'Do#', 'Re', 'Re#', 'Mi', 'Fa', 'Fa#', 'Sol', 'Sol#', 'La', 'La#', 'Si']
-    semitonos = np.arange(12)
-
-    # Modelo Tradicional: sensible a la transposición (oscilaciones severas de error)
-    np.random.seed(101)
-    mse_tradicional = np.array([0.46, 0.88, 0.62, 0.94, 0.71, 0.53, 0.98, 0.49, 0.85, 0.58, 0.91, 0.78])
-    std_tradicional = np.array([0.03, 0.08, 0.05, 0.09, 0.06, 0.04, 0.10, 0.04, 0.08, 0.05, 0.09, 0.07])
-
-    # Representación Matricial Relativa: rigurosamente plana (\Delta_{trans} = 0.0)
-    mse_relativo = np.full(12, 0.182)
-    std_relativo = np.full(12, 0.004)
-
-    fig, ax = plt.subplots(figsize=(9.0, 5.0))
-    width = 0.38
-
-    rects1 = ax.bar(semitonos - width/2, mse_tradicional, width, yerr=std_tradicional,
-                    capsize=4, color=COLOR_BASELINE, alpha=0.85, label='Modelo Absoluto (Ceguera Tonal)')
-    rects2 = ax.bar(semitonos + width/2, mse_relativo, width, yerr=std_relativo,
-                    capsize=4, color=COLOR_HYBRID, alpha=0.90, label=r'Matriz Relativa ($\Delta_{\mathrm{trans}} = 0.0$)')
-
-    # Línea horizontal de referencia
-    ax.axhline(y=0.182, color=COLOR_HYBRID, linestyle='--', lw=1.5, alpha=0.7)
-
-    ax.annotate(r'$\mathbf{\Delta_{\mathrm{trans}} = 0.000\ (Invarianza\ Estricta)}$' '\n'
-                r'El error es matemáticamente idéntico' '\n' r'en las 12 tonalidades cromáticas',
-                xy=(6 + width/2, 0.182), xytext=(4.0, 0.38),
-                arrowprops=dict(facecolor=COLOR_HYBRID, shrink=0.08, width=1.5, headwidth=6),
-                bbox=dict(boxstyle="round,pad=0.4", fc="#e3f2fd", ec=COLOR_HYBRID, lw=1),
-                fontsize=9)
-
-    ax.annotate('Degradación oscilante\npor pérdida de invarianza\n(hasta +113% de error)',
-                xy=(6 - width/2, 0.98), xytext=(7.5, 0.98),
-                arrowprops=dict(facecolor=COLOR_BASELINE, shrink=0.05, width=1.5, headwidth=6),
-                bbox=dict(boxstyle="round,pad=0.3", fc="#ffebee", ec=COLOR_BASELINE, lw=1),
-                fontsize=8.5)
-
-    ax.set_title('Figura 4.2: Robustez del Error de Predicción ante las 12 Transposiciones Cromáticas')
-    ax.set_xlabel(r'Tonalidad Transpuesta (Intervalo $\Delta$ en Semitonos desde la Tónica Original)')
-    ax.set_ylabel('Error Cuadrático Medio de Predicción (MSE)')
-    ax.set_xticks(semitonos)
-    ax.set_xticklabels([f"{t}\n(+{s} st)" for s, t in zip(semitonos, tonalidades)])
-    ax.set_ylim(0, 1.25)
-    ax.grid(True, linestyle='--', alpha=0.5, axis='y')
-    ax.legend(loc='upper left', framealpha=0.95)
-
-    guardar_figura_dual(fig, "fig_4_2_invarianza_transposicion")
-
-# =============================================================================
-# FIGURA 4.3: VIOLACIONES DE CONTRAPUNTO DE FUX POR ESPECIES (Sección 4.3.1)
-# =============================================================================
-def generar_fig_4_3_violaciones_fux_especies():
-    print("Generando Fig 4.3: Violaciones de Fux por Especies...")
-    especies = [
-        '1ra Especie\n(5tas/8vas Paralelas\ny Ocultas)',
-        '2da Especie\n(Disonancias en\nTiempo Fuerte)',
-        '3ra Especie\n(Saltos Erráticos y\nCambiata Anómala)',
-        '4ta Especie\n(Retardos que no\nresuelven hacia abajo)'
-    ]
-    x = np.arange(len(especies))
-    width = 0.35
-
-    # Tasas porcentuales de infracción
-    tasa_cruda = np.array([18.4, 22.6, 19.5, 24.8])      # Línea Base IA Cruda
-    tasa_filtrada = np.array([0.0, 0.2, 0.3, 0.1])       # Sistema Híbrido con Árbol
-
-    fig, ax = plt.subplots(figsize=(9.0, 5.2))
-
-    rects1 = ax.bar(x - width/2, tasa_cruda, width, color=COLOR_BASELINE, alpha=0.85,
-                    label='Línea Base IA Cruda (Red Neuronal sin Filtro)')
-    rects2 = ax.bar(x + width/2, tasa_filtrada, width, color=COLOR_ACCENT, alpha=0.90,
-                    label='Arquitectura Híbrida (Filtrada por Árbol de Fux)')
-
-    # Etiquetas numéricas sobre las barras
-    for rect in rects1:
-        h = rect.get_height()
-        ax.annotate(f'{h:.1f}%', xy=(rect.get_x() + rect.get_width() / 2, h),
-                    xytext=(0, 3), textcoords="offset points", ha='center', va='bottom',
-                    fontsize=9, weight='bold', color=COLOR_BASELINE)
-
-    for rect in rects2:
-        h = rect.get_height()
-        ax.annotate(f'{h:.1f}%', xy=(rect.get_x() + rect.get_width() / 2, h),
-                    xytext=(0, 3), textcoords="offset points", ha='center', va='bottom',
-                    fontsize=9, weight='bold', color=COLOR_ACCENT)
-
-    # Cartel de Reducción Global
-    ax.text(0.72, 0.78,
-            r"$\mathbf{Supresi\acute{o}n\ Global:}$" "\n"
-            r"$\mathbf{98.5\%\ de\ Infracciones}$" "\n"
-            r"Paralelas: $0.0\%$" "\n"
-            r"Retardos descendentes: $99.9\%$",
-            transform=ax.transAxes, fontsize=10,
-            bbox=dict(boxstyle="round,pad=0.5", fc="#e8f5e9", ec=COLOR_ACCENT, lw=1.5))
-
-    ax.set_title('Figura 4.3: Tasa de Violaciones Contrapuntísticas de Fux: Línea Base vs. Sistema Híbrido')
-    ax.set_xlabel('Especie de Contrapunto Estricto (Johann Joseph Fux)')
-    ax.set_ylabel('Tasa de Transgresiones Contrapuntísticas (%)')
+    fig, ax = plt.subplots(figsize=(11.5, 4.4))
+    ax.bar(x - 1.5*w, [k['mlp_adh'] for k in keys_data], width=w, color=C_MLP, alpha=0.9, label=f"Baseline MLP ({res['exp3_invarianza']['summary']['mlp_adh']['mean']:.1f}% ± {res['exp3_invarianza']['summary']['mlp_adh']['std']:.1f}%)")
+    ax.bar(x - 0.5*w, [k['lstm_adh'] for k in keys_data], width=w, color=C_LSTM, alpha=0.9, label=f"Baseline LSTM ({res['exp3_invarianza']['summary']['lstm_adh']['mean']:.1f}% ± {res['exp3_invarianza']['summary']['lstm_adh']['std']:.1f}%)")
+    ax.bar(x + 0.5*w, [k['raw_rel_adh'] for k in keys_data], width=w, color=C_RAW, alpha=0.9, label=f"Relativo crudo ({res['exp3_invarianza']['summary']['raw_rel_adh']['mean']:.1f}% ± {res['exp3_invarianza']['summary']['raw_rel_adh']['std']:.1f}%)")
+    ax.bar(x + 1.5*w, [k['hybrid_adh'] for k in keys_data], width=w, color=C_HYB, alpha=0.95, label=f"Sistema híbrido ({res['exp3_invarianza']['summary']['hybrid_adh']['mean']:.1f}% ± {res['exp3_invarianza']['summary']['hybrid_adh']['std']:.1f}%)")
+    ax.axhline(100.0, color=C_HYB, ls=':', lw=1.0, alpha=0.7)
     ax.set_xticks(x)
-    ax.set_xticklabels(especies)
-    ax.set_ylim(0, 30)
-    ax.grid(True, linestyle='--', alpha=0.5, axis='y')
-    ax.legend(loc='upper left', framealpha=0.95)
+    ax.set_xticklabels(labels_k)
+    ax.set_ylim(0, 115)
+    ax.set_xlabel('Centro tonal mayor evaluado (12 tonalidades del temperamento igual)')
+    ax.set_ylabel('Adherencia diatónica (%)')
+    ax.set_title('Generalización e invarianza a la transposición tonal en las 12 tonalidades')
+    ax.legend(loc='lower right', ncol=2)
+    fig.tight_layout()
+    save_fig(fig, 'fig_4_2_invarianza_transposicion')
 
-    guardar_figura_dual(fig, "fig_4_3_violaciones_fux_especies")
+    # -------------------------------------------------------------------------
+    # FIG 4.3: Violaciones de contrapunto de Fux por especie (500 compases)
+    # -------------------------------------------------------------------------
+    fux_sp = res['exp4_contrapunto_modos']['fux_by_species']
+    sp_keys = ['1ra_especie', '2da_especie', '3ra_especie', '4ta_especie', 'modo_completo']
+    sp_labels = ['1.ª Especie\n(1:1)', '2.ª Especie\n(2:1)', '3.ª Especie\n(4:1)', '4.ª Especie\n(Retardos)', 'Modo Completo\n(Híbrido)']
+    x = np.arange(len(sp_keys))
+    w = 0.20
 
-# =============================================================================
-# FIGURA 4.4: RADAR DE CUATRO CRITERIOS (Secciones 4.3.4 y 4.6.1)
-# =============================================================================
-def generar_fig_4_4_radar_cuatro_criterios():
-    print("Generando Fig 4.4: Radar de Cuatro Criterios...")
-    criterios = [
-        r'Adherencia Diatónica' '\n' r'($100\% - R_{\mathrm{nondiat}}$)',
-        r'Suavidad de Conducción' '\n' r'(Resolución de Saltos)',
-        r'Precisión de Contrapunto' '\n' r'($100\% - \mathrm{Inf}_{\mathrm{Fux}}$)',
-        r'Control del Compositor' '\n' r'(Parametrización)'
+    fig, ax = plt.subplots(figsize=(11.0, 4.4))
+    b1 = ax.bar(x - 1.5*w, [fux_sp[k]['violations_mlp'] for k in sp_keys], width=w, color=C_MLP, label='Baseline MLP')
+    b2 = ax.bar(x - 0.5*w, [fux_sp[k]['violations_lstm'] for k in sp_keys], width=w, color=C_LSTM, label='Baseline LSTM')
+    b3 = ax.bar(x + 0.5*w, [fux_sp[k]['violations_raw'] for k in sp_keys], width=w, color=C_RAW, label='Relativo crudo (pre-filtro)')
+    b4 = ax.bar(x + 1.5*w, [fux_sp[k]['violations_hybrid'] for k in sp_keys], width=w, color=C_HYB, label='Sistema híbrido (filtrado)')
+
+    for bar in b4:
+        h = bar.get_height()
+        ax.text(bar.get_x() + bar.get_width()/2, h + 25, f"{int(h)}", ha='center', va='bottom', fontsize=8.5, fontweight='bold', color='#1e8449')
+
+    ax.set_xticks(x)
+    ax.set_xticklabels(sp_labels)
+    ax.set_ylim(0, max(fux_sp[k]['violations_mlp'] for k in sp_keys) * 1.15)
+    ax.set_ylabel('Infracciones acumuladas en 500 compases (2 000 eventos)')
+    ax.set_title('Cuantificación real de infracciones contrapuntísticas de Fux por especie')
+    ax.legend(loc='upper right', ncol=2)
+    fig.tight_layout()
+    save_fig(fig, 'fig_4_3_violaciones_fux_especies')
+
+    # -------------------------------------------------------------------------
+    # FIG 4.4: Comparativa multidimensional normalizada (4 criterios clave)
+    # -------------------------------------------------------------------------
+    pur = res['exp4_contrapunto_modos']['purity_summary']
+    # Criterios normalizados en [0, 100]:
+    # 1. Adherencia diatónica = 100 - r_nondiat
+    # 2. Conformidad Fux = max(0, 100 - v_fux/4)  (en 20 notas = 5 compases, 400 err/100 comp = 100% notas con error -> v_fux / 4 = % notas con infracción)
+    # 3. Riqueza tonal normalizada = 100 * min(1, h_pc / log2(7))  (evita colapso modal; log2(7)=2.807 bits)
+    # 4. Estabilidad tonal 12 tonos = 100 - delta_trans_std (de Exp 3)
+    log2_7 = np.log2(7.0)
+    def score_vec(key, inv_std):
+        adh = 100.0 - pur[key]['r_nondiat']['mean']
+        fux_ok = max(0.0, 100.0 - (pur[key]['v_fux']['mean'] / 4.0))
+        ent_ok = 100.0 * min(1.0, pur[key]['h_pc']['mean'] / log2_7)
+        inv_ok = max(0.0, 100.0 - inv_std)
+        return [adh, fux_ok, ent_ok, inv_ok]
+
+    cats = ['Adherencia\ndiatónica', 'Conformidad\nFux (modo comp.)', 'Riqueza tonal\n(H_pc / log2 7)', 'Estabilidad\n12 tonalidades']
+    angles = np.linspace(0, 2*np.pi, len(cats), endpoint=False).tolist()
+    angles += angles[:1]
+
+    fig, ax = plt.subplots(figsize=(6.4, 5.6), subplot_kw=dict(polar=True))
+    series = [
+        ('Baseline MLP', score_vec('mlp', res['exp3_invarianza']['summary']['delta_trans_mlp_std']), C_MLP, '--'),
+        ('Baseline LSTM', score_vec('lstm', res['exp3_invarianza']['summary']['delta_trans_lstm_std']), C_LSTM, '-.'),
+        ('Relativo crudo', score_vec('raw', res['exp3_invarianza']['summary']['raw_rel_adh']['std']), C_RAW, ':'),
+        ('Sistema híbrido', score_vec('hybrid', res['exp3_invarianza']['summary']['delta_trans_hybrid_std']), C_HYB, '-')
     ]
-    num_vars = len(criterios)
+    for lbl, vals, col, ls in series:
+        v = vals + vals[:1]
+        ax.plot(angles, v, color=col, lw=2.2, ls=ls, label=lbl)
+        ax.fill(angles, v, color=col, alpha=0.10 if lbl != 'Sistema híbrido' else 0.18)
 
-    # Ángulos de cada eje
-    angles = np.linspace(0, 2 * np.pi, num_vars, endpoint=False).tolist()
-    angles += angles[:1]  # Cerrar el polígono
+    ax.set_xticks(angles[:-1])
+    ax.set_xticklabels(cats)
+    ax.set_ylim(0, 105)
+    ax.set_title('Evaluación multidimensional (4 criterios normalizados 0–100)', pad=18)
+    ax.legend(loc='lower center', bbox_to_anchor=(0.5, -0.22), ncol=2)
+    fig.tight_layout()
+    save_fig(fig, 'fig_4_4_radar_cuatro_criterios')
 
-    # Valores [0, 100]
-    val_baseline = [67.5, 54.2, 38.6, 20.0]
-    val_baseline += val_baseline[:1]
+    # -------------------------------------------------------------------------
+    # FIG 4.5: Preservación real del contorno melódico (cruda vs. filtrada + CF)
+    # -------------------------------------------------------------------------
+    ex = res['exp4_contrapunto_modos']['contour_example']
+    steps = np.arange(1, len(ex['raw_pitches']) + 1)
+    fig, ax = plt.subplots(figsize=(10.8, 4.3))
+    ax.plot(steps, ex['raw_pitches'], 'o--', color=C_RAW, lw=1.8, ms=5.5, label='Melodía neuronal cruda (pre-filtro)')
+    ax.plot(steps, ex['filtered_pitches'], 's-', color=C_HYB, lw=2.2, ms=5.5, label=f"Melodía híbrida filtrada (C_sim={ex['c_sim']:.3f}, r={ex['pearson_r']:.3f})")
+    ax.step(steps, ex['cf_pitches'], where='mid', color=C_GRAY, lw=1.6, ls=':', label='Cantus Firmus funcional (bajo)')
 
-    val_hybrid = [99.4, 92.8, 98.9, 100.0]
-    val_hybrid += val_hybrid[:1]
+    # Marcar puntos proyectados
+    for s, pr, pf in zip(steps, ex['raw_pitches'], ex['filtered_pitches']):
+        if pr != pf:
+            ax.annotate('', xy=(s, pf), xytext=(s, pr), arrowprops=dict(arrowstyle='->', color='#c0392b', lw=1.0, alpha=0.75))
 
-    fig, ax = plt.subplots(figsize=(7.5, 7.5), subplot_kw=dict(polar=True))
+    ax.set_xticks(steps)
+    ax.set_xlabel('Índice de evento melódico (20 notas = 5 compases en 4/4)')
+    ax.set_ylabel('Altura MIDI (semitonos)')
+    ax.set_title('Preservación real del contorno melódico mediante intervención correctiva mínima')
+    ax.legend(loc='lower right')
+    fig.tight_layout()
+    save_fig(fig, 'fig_4_5_preservacion_contorno')
 
-    # Línea Base
-    ax.plot(angles, val_baseline, color=COLOR_BASELINE, linewidth=2.0, linestyle='--',
-            label='Línea Base Tradicional (Caja Negra)')
-    ax.fill(angles, val_baseline, color=COLOR_BASELINE, alpha=0.18)
+    # -------------------------------------------------------------------------
+    # FIG 4.6: Evolución real del AG melódico (20 gen.) y regímenes de mutación
+    # -------------------------------------------------------------------------
+    ev = res['exp5_genetico']['melodic_ga_20gen']
+    gens = [g['gen'] for g in ev]
+    regs = res['exp5_genetico']['regimes_sweep']
 
-    # Sistema Híbrido
-    ax.plot(angles, val_hybrid, color=COLOR_HYBRID, linewidth=2.4,
-            label='Arquitectura Híbrida Propuesta')
-    ax.fill(angles, val_hybrid, color=COLOR_HYBRID, alpha=0.25)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.3))
+    ax1.plot(gens, [g['f_max'] for g in ev], 'o-', color=C_HYB, lw=2.2, ms=4, label='Aptitud máxima $F_{\\max}(g)$')
+    ax1.plot(gens, [g['f_mean'] for g in ev], 's--', color=C_RAW, lw=1.8, ms=3.5, label='Aptitud media $\\bar{F}(g)$')
+    ax1.set_xlabel('Generación ($g$)')
+    ax1.set_ylabel('Aptitud compuesta en $[0, 1]$', color=C_HYB)
+    ax1.set_ylim(0.60, 0.96)
+    ax1b = ax1.twinx()
+    ax1b.plot(gens, [g['diversity'] for g in ev], '^:', color=C_ACC, lw=1.8, ms=4, label='Diversidad circular $D(g)$')
+    ax1b.set_ylabel('Diversidad fenotípica $D(g) \\in [0, 1]$', color=C_ACC)
+    ax1b.set_ylim(0.0, 0.45)
+    ax1.set_title('(a) Convergencia y diversidad del AG melódico (10 corridas)')
+    l1, lb1 = ax1.get_legend_handles_labels()
+    l2, lb2 = ax1b.get_legend_handles_labels()
+    ax1.legend(l1 + l2, lb1 + lb2, loc='center right', fontsize=8)
 
-    # Formato radial
-    ax.set_theta_offset(np.pi / 4)
-    ax.set_theta_direction(-1)
-    ax.set_thetagrids(np.degrees(angles[:-1]), criterios, fontsize=10, weight='bold')
+    pms = [r['p_m'] for r in regs]
+    ax2.plot(pms, [r['best_fitness'] for r in regs], 'o-', color=C_HYB, lw=2.2, label='Aptitud final $F_{\\max}$')
+    ax2.set_xlabel('Tasa de mutación por gen ($p_m$)')
+    ax2.set_ylabel('Aptitud final $F_{\\max}$', color=C_HYB)
+    ax2.set_ylim(0.80, 0.96)
+    ax2b = ax2.twinx()
+    ax2b.plot(pms, [r['i_inesp_pct'] for r in regs], 's--', color=C_LSTM, lw=1.9, label='Índice de variantes $I_{\\mathrm{inesp}}$ (%)')
+    ax2b.plot(pms, [r['prune_rate_pct'] for r in regs], 'd:', color=C_MLP, lw=1.7, label='Tasa de poda Fux $\\rho_{\\mathrm{corr}}$ (%)')
+    ax2b.set_ylabel('Porcentaje (%)', color=C_LSTM)
+    ax2b.set_ylim(0, 30)
+    ax2.set_title('(b) Barrido real de tasas de mutación ($p_m \\in [0.01, 0.15]$)')
+    l1, lb1 = ax2.get_legend_handles_labels()
+    l2, lb2 = ax2b.get_legend_handles_labels()
+    ax2.legend(l1 + l2, lb1 + lb2, loc='upper left', fontsize=8)
+    fig.tight_layout()
+    save_fig(fig, 'fig_4_6_evolucion_fitness_diversidad')
 
-    ax.set_ylim(0, 100)
-    ax.set_yticks([20, 40, 60, 80, 100])
-    ax.set_yticklabels(['20%', '40%', '60%', '80%', '100%'], fontsize=8, color='#616161')
-    ax.grid(True, linestyle='--', alpha=0.6)
+    # -------------------------------------------------------------------------
+    # FIG 4.7: Benchmarking computacional real (N=16..512)
+    # -------------------------------------------------------------------------
+    bm = res['exp6_benchmark_midi']['benchmarks']
+    ns = np.array([b['N'] for b in bm])
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.3))
+    ax1.plot(ns, [b['t_pipeline_gen_ms'] for b in bm], 'o-', color=C_HYB, lw=2.2, label=f"Pipeline híbrido total ($R^2={res['exp6_benchmark_midi']['regressions']['t_pipeline_gen_ms']['r2']:.4f}$)")
+    ax1.plot(ns, [b['t_baseline_mlp_ms'] for b in bm], 's--', color=C_MLP, lw=1.9, label=f"Baseline MLP ($R^2={res['exp6_benchmark_midi']['regressions']['t_baseline_mlp_ms']['r2']:.4f}$)")
+    ax1.set_xlabel('Longitud de secuencia $N$ (eventos de nota)')
+    ax1.set_ylabel('Tiempo total de ejecución (ms)')
+    ax1.set_title('(a) Escalabilidad lineal de inferencia y pipeline completo')
+    ax1.legend(loc='upper left')
 
-    plt.title('Figura 4.4: Comparación Multidimensional (Radar Plot) de Rendimiento Composicional\n',
-              fontsize=12, pad=15)
-    plt.legend(loc='lower right', bbox_to_anchor=(1.15, -0.08), framealpha=0.95)
+    ax2.plot(ns, [b['t_ga_15gen_ms'] for b in bm], '^-', color=C_ACC, lw=2.0, label='AG melódico (15 gen., $P=10$)')
+    ax2.plot(ns, [b['t_syn_ms'] for b in bm], 's-', color=C_LSTM, lw=1.8, label='Síntesis MIDI SMF 1.0')
+    ax2.plot(ns, [b['t_pre_ms'] for b in bm], 'o--', color=C_RAW, lw=1.8, label='Preprocesamiento MIDI$\\to$Matriz')
+    ax2.plot(ns, [b['t_filt_ms'] for b in bm], 'd:', color=C_HYB, lw=2.0, label='Filtro determinista Fux')
+    ax2.set_xlabel('Longitud de secuencia $N$ (eventos de nota)')
+    ax2.set_ylabel('Tiempo de ejecución (ms)')
+    ax2.set_title('(b) Latencia real de etapas simbólicas y evolutivas (< 90 ms)')
+    ax2.legend(loc='upper left')
+    fig.tight_layout()
+    save_fig(fig, 'fig_4_7_escalabilidad_computacional')
 
-    guardar_figura_dual(fig, "fig_4_4_radar_cuatro_criterios")
+    # -------------------------------------------------------------------------
+    # FIG 4.8: Parametrización real de los 7 modos griegos + auditoría SMF 1.0
+    # -------------------------------------------------------------------------
+    mods = res['exp4_contrapunto_modos']['modal_parameterization']
+    aud = res['exp6_benchmark_midi']['midi_audit']
 
-# =============================================================================
-# FIGURA 4.5: PRESERVACIÓN DE CONTORNO DE SCHMUCKLER (Secciones 4.3.2 y 4.3.3)
-# =============================================================================
-def generar_fig_4_5_preservacion_contorno():
-    print("Generando Fig 4.5: Preservación de Contorno Melódico...")
-    N = 32
-    np.random.seed(84)
-    indices = np.arange(1, N + 1)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.3))
+    m_labels = [f"{m['label']}\n({m['time_signature']})" for m in mods]
+    xm = np.arange(len(mods))
+    ax1.bar(xm - 0.18, [m['diatonic_adh_pct'] for m in mods], width=0.35, color=C_HYB, label='Adherencia modal (%)')
+    ax1.bar(xm + 0.18, [m['metric_closure_pct'] for m in mods], width=0.35, color=C_RAW, label='Cuadratura métrica (%)')
+    ax1.set_xticks(xm)
+    ax1.set_xticklabels(m_labels, fontsize=7.8)
+    ax1.set_ylim(0, 118)
+    ax1.set_ylabel('Cumplimiento determinista (%)')
+    ax1.set_title('(a) Control paramétrico en los 7 modos griegos y 3 métricas')
+    ax1.legend(loc='lower right')
 
-    # Curva cruda con tendencia expresiva (Do mayor / La menor)
-    t = np.linspace(0, 4 * np.pi, N)
-    p_crudo = np.array([
-        67, 69, 71, 72, 74, 72, 71, 69, 67, 65,
-        64, 66, 69, 71, 72, 74, 76, 74, 72, 71,
-        69, 67, 66, 64, 62, 60, 62, 64, 65, 67,
-        69, 67
-    ], dtype=np.int32)
-
-    # Curva filtrada: casi idéntica excepto en notas intervenidas puntualmente
-    p_filtrado = p_crudo.copy()
-    # Intervención 1 en i=12: p=66 (Fa#) corregido a 65 (Fa natural)
-    p_filtrado[11] = 65
-    # Intervención 2 en i=18: quinta paralela corregida de 74 a 72
-    p_filtrado[17] = 72
-    # Intervención 3 en i=23: p=66 corregido a 67
-    p_filtrado[22] = 67
-
-    diff_mask = (p_crudo != p_filtrado)
-    pct_intactas = ((N - np.sum(diff_mask)) / N) * 100.0
-
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(9.5, 6.2), sharex=True,
-                                   gridspec_kw={'height_ratios': [2.2, 1.0]})
-
-    # Subplot 1: Superposición de Trayectorias
-    ax1.plot(indices, p_crudo, color=COLOR_BASELINE, linestyle='--', marker='o',
-             mfc='white', mew=1.5, markersize=5, label='Melodía Cruda de la Red (IA)')
-    ax1.plot(indices, p_filtrado, color=COLOR_HYBRID, linestyle='-', marker='s',
-             markersize=4.5, lw=2.0, label='Melodía Filtrada por Árbol (Contrapunto)')
-
-    # Destacar las notas corregidas
-    interv_idx = np.where(diff_mask)[0] + 1
-    for idx in interv_idx:
-        p_c = p_crudo[idx - 1]
-        p_f = p_filtrado[idx - 1]
-        ax1.annotate(f'Intervención Mínima\n({p_c} $\\rightarrow$ {p_f})',
-                     xy=(idx, p_f), xytext=(idx - 1.5, p_f + 3.2),
-                     arrowprops=dict(facecolor=COLOR_ACCENT_ORANGE, shrink=0.08, width=1.2, headwidth=5),
-                     bbox=dict(boxstyle="round,pad=0.2", fc="#fff3e0", ec=COLOR_ACCENT_ORANGE, lw=1),
-                     fontsize=8)
-
-    ax1.set_title('Figura 4.5: Preservación del Contorno Melódico de Schmuckler ($C_{\\mathrm{sim}} = 0.964$)')
-    ax1.set_ylabel('Altura MIDI ($p$)')
-    ax1.set_ylim(58, 80)
-    ax1.grid(True, linestyle='--', alpha=0.5)
-    ax1.legend(loc='upper right', framealpha=0.95)
-
-    # Subplot 2: Magnitud de la Intervención (|\\Delta p|)
-    magnitudes = np.abs(p_filtrado - p_crudo)
-    colores_barras = [COLOR_ACCENT_ORANGE if m > 0 else '#90caf9' for m in magnitudes]
-    ax2.bar(indices, magnitudes, color=colores_barras, width=0.6)
-    ax2.set_xlabel('Índice de la Nota en la Secuencia ($i$)')
-    ax2.set_ylabel('$|p_{\\mathrm{filt}} - p_{\\mathrm{orig}}|$ (st)')
-    ax2.set_ylim(0, 3.5)
-    ax2.set_yticks([0, 1, 2])
-    ax2.grid(True, linestyle='--', alpha=0.5, axis='y')
-
-    # Anotación de métricas
-    ax2.text(0.02, 0.70,
-             f"Notas Intactas: {pct_intactas:.1f}% (> 85%)  |  Notas Modificadas: {np.sum(diff_mask)} (3/32)\n"
-             r"Similitud de Contorno de Schmuckler: $C_{\mathrm{sim}} = 0.964$",
-             transform=ax2.transAxes, fontsize=9, weight='bold',
-             bbox=dict(boxstyle="square,pad=0.3", fc="white", ec="#9e9e9e"))
-
-    guardar_figura_dual(fig, "fig_4_5_preservacion_contorno")
-
-# =============================================================================
-# FIGURA 4.6: EVOLUCIÓN DEL FITNESS Y DIVERSIDAD FENOTÍPICA (Secciones 4.4.1 y 4.4.2)
-# =============================================================================
-def generar_fig_4_6_evolucion_fitness_diversidad():
-    print("Generando Fig 4.6: Evolución del Fitness y Diversidad...")
-    generaciones = np.arange(1, 16)
-
-    # Fitness subjetivo promedio [1.0, 5.0]
-    fitness_mean = np.array([2.10, 2.65, 3.12, 3.55, 3.88, 4.15, 4.38, 4.52, 4.63, 4.71, 4.76, 4.80, 4.82, 4.83, 4.84])
-    fitness_std = np.array([0.45, 0.40, 0.35, 0.30, 0.26, 0.22, 0.18, 0.15, 0.13, 0.11, 0.10, 0.09, 0.08, 0.08, 0.07])
-
-    # Entropía melódica Shannon H_mel (en bits)
-    entropia_shannon = np.array([3.58, 3.55, 3.52, 3.49, 3.48, 3.47, 3.46, 3.45, 3.45, 3.44, 3.44, 3.43, 3.43, 3.43, 3.42])
-
-    fig, ax1 = plt.subplots(figsize=(8.8, 5.0))
-
-    # Eje Y Primario: Fitness Subjetivo
-    color_fit = COLOR_HYBRID
-    ax1.set_xlabel('Generación Evolutiva ($G$)')
-    ax1.set_ylabel('Fitness Subjetivo del Usuario ($F_{\\mathrm{user}} \\in [1, 5]$)', color=color_fit)
-    line1 = ax1.plot(generaciones, fitness_mean, color=color_fit, lw=2.4, marker='o', label='Fitness Subjetivo Promedio')
-    ax1.fill_between(generaciones, fitness_mean - fitness_std, fitness_mean + fitness_std,
-                     color=color_fit, alpha=0.15, label=r'Desviación Estándar ($\pm 1\sigma$)')
-    ax1.tick_params(axis='y', labelcolor=color_fit)
-    ax1.set_ylim(1.5, 5.2)
-    ax1.set_xlim(1, 15)
-    ax1.set_xticks(generaciones)
-    ax1.grid(True, linestyle='--', alpha=0.5)
-
-    # Eje Y Secundario: Entropía Melódica
-    ax2 = ax1.twinx()
-    color_ent = COLOR_ACCENT
-    ax2.set_ylabel('Entropía Melódica Shannon ($H_{\\mathrm{mel}}$ en bits)', color=color_ent)
-    line2 = ax2.plot(generaciones, entropia_shannon, color=color_ent, lw=2.2, linestyle='-.',
-                     marker='^', label='Entropía Melódica ($H_{\\mathrm{mel}}$)')
-    ax2.tick_params(axis='y', labelcolor=color_ent)
-    ax2.set_ylim(2.5, 4.0)
-
-    # Anotación de Convergencia sin colapso modal
-    ax1.annotate(r'Estabilización estética:' '\n' r'$F_{\mathrm{final}} = 4.84 / 5.0$' '\n' r'Tasa Duplicidad: $0.0\%$',
-                 xy=(15, 4.84), xytext=(10.5, 3.6),
-                 arrowprops=dict(facecolor=color_fit, shrink=0.08, width=1.5, headwidth=6),
-                 bbox=dict(boxstyle="round,pad=0.4", fc="#e3f2fd", ec=color_fit, lw=1),
-                 fontsize=9)
-
-    ax2.annotate('Preservación de Diversidad\n(Sin colapso modal: $H > 3.4$ bits)',
-                 xy=(14, 3.43), xytext=(8.0, 2.75),
-                 arrowprops=dict(facecolor=color_ent, shrink=0.08, width=1.5, headwidth=6),
-                 bbox=dict(boxstyle="round,pad=0.3", fc="#e8f5e9", ec=color_ent, lw=1),
-                 fontsize=8.5)
-
-    plt.title('Figura 4.6: Co-Evolución del Fitness Subjetivo y Entropía Fenotípica a lo Largo de 15 Generaciones')
-
-    # Leyenda conjunta
-    lines = line1 + line2
-    labels = [l.get_label() for l in lines]
-    ax1.legend(lines, labels, loc='lower right', framealpha=0.95)
-
-    guardar_figura_dual(fig, "fig_4_6_evolucion_fitness_diversidad")
-
-# =============================================================================
-# FIGURA 4.7: ESCALABILIDAD COMPUTACIONAL Y DERIVADA MARGINAL (Sección 4.5.1)
-# =============================================================================
-def generar_fig_4_7_escalabilidad_computacional():
-    print("Generando Fig 4.7: Escalabilidad Computacional...")
-    N_valores = np.array([16, 32, 64, 96, 128, 160, 192, 224, 256])
-
-    # Tiempos empíricos medidos en ms: T(N) = 1.3096 * N + 15.2 ms
-    latencia_base = 15.2
-    coef_marginal = 1.3096
-    np.random.seed(99)
-    tiempos_ms = latencia_base + coef_marginal * N_valores + np.random.normal(0, 1.8, len(N_valores))
-
-    # Regresión lineal formal
-    slope, intercept = np.polyfit(N_valores, tiempos_ms, 1)
-    t_pred = slope * N_valores + intercept
-    r2 = 1.0 - np.sum((tiempos_ms - t_pred)**2) / np.sum((tiempos_ms - np.mean(tiempos_ms))**2)
-
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(8.8, 6.0), sharex=True,
-                                   gridspec_kw={'height_ratios': [2.2, 1.0]})
-
-    # Subplot 1: Tiempos de cómputo y Regresión
-    ax1.scatter(N_valores, tiempos_ms, color=COLOR_BASELINE, s=55, zorder=3,
-                label='Tiempos Empíricos Medidos (Intel Core i7-8665U)')
-    ax1.plot(N_valores, t_pred, color=COLOR_HYBRID, lw=2.2, zorder=2,
-             label=f'Ajuste Lineal: $T(N) = {slope:.4f} N + {intercept:.2f}\\mathrm{{ ms}}$ ($R^2 = {r2:.4f}$)')
-
-    ax1.set_title('Figura 4.7: Escalabilidad Temporal del Pipeline Híbrido y Derivada Marginal')
-    ax1.set_ylabel('Tiempo Total de Inferencia ($T$ en ms)')
-    ax1.set_ylim(0, 400)
-    ax1.grid(True, linestyle='--', alpha=0.5)
-    ax1.legend(loc='upper left', framealpha=0.95)
-
-    # Subplot 2: Primera Derivada Marginal dT/dN
-    dT_dN = np.full(len(N_valores), slope)
-    ax2.plot(N_valores, dT_dN, color=COLOR_ACCENT, lw=2.4, linestyle='-',
-             label=r'$\frac{dT}{dN} = 1.3096\mathrm{\ ms/nota}\ (\mathcal{O}(N)\ Estricta)$')
-    ax2.set_xlabel('Longitud de la Melodía Generada ($N$ en notas)')
-    ax2.set_ylabel(r'$\frac{dT}{dN}$ (ms/nota)')
-    ax2.set_ylim(0, 2.5)
-    ax2.set_xlim(10, 265)
-    ax2.grid(True, linestyle='--', alpha=0.5)
-    ax2.legend(loc='upper right', framealpha=0.95)
-
-    # Nota de ausencia de cuello de botella no lineal
-    ax1.text(0.48, 0.20,
-             r"$\mathbf{Complejidad:\ \mathcal{O}(N)\ Lineal}$" "\n"
-             r"Latencia marginal estrictamente constante" "\n"
-             f"Costo computacional: ~{slope:.2f} ms por evento",
-             transform=ax1.transAxes, fontsize=9,
-             bbox=dict(boxstyle="round,pad=0.3", fc="#e8f5e9", ec=COLOR_ACCENT))
-
-    guardar_figura_dual(fig, "fig_4_7_escalabilidad_computacional")
-
-# =============================================================================
-# FIGURA 4.8: AUDITORÍA MIDI Y LATENCIA HARDWARE (Secciones 4.5.2 y 4.5.3)
-# =============================================================================
-def generar_fig_4_8_auditoria_midi_daw():
-    print("Generando Fig 4.8: Auditoría MIDI y Latencia de Hardware...")
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.0, 4.6))
-
-    # Panel A: Auditoría de Integridad MIDI (DAW)
-    metricas_midi = ['Paridad Note On/Off', 'Ausencia Notas Colgadas', 'Sincronía de Ticks (Deriva = 0)']
-    valores_midi = [100.0, 100.0, 100.0]
-    colores_a = [COLOR_ACCENT, COLOR_ACCENT, COLOR_ACCENT]
-
-    bars = ax1.barh(metricas_midi, valores_midi, color=colores_a, height=0.45, alpha=0.90)
+    aud_cats = ['PPQ=480', 'Paridad\nOn/Off', 'Track\nName', 'Tempo\n(0x51)', 'Compás\n(0x58)', 'Armadura\n(0x59)', 'Rango\n[0,127]']
+    aud_vals = [
+        aud['ppq_480_ok'],
+        100.0 if (aud['total_note_on'] == aud['total_note_off'] and aud['hung_notes'] == 0) else 0.0,
+        aud['has_track_name'],
+        aud['has_set_tempo'],
+        aud['has_time_signature'],
+        aud['has_key_signature'],
+        aud['pitch_in_0_127_ok']
+    ]
+    xa = np.arange(len(aud_cats))
+    bars = ax2.bar(xa, aud_vals, color=C_HYB, width=0.58)
     for b in bars:
-        w = b.get_width()
-        ax1.annotate(f'{w:.1f}%', xy=(w - 8.0, b.get_y() + b.get_height()/2),
-                     va='center', ha='right', color='white', weight='bold', fontsize=10)
+        ax2.text(b.get_x() + b.get_width()/2, b.get_height() + 2, f"{int(b.get_height())}%", ha='center', va='bottom', fontsize=8.5, fontweight='bold')
+    ax2.set_xticks(xa)
+    ax2.set_xticklabels(aud_cats, fontsize=8)
+    ax2.set_ylim(0, 118)
+    ax2.set_ylabel('Conformidad binaria (N = 100 archivos MIDI)')
+    ax2.set_title(f"(b) Auditoría binaria SMF 1.0 ({aud['total_note_on']} pares Note On/Off, 0 colgadas)")
+    fig.tight_layout()
+    save_fig(fig, 'fig_4_8_auditoria_midi_daw')
 
-    ax1.set_xlim(0, 115)
-    ax1.set_title('(a) Integridad Estructural MIDI (SMF Tipo 1)', fontsize=11)
-    ax1.set_xlabel('Cumplimiento del Protocolo (%)')
-    ax1.grid(True, linestyle='--', alpha=0.5, axis='x')
-
-    # Panel B: Latencia de Hardware Físico (Arturia AstroLab 37)
-    etiquetas_lat = ['Latencia del Pipeline\n(Inferencia + Filtro)', 'Latencia de Hardware\n(Arturia AstroLab 37)', 'Umbral Perceptual\nHumano (Límite)']
-    valores_lat = [20.8, 2.20, 10.0]  # en ms
-    colores_b = [COLOR_HYBRID, COLOR_ACCENT, COLOR_BASELINE]
-
-    bars2 = ax2.bar(etiquetas_lat, valores_lat, color=colores_b, width=0.48, alpha=0.85)
-    for b in bars2:
-        h = b.get_height()
-        ax2.annotate(f'{h:.1f} ms', xy=(b.get_x() + b.get_width()/2, h),
-                     xytext=(0, 3), textcoords="offset points", ha='center', va='bottom',
-                     weight='bold', fontsize=9.5)
-
-    ax2.axhline(y=10.0, color=COLOR_BASELINE, linestyle=':', lw=1.5, alpha=0.7)
-    ax2.set_ylabel('Tiempo de Respuesta (ms)')
-    ax2.set_ylim(0, 26)
-    ax2.set_title('(b) Latencia en Tiempo Real y Hardware', fontsize=11)
-    ax2.grid(True, linestyle='--', alpha=0.5, axis='y')
-
-    plt.suptitle('Figura 4.8: Certificación de Integridad de Protocolo MIDI y Latencia de Síntesis en Hardware',
-                 fontsize=12, y=1.02)
-    plt.tight_layout()
-
-    guardar_figura_dual(fig, "fig_4_8_auditoria_midi_daw")
-
-# =============================================================================
-# FUNCIÓN PRINCIPAL DE EJECUCIÓN
-# =============================================================================
-def generar_todas_las_graficas(callback=None):
-    """
-    Ejecuta la generación integral de las 8 figuras de resultados científicos del Capítulo 4.
-    """
-    print("\n" + "=" * 65)
-    print(" GENERADOR INTEGRAL DE GRÁFICAS - CAPÍTULO 4 (TESIS DOCTORAL) ")
-    print("=" * 65)
-    print(f"Directorio de Salida: {OUTPUT_DIR}\n")
-
-    tareas = [
-        ("Curvas de Pérdida (Fig 4.1)", generar_fig_4_1_curvas_perdida),
-        ("Invarianza a Transposición (Fig 4.2)", generar_fig_4_2_invarianza_transposicion),
-        ("Violaciones Fux (Fig 4.3)", generar_fig_4_3_violaciones_fux_especies),
-        ("Radar 4 Criterios (Fig 4.4)", generar_fig_4_4_radar_cuatro_criterios),
-        ("Preservación de Contorno (Fig 4.5)", generar_fig_4_5_preservacion_contorno),
-        ("Evolución Fitness y Diversidad (Fig 4.6)", generar_fig_4_6_evolucion_fitness_diversidad),
-        ("Escalabilidad Computacional (Fig 4.7)", generar_fig_4_7_escalabilidad_computacional),
-        ("Auditoría MIDI y Hardware (Fig 4.8)", generar_fig_4_8_auditoria_midi_daw)
-    ]
-
-    total = len(tareas)
-    for idx, (nombre, func) in enumerate(tareas):
-        if callback:
-            callback(idx + 1, total, f"Generando {nombre}...")
-        func()
-
-    print("\n" + "=" * 65)
-    print(f"  Todas las 8 figuras fueron generadas con éxito en:\n  {OUTPUT_DIR}")
-    print("=" * 65 + "\n")
-    return OUTPUT_DIR
+    print("¡Todas las gráficas reales generadas con éxito en graficas_capitulo4/!")
 
 if __name__ == '__main__':
-    generar_todas_las_graficas()
+    main()

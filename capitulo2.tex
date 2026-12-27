@@ -1,497 +1,297 @@
 \chapter{Marco Teórico y Revisión de la Literatura}
-\section{Fundamentos de la Música Simbólica y Teoría Musical}
+\label{cap:marco_teorico}
+\section{Fundamentos de la música simbólica y teoría musical}
 \subsection{La música como sistema de eventos discretos}
 
 La música puede entenderse como un sistema estructurado de eventos discretos organizados en el tiempo. A diferencia de fenómenos continuos como el ruido ambiental o ciertos procesos físicos naturales, la música en la tradición occidental se construye a partir de unidades diferenciables: notas con alturas específicas, duraciones definidas y relaciones jerárquicas dentro de escalas y acordes. Esta discretización permite representar, analizar y transmitir la música mediante sistemas simbólicos como la notación musical. En particular, la música diatónica constituye uno de los sistemas más influyentes en la historia de la teoría musical occidental, ya que establece un conjunto finito de relaciones entre alturas que pueden combinarse para formar melodías y armonías coherentes \cite{tymoczko2011}.
 
-Desde una perspectiva histórica, el origen del pensamiento musical basado en relaciones discretas puede rastrearse hasta la antigua Grecia. Filósofos como Pitágoras observaron que ciertas proporciones numéricas simples entre longitudes de cuerdas producían intervalos que el oído percibía como consonantes. Por ejemplo, la relación 2:1 corresponde a la octava, mientras que 3:2 corresponde a la quinta justa \cite{baker2007}. Estas observaciones condujeron a la idea de que la música posee una estructura matemática subyacente basada en proporciones entre frecuencias. Este enfoque influyó profundamente en la teoría musical medieval y renacentista, donde la organización de los sonidos se interpretaba como un reflejo del orden matemático del universo \cite{christensen2002}. 
+Desde una perspectiva histórica, el origen del pensamiento musical basado en relaciones discretas puede rastrearse hasta la antigua Grecia. Filósofos como Pitágoras observaron que ciertas proporciones numéricas simples entre longitudes de cuerdas producían intervalos que el oído percibía como consonantes. Por ejemplo, la relación $2:1$ corresponde a la octava, mientras que $3:2$ corresponde a la quinta justa \cite{baker2007}. Estas observaciones condujeron a la idea de que la música posee una estructura matemática subyacente basada en proporciones entre frecuencias. Este enfoque influyó profundamente en la teoría musical medieval y renacentista, donde la organización de los sonidos se interpretaba como un reflejo del orden matemático del universo \cite{christensen2002}.
 
-En términos físicos, el sonido es una onda mecánica que se propaga a través de un medio, usualmente el aire, como variaciones de presión. Una propiedad fundamental del sonido es su frecuencia, medida en Hertz (Hz), que representa el número de ciclos de vibración por segundo. La percepción humana del tono está estrechamente relacionada con la frecuencia de la onda sonora: frecuencias más altas se perciben como sonidos más agudos, mientras que frecuencias más bajas se perciben como sonidos más graves. En música, las alturas de los sonidos se organizan en un conjunto discreto de valores llamados notas\cite{zwicker2013}.
+En términos físicos, el sonido es una onda mecánica que se propaga a través de un medio, usualmente el aire, como variaciones de presión. Una propiedad fundamental del sonido es su frecuencia, medida en hercios (Hz), que representa el número de ciclos de vibración por segundo. La percepción humana del tono está estrechamente relacionada con la frecuencia de la onda sonora: frecuencias más altas se perciben como sonidos más agudos, mientras que frecuencias más bajas se perciben como sonidos más graves. En música, las alturas de los sonidos se organizan en un conjunto discreto de valores llamados notas \cite{zwicker2013}.
 
-Las notas musicales constituyen representaciones simbólicas de alturas específicas. En el sistema musical occidental moderno, las notas se nombran utilizando las sílabas do, re, mi, fa, sol, la y si, que corresponden aproximadamente a las letras C, D, E, F, G, A y B en el sistema anglosajón. Estas notas no representan frecuencias únicas universales, sino posiciones relativas dentro de un sistema de afinación. Por ejemplo, en el sistema de afinación estándar contemporáneo, la nota La central (A4) se fija convencionalmente en 440 Hz , y las demás notas se calculan en relación con ella utilizando el sistema de temperamento igual \cite{iso16:1975}.
+Las notas musicales constituyen representaciones simbólicas de alturas específicas. En el sistema musical occidental moderno, las notas se nombran utilizando las sílabas do, re, mi, fa, sol, la y si, que corresponden exactamente a las letras C, D, E, F, G, A y B en la notación anglosajona. Estas notas no representan frecuencias únicas universales, sino posiciones relativas dentro de un sistema de afinación. Por ejemplo, en el estándar de afinación contemporáneo, la nota La de concierto (A4) se fija convencionalmente en $440\text{ Hz}$, y las demás notas se calculan en relación con ella utilizando el sistema de temperamento igual \cite{iso16:1975}.
 
-El temperamento igual divide la octava en doce intervalos iguales llamados semitonos. Matemáticamente, cada semitono corresponde a multiplicar la frecuencia anterior por el factor $2^{1/12}$ \cite{benson2006}. De esta forma, después de doce pasos se alcanza exactamente el doble de la frecuencia inicial, es decir, una octava. Este sistema permite modular entre tonalidades diferentes sin alterar significativamente las relaciones armónicas percibidas, lo cual fue fundamental para el desarrollo de la música tonal entre los siglos XVII y XIX \cite{isacoff2001temperament}.
+El temperamento igual divide la octava en doce intervalos iguales llamados semitonos. Matemáticamente, cada semitono corresponde a multiplicar la frecuencia anterior por el factor $2^{1/12}$ \cite{benson2006}. De esta forma, después de doce pasos se alcanza exactamente el doble de la frecuencia inicial, es decir, una octava. Este sistema permite modular entre tonalidades diferentes sin alterar significativamente las relaciones armónicas percibidas, lo cual resultó fundamental para la consolidación de la música tonal entre los siglos XVIII y XIX \cite{isacoff2001temperament}.
 
 En el contexto de este sistema, se distinguen dos tipos básicos de intervalos entre notas adyacentes: el tono y el semitono. Un semitono representa la distancia mínima entre dos notas dentro del sistema cromático de doce divisiones de la octava. Un tono equivale a dos semitonos. La escala diatónica se construye mediante una secuencia específica de tonos y semitonos que organiza siete notas dentro de la octava. La escala mayor, por ejemplo, sigue el patrón:
-\begin{figure}[h]
-\centering
 \[
-T - T - S - T - T - T - S
+\mathrm{T} - \mathrm{T} - \mathrm{S} - \mathrm{T} - \mathrm{T} - \mathrm{T} - \mathrm{S},
 \]
-\caption{Patrón de tonos (T) y semitonos (S) de la escala mayor diatónica}
-\end{figure}
-donde $T$ representa un tono y $S$ un semitono \cite{agmon1989diatonic}.
+donde $\mathrm{T}$ representa un tono y $\mathrm{S}$ un semitono \cite{agmon1989diatonic}.
 
-A partir de esta estructura surge la escala diatónica mayor, que constituye la base de gran parte de la música tonal occidental. Por ejemplo, la escala de Do mayor se compone de las notas:
-\begin{figure}[h]
-\centering
+A partir de esta estructura surge la escala diatónica mayor, que constituye la base de gran parte de la música tonal occidental. Por ejemplo, la escala de Do mayor se compone de las notas \cite{piston1987harmony}:
 \[
-C \; D \; E \; F \; G \; A \; B \; C
+\mathrm{C} \;\; \mathrm{D} \;\; \mathrm{E} \;\; \mathrm{F} \;\; \mathrm{G} \;\; \mathrm{A} \;\; \mathrm{B} \;\; \mathrm{C}.
 \]
-\caption{Escala de Do mayor \cite{krumhansl1982spatiotemporal}}
-\end{figure}
 
-
-Esta escala es particularmente significativa porque puede representarse utilizando únicamente las teclas blancas del piano, lo que facilita su comprensión pedagógica. 
+Esta escala es particularmente significativa porque puede representarse utilizando únicamente las teclas blancas del piano, como se ilustra en la Figura~\ref{fig:teclado_do_mayor}, lo que facilita su comprensión pedagógica \cite{krumhansl1982spatiotemporal}.
 
 \begin{figure}[htbp]
     \centering
-    \begin{center}
-        \includegraphics[width=0.5\textwidth]{img/teclado.png} 
-    \end{center}
-    \caption{Teclado con escala de Do Mayor \cite{sudnow2001ways}}
-    \label{fig:teclado_do_mayor} % Añadir una etiqueta para referencias cruzadas
+    \includegraphics[width=0.5\textwidth]{img/teclado.png}
+    \caption{Teclado con escala de Do mayor.}
+    \label{fig:teclado_do_mayor}
 \end{figure}
-
 
 Las escalas no solo organizan alturas, sino que también establecen funciones tonales entre las notas. Dentro de la escala, cada grado tiene un papel específico en la percepción de estabilidad o tensión musical. Por ejemplo, el primer grado (tónica) actúa como centro tonal, mientras que el quinto grado (dominante) genera una sensación de tensión que tiende a resolverse hacia la tónica. Este sistema jerárquico constituye la base del lenguaje armónico de la música tonal \cite{riemann1893simplified}.
 
-A partir de las escalas se construyen estructuras armónicas más complejas llamadas acordes. El tipo más fundamental de acorde es la tríada, que consiste en tres notas separadas por intervalos de tercera. Una tríada se forma tomando una nota de la escala (la fundamental), añadiendo la tercera y la quinta correspondientes dentro de la misma escala. Por ejemplo, la tríada construida sobre la nota Do en la escala de Do mayor está formada por \cite{piston1987harmony}:
+A partir de las escalas se construyen estructuras armónicas más complejas llamadas acordes. El tipo más fundamental de acorde es la tríada, que consiste en tres notas separadas por intervalos de tercera. Una tríada se forma tomando una nota de la escala (la fundamental), añadiendo la tercera y la quinta correspondientes dentro de la misma escala. Por ejemplo, la tríada construida sobre la nota Do en la escala de Do mayor está formada por $\mathrm{C} - \mathrm{E} - \mathrm{G}$ \cite{piston1987harmony}.
 
-\begin{figure}[h]
-\centering
-\[
-C - E - G
-\]
-\caption{Triada de Do mayor}
-\end{figure}
-
-Esta combinación produce el acorde de Do mayor. Dependiendo de la relación entre los intervalos, las tríadas pueden clasificarse en diferentes tipos: mayor, menor, disminuida o aumentada. Una tríada mayor se caracteriza por contener una tercera mayor seguida de una tercera menor, mientras que una tríada menor contiene una tercera menor seguida de una tercera mayor.
+Esta combinación produce el acorde de Do mayor. Dependiendo de la relación entre los intervalos, las tríadas pueden clasificarse en diferentes tipos: mayor, menor, disminuida o aumentada. Una tríada mayor se caracteriza por contener una tercera mayor seguida de una tercera menor, mientras que una tríada menor contiene una tercera menor seguida de una tercera mayor, tal como se muestra en la Figura~\ref{fig:triadas_mayor_menor} \cite{schoenberg1978}.
 
 \begin{figure}[htbp]
     \centering
-    \begin{center}
-        \includegraphics[width=0.5\textwidth]{img/triadas.png} 
-    \end{center}
-    \caption{Contruccion de la triada mayor y menor \cite{schoenberg1978}}
-    \label{fig:teclado_do_mayor} % Añadir una etiqueta para referencias cruzadas
+    \includegraphics[width=0.5\textwidth]{img/triadas.png}
+    \caption[Construcción de la tríada mayor y menor]{Construcción de la tríada mayor y menor \cite{schoenberg1978}.}
+    \label{fig:triadas_mayor_menor}
 \end{figure}
 
-
-Los acordes pueden ampliarse agregando notas adicionales como la séptima, la novena o la oncena, lo que da lugar a estructuras armónicas más complejas. Sin embargo, incluso en estos casos, la tríada continúa siendo el núcleo estructural del acorde. Esta organización jerárquica refleja nuevamente la naturaleza discreta de la música tonal: cada acorde pertenece a un conjunto finito de configuraciones posibles derivadas de la escala \cite{forte1982introduction} .
+Los acordes pueden ampliarse agregando notas adicionales como la séptima, la novena o la oncena, lo que da lugar a estructuras armónicas más complejas. Sin embargo, incluso en estos casos, la tríada continúa siendo el núcleo estructural del acorde. Esta organización jerárquica refleja nuevamente la naturaleza discreta de la música tonal: cada acorde pertenece a un conjunto finito de configuraciones posibles derivadas de la escala \cite{aldwell2018harmony, forte1982introduction}.
 
 Desde un punto de vista analítico, el sistema diatónico puede entenderse como una red combinatoria de eventos discretos. Las notas constituyen los elementos básicos; los intervalos definen las relaciones entre ellos; las escalas organizan subconjuntos específicos de notas; y los acordes emergen como combinaciones estructuradas dentro de estas escalas. Esta perspectiva permite modelar la música utilizando herramientas matemáticas, teoría de conjuntos o grafos, enfoques que han sido explorados extensamente en la musicología computacional y la teoría musical contemporánea \cite{mazzola2012topos}.
 
+El círculo de quintas (Figura~\ref{fig:circulo_quintas}) es otro concepto central que ilustra la organización discreta de las tonalidades. En este diagrama, cada tonalidad se conecta con otras mediante intervalos de quinta justa. Este arreglo revela patrones de proximidad tonal y facilita la comprensión de fenómenos como la modulación. Además, muestra cómo las doce notas del sistema cromático pueden organizarse en una estructura cíclica que refleja relaciones armónicas fundamentales \cite{krumhansl1990cognitive, chew2014mathematical}.
+
 \begin{figure}[htbp]
     \centering
-    \begin{center}
-        \includegraphics[width=0.5\textwidth]{img/quintas.png} 
-    \end{center}
-    \caption{Relaciones armónicas y círculo de quintas \cite{chew2014mathematical}}
-    \label{fig:teclado_do_mayor} % Añadir una etiqueta para referencias cruzadas
+    \includegraphics[width=0.5\textwidth]{img/quintas.png}
+    \caption[Relaciones armónicas y círculo de quintas]{Relaciones armónicas y círculo de quintas \cite{chew2014mathematical}.}
+    \label{fig:circulo_quintas}
 \end{figure}
 
-El círculo de quintas es otro concepto central que ilustra la organización discreta de las tonalidades. En este diagrama, cada tonalidad se conecta con otras mediante intervalos de quinta justa. Este arreglo revela patrones de proximidad tonal y facilita la comprensión de fenómenos como la modulación. Además, muestra cómo las doce notas del sistema cromático pueden organizarse en una estructura cíclica que refleja relaciones armónicas fundamentales \cite{krumhansl1990cognitive}.
-
-Históricamente, el desarrollo del sistema diatónico estuvo ligado a la evolución de los sistemas de afinación. Durante la Edad Media y el Renacimiento se utilizaron diversos temperamentos basados en quintas puras o proporciones justas. Sin embargo, estos sistemas presentaban limitaciones al modular entre tonalidades distantes. El temperamento igual, adoptado progresivamente entre los siglos XVII y XVIII, resolvió estas limitaciones al distribuir uniformemente los intervalos dentro de la octava \cite{duffin2007how}.
+Históricamente, el desarrollo del sistema diatónico estuvo ligado a la evolución de los sistemas de afinación. Durante la Edad Media y el Renacimiento se utilizaron diversos temperamentos basados en quintas puras o proporciones mesotónicas. Sin embargo, estos sistemas presentaban limitaciones al modular entre tonalidades distantes. La adopción progresiva del temperamento igual, consolidada finalmente a lo largo del siglo XIX, permitió modular libremente entre las doce tonalidades al distribuir uniformemente los intervalos dentro de la octava, aunque a costa de comprometer la pureza acústica de las terceras y quintas justas \cite{isacoff2001temperament, duffin2007how}.
 
 En conclusión, la música diatónica puede describirse como un sistema estructurado de eventos discretos organizados jerárquicamente. Las frecuencias físicas del sonido se discretizan en notas; las notas se organizan en escalas mediante patrones específicos de intervalos; y las escalas generan acordes que constituyen la base de la armonía tonal. Este proceso de discretización no solo facilita la notación y transmisión de la música, sino que también permite su análisis mediante herramientas matemáticas y computacionales. La comprensión de estos elementos fundamentales es esencial para estudiar tanto la teoría musical tradicional como sus aplicaciones contemporáneas en campos como la musicología computacional, la inteligencia artificial musical y el análisis algorítmico de composiciones.
 
 
-\subsection{Teoría de la Armonía Funcional, Contrapunto y Modos griegos}
+\subsection{Teoría de la armonía funcional, contrapunto y modos griegos}
 
 La teoría musical occidental ha desarrollado múltiples marcos conceptuales para describir la organización de los sonidos en el tiempo. Entre los más influyentes se encuentran la armonía funcional, el contrapunto y el sistema modal heredado de la tradición griega y medieval. Estos enfoques describen diferentes dimensiones del lenguaje musical: la armonía funcional se ocupa de las relaciones jerárquicas entre acordes dentro de una tonalidad; el contrapunto estudia la interacción entre líneas melódicas independientes; y los modos proporcionan sistemas alternativos de organización de las alturas. En conjunto, estos conceptos constituyen una base teórica fundamental para comprender la estructura de la música tonal y modal \cite{delamotte1991harmony}.
 
 \subsubsection{Armonía funcional}
 
-La armonía funcional describe el papel que desempeñan los acordes dentro de una tonalidad. En este sistema, cada acorde derivado de una escala diatónica adquiere una función específica relacionada con la estabilidad o la tensión armónica. Las funciones principales son tres: tónica (T), dominante (D) y subdominante (S).
+La armonía funcional describe el papel que desempeñan los acordes dentro de una tonalidad. En este sistema, cada acorde derivado de una escala diatónica adquiere una función específica relacionada con la estabilidad o la tensión armónica. Las funciones principales son tres: tónica ($\mathrm{T}$), dominante ($\mathrm{D}$) y subdominante ($\mathrm{S}$).
 
-La tónica representa el centro tonal y el punto de reposo armónico. En la escala mayor corresponde al primer grado. La dominante, construida sobre el quinto grado, genera una fuerte tensión que tiende a resolverse hacia la tónica. La subdominante, asociada al cuarto grado, actúa como una función preparatoria que conduce hacia la dominante \cite{schoenberg1969structural}.
+La tónica representa el centro tonal y el punto de reposo armónico. En la escala mayor corresponde al primer grado. La dominante, construida sobre el quinto grado, genera una fuerte tensión que tiende a resolverse hacia la tónica. La subdominante, asociada al cuarto grado, actúa como una función preparatoria que conduce hacia la dominante \cite{schoenberg1969structural}. Asimismo, el estudio de la armonía funcional fue profundamente reformulado en el siglo XX por Arnold Schoenberg, quien analizó la tonalidad como un sistema de fuerzas dirigidas y tensiones estructurales, sentando las bases teóricas modernas para comprender la transición hacia lenguajes armónicos ampliados \cite{schoenberg1969structural, schoenberg1978}.
 
-Los acordes dentro de una tonalidad se construyen mediante superposición de terceras sobre cada grado de la escala. En una escala mayor, esto produce las siguientes tríadas:
-
-\begin{figure}[h]
-\centering
+Los acordes dentro de una tonalidad se construyen mediante superposición de terceras sobre cada grado de la escala. En una escala mayor, esto produce las siguientes tríadas \cite{aldwell2018harmony}:
 \[
-I \quad ii \quad iii \quad IV \quad V \quad vi \quad vii^\circ
+\mathrm{I} \quad \mathrm{ii} \quad \mathrm{iii} \quad \mathrm{IV} \quad \mathrm{V} \quad \mathrm{vi} \quad \mathrm{vii}^\circ,
 \]
-\caption{Grados de la escala mayor \cite{aldwell2018harmony}}
-\end{figure}
-
-
-donde las mayúsculas representan acordes mayores, las minúsculas acordes menores y el símbolo $^\circ$ indica un acorde disminuido.
-
-Por ejemplo, en la tonalidad de Do mayor los acordes correspondientes son:
+donde las mayúsculas representan acordes mayores, las minúsculas acordes menores y el símbolo $^\circ$ indica un acorde disminuido. Por ejemplo, en la tonalidad de Do mayor los acordes diatónicos correspondientes se muestran en la Figura~\ref{fig:acordes_do_mayor}.
 
 \begin{figure}[htbp]
     \centering
-    \begin{center}
-        \includegraphics[width=0.5\textwidth]{img/acordes.png} 
-    \end{center}
-    \caption{Acordes diatonicos de la escala de do mayor}
-    \label{fig:teclado_do_mayor} % Añadir una etiqueta para referencias cruzadas
+    \includegraphics[width=0.5\textwidth]{img/acordes.png}
+    \caption{Acordes diatónicos de la escala de Do mayor.}
+    \label{fig:acordes_do_mayor}
 \end{figure}
 
-
-
-Estas relaciones constituyen la base de las progresiones armónicas utilizadas en gran parte de la música tonal.
-
-Según el análisis funcional desarrollado en la teoría tonal, los acordes pueden clasificarse también por su función armónica:
-
-\begin{figure}[h]
-\centering
+Estas relaciones constituyen la base de las progresiones armónicas utilizadas en gran parte de la música tonal. Según el análisis funcional desarrollado en la teoría tonal, los acordes se clasifican según su función armónica principal (con el tercer grado $\mathrm{iii}$ desempeñando una función ambivalente de prolongación de tónica o dominante según el contexto) \cite{harrison1994harmonic}:
 \[
-T: I, vi \qquad S: ii, IV \qquad D: V, vii^\circ
+\mathrm{T}: \mathrm{I}, \mathrm{vi} \; (\mathrm{iii}) \qquad \mathrm{S}: \mathrm{ii}, \mathrm{IV} \qquad \mathrm{D}: \mathrm{V}, \mathrm{vii}^\circ \; (\mathrm{iii}).
 \]
-\caption{Acordes clasificados por su función armónica \cite{harrison1994harmonic}}
-\end{figure}
 
-
-Esta clasificación permite describir progresiones armónicas típicas como:
-
-\begin{figure}[h]
-\centering
+Esta clasificación permite describir progresiones armónicas paradigmáticas como \cite{rohrmeier2011generative}:
 \[
-T \rightarrow S \rightarrow D \rightarrow T
+\mathrm{T} \rightarrow \mathrm{S} \rightarrow \mathrm{D} \rightarrow \mathrm{T},
 \]
-\caption{Progresión armonica funcional \cite{rohrmeier2011generative}}
-\end{figure}
-
-las cuales aparecen con frecuencia en la música tonal desde el período barroco hasta el romanticismo.
+las cuales aparecen con frecuencia en la música tonal desde el Barroco hasta el Romanticismo.
 
 \subsubsection{Acordes con séptima}
 
-La armonía tonal no se limita a tríadas. Al agregar una tercera adicional sobre una tríada se obtiene un acorde de séptima. Estos acordes introducen mayor complejidad armónica y generan tensiones que requieren resolución.
-
-Los tipos más comunes de acordes de séptima son:
+La armonía tonal no se limita a tríadas. Al agregar una tercera adicional sobre una tríada se obtiene un acorde de séptima. Estos acordes introducen mayor complejidad armónica y generan tensiones que requieren resolución. Los tipos más comunes de acordes de séptima sobre Do son:
 
 \begin{itemize}
-\item Séptima mayor: $Cmaj7 = C - E - G - B$
-\item Séptima dominante: $C7 = C - E - G - Bb$
-\item Séptima menor: $Cm7 = C - Eb - G - Bb$
-\item Séptima semidisminuida: $Cm7^{\flat5} = C - Eb - Gb - Bb$
-\item Séptima disminuida: $C^\circ7 = C - Eb - Gb - Bbb$
+\item Séptima mayor: $\mathrm{Cmaj7} = \mathrm{C} - \mathrm{E} - \mathrm{G} - \mathrm{B}$
+\item Séptima dominante: $\mathrm{C7} = \mathrm{C} - \mathrm{E} - \mathrm{G} - \mathrm{B}\flat$
+\item Séptima menor: $\mathrm{Cm7} = \mathrm{C} - \mathrm{E}\flat - \mathrm{G} - \mathrm{B}\flat$
+\item Séptima semidisminuida: $\mathrm{Cm7}^{\flat 5} = \mathrm{C} - \mathrm{E}\flat - \mathrm{G}\flat - \mathrm{B}\flat$
+\item Séptima disminuida: $\mathrm{C}^{\circ 7} = \mathrm{C} - \mathrm{E}\flat - \mathrm{G}\flat - \mathrm{B}\flat\flat$
 \end{itemize}
 
-El acorde de séptima dominante es particularmente importante en la armonía funcional porque contiene el tritono entre su tercera y su séptima, lo cual genera una fuerte tendencia a resolver hacia la tónica \cite{schoenberg1983theory}.
-
-
-En la escala mayor, los acordes de séptima derivados diatónicamente son:
-
-\begin{figure}[h]
-\centering
+El acorde de séptima dominante es particularmente importante en la armonía funcional porque contiene el tritono entre su tercera y su séptima, lo cual genera una fuerte tendencia a resolver hacia la tónica \cite{schoenberg1978}. En la escala mayor, los acordes de séptima derivados diatónicamente son \cite{levine2011jazz}:
 \[
-Imaj7 \quad iim7 \quad iiim7 \quad IVmaj7 \quad V7 \quad vim7 \quad vii^{\emptyset7}
+\mathrm{Imaj7} \quad \mathrm{iim7} \quad \mathrm{iiim7} \quad \mathrm{IVmaj7} \quad \mathrm{V7} \quad \mathrm{vim7} \quad \mathrm{vii}^{\oslash 7},
 \]
-\caption{Acordes de diatónicos de septima \cite{levine2011jazz}}
-\end{figure}
-
-En la siguiente figura vemos la aplicación de las séptimas a la escala de do mayor:
+donde $^{\oslash 7}$ indica un acorde semidisminuido. En la Figura~\ref{fig:septimas_do_mayor} se observa la aplicación de estos acordes de séptima sobre la escala de Do mayor.
 
 \begin{figure}[htbp]
     \centering
-    \begin{center}
-        \includegraphics[width=0.5\textwidth]{img/septimas.png} 
-    \end{center}
-    \caption{Acordes diatonicos de septima en la escala de do mayor}
-    \label{fig:teclado_do_mayor} % Añadir una etiqueta para referencias cruzadas
+    \includegraphics[width=0.5\textwidth]{img/septimas.png}
+    \caption{Acordes diatónicos de séptima en la escala de Do mayor.}
+    \label{fig:septimas_do_mayor}
 \end{figure}
 
-
-donde $^{\emptyset7}$ indica un acorde semidisminuido.
-
-Estos acordes amplían las posibilidades de progresión armónica y permiten describir fenómenos característicos del jazz, la música clásica tardía y diversos estilos contemporáneos.
+Estos acordes amplían las posibilidades de progresión armónica y permiten describir fenómenos característicos del \textit{jazz}, la música clásica tardía y diversos estilos contemporáneos.
 
 \subsubsection{Tensiones: 9, 11 y 13}
 
-Una extensión natural de los acordes de séptima consiste en añadir intervalos adicionales dentro de la misma estructura de terceras superpuestas. Estas extensiones se denominan tensiones y corresponden a los intervalos novena, oncena y trecena respecto a la fundamental.
+Una extensión natural de los acordes de séptima consiste en añadir intervalos adicionales dentro de la misma estructura de terceras superpuestas. Estas extensiones se denominan tensiones y corresponden a los intervalos de novena, oncena y trecena respecto a la fundamental.
 
-Matemáticamente, estas tensiones equivalen a las siguientes notas dentro de la escala:
-
-\begin{figure}[h]
-\centering
+En términos de equivalencia módulo octava, estas tensiones corresponden a los siguientes grados dentro de la escala \cite{russell2001lydian}:
 \[
-9 = 2^\mathrm{a} \qquad
-11 = 4^\mathrm{a} \qquad
-13 = 6^\mathrm{a}
+9 \equiv 2.\textsuperscript{a}, \qquad
+11 \equiv 4.\textsuperscript{a}, \qquad
+13 \equiv 6.\textsuperscript{a} \pmod{7},
 \]
-
-\caption{Equivalencias de tensiones \cite{russell2001lydian}}
-\end{figure}
-
-pero se consideran extensiones porque se sitúan una octava por encima \cite{terhardt1982pyschoacoustic}.
-
-Por ejemplo:
-
-\begin{figure}[h]
-\centering
+pero se consideran extensiones porque se sitúan una octava por encima de la tríada fundamental, aportando una sonoridad y saliencia perceptiva diferenciada \cite{levine2011jazz, terhardt1982pyschoacoustic}. Por ejemplo, sobre un acorde de Do dominante ($\mathrm{C7}$, con $\mathrm{B}\flat$), las extensiones teóricas sucesivas se conforman como:
 \[
-C9 = C - E - G - Bb - D
+\begin{aligned}
+\mathrm{C9}  &= \mathrm{C} - \mathrm{E} - \mathrm{G} - \mathrm{B}\flat - \mathrm{D}, \\
+\mathrm{C11} &= \mathrm{C} - \mathrm{E} - \mathrm{G} - \mathrm{B}\flat - \mathrm{D} - \mathrm{F}, \\
+\mathrm{C13} &= \mathrm{C} - \mathrm{E} - \mathrm{G} - \mathrm{B}\flat - \mathrm{D} - \mathrm{F} - \mathrm{A}.
+\end{aligned}
 \]
-
-\[
-C11 = C - E - G - Bb - D - F
-\]
-
-\[
-C13 = C - E - G - Bb - D - F - A
-\]
-
-\caption{Patrón de tensiones del acorde de do mayor}
-\end{figure}
-
-Estas tensiones enriquecen la sonoridad armónica y son particularmente relevantes en estilos como el jazz y la música contemporánea.
-
-El estudio geométrico de estas estructuras armónicas ha sido desarrollado en trabajos contemporáneos como los de Tymoczko \cite{tymoczko2006geometry}, quien propone modelos espaciales para representar las relaciones entre acordes y progresiones armónicas.
+(En la práctica armónica y del \textit{jazz}, cuando se emplea la oncena natural $\mathrm{F}$ suele omitirse la tercera mayor $\mathrm{E}$ o alterarse a $\sharp 11$ para evitar el choque de novena menor.) Estas tensiones enriquecen la sonoridad armónica y son particularmente relevantes en estilos como el \textit{jazz} y la música contemporánea. El estudio geométrico de estas estructuras armónicas ha sido desarrollado en trabajos contemporáneos como los de Tymoczko \cite{tymoczko2006geometry}, quien propone modelos espaciales para representar las relaciones entre acordes y progresiones armónicas.
 
 \subsubsection{Contrapunto}
 
-En el contexto de la composición musical simbólica [cite: 52], el contrapunto se define como la interdependencia de voces melódicas regidas por una sintaxis lógica[cite: 52]. Para esta investigación, el \textit{Cantus Firmus} ($CF$) actúa como el vector de entrada base, mientras que las cuatro especies de contrapunto funcionan como el conjunto de restricciones ($\mathcal{R}$) del sistema \cite{schottstaedt1989automatic}.
-
-\textbf{El Cantus Firmus} $CF$ es una melodía preexistente de notas de larga duración que sirve como eje estructural. En la \textbf{Representación Matricial Relativa} propuesta, cada nota $n \in CF$ se codifica no como un valor absoluto, sino como un vector que contiene su función tonal y relación interválica.
-
+En el contexto de la composición musical simbólica, el contrapunto se define como la interdependencia de voces melódicas regidas por una sintaxis lógica \cite{fux1965study}. En la formulación computacional clásica, el \textit{cantus firmus} ($\mathrm{CF}$) actúa como el vector de entrada base, mientras que las especies de contrapunto funcionan como el conjunto de restricciones ($\mathcal{R}$) del sistema \cite{schottstaedt1989automatic}. El \textit{cantus firmus} es una melodía preexistente de notas de larga duración que sirve como eje estructural (como se ilustra en la Figura~\ref{fig:contrapunto_primera_especie}); en la representación matricial relativa que se formalizará en la Sección~2.2.2, cada nota $n \in \mathrm{CF}$ se codifica mediante su función tonal y relación interválica.
 
 \begin{figure}[htbp]
     \centering
-    \begin{center}
-        \includegraphics[width=0.5\textwidth]{img/contrapunto.png} 
-    \end{center}
-    \caption{Ejemplo de contrapunto de primera especie}
-    \label{fig:teclado_do_mayor} % Añadir una etiqueta para referencias cruzadas
+    \includegraphics[width=0.5\textwidth]{img/contrapunto.png}
+    \caption{Ejemplo de contrapunto de primera especie.}
+    \label{fig:contrapunto_primera_especie}
 \end{figure}
 
-
-
-A continuación se define cada una de las cuatro especies de contrapunto \cite{westergaard1975introduction}:
+La tradición pedagógica de Fux \cite{fux1965study} sistematiza cinco especies (siendo la quinta el contrapunto florido que combina las anteriores). A efectos de codificación determinista, la presente investigación se enfoca en las cuatro especies fundamentales \cite{westergaard1975introduction, fux1965study}:
 
 \begin{enumerate}
-    \item \textbf{Primera Especie (Nota contra nota):} Establece una relación $1:1$ entre el $CF$ y la voz generada. 
+    \item \textbf{Primera especie (nota contra nota):} Establece una relación $1:1$ entre el $\mathrm{CF}$ y la voz generada.
     \begin{itemize}
-        \item \textbf{Regla:} Solo se permiten intervalos de consonancia perfecta (unísono, $5^{a}$, $8^{a}$) e imperfecta ($3^{a}$, $6^{a}$).
+        \item \textbf{Regla:} Solo se permiten intervalos de consonancia perfecta (unísono en inicio/cierre, $5.\textsuperscript{a}$ justa, $8.\textsuperscript{a}$) e imperfecta ($3.\textsuperscript{a}$, $6.\textsuperscript{a}$), prohibiendo quintas y octavas paralelas o directas (ocultas).
     \end{itemize}
 
-    \item \textbf{Segunda Especie (Dos contra una):} Introduce una relación rítmica de $2:1$. 
+    \item \textbf{Segunda especie (dos contra una):} Introduce una relación rítmica de $2:1$.
     \begin{itemize}
-        \item \textbf{Regla:} El primer tiempo (fuerte) debe ser consonante; el segundo tiempo (débil) puede ser una \textit{nota de paso} disonante si se mueve por grado conjunto.
+        \item \textbf{Regla:} El primer tiempo (fuerte) debe ser consonante; el segundo tiempo (débil) admite una \textit{nota de paso} disonante si es abordada y abandonada por grado conjunto en la misma dirección.
     \end{itemize}
 
-    \item \textbf{Tercera Especie (Cuatro contra una):} Relación de $4:1$, permitiendo mayor varianza melódica.
+    \item \textbf{Tercera especie (cuatro contra una):} Relación de $4:1$, permitiendo mayor variedad melódica.
     \begin{itemize}
-        \item \textbf{Regla:} Permite figuras como la \textit{cambiata} o bordaduras, siempre que las disonancias no ocurran en los acentos métricos principales.
+        \item \textbf{Regla:} Permite notas de paso, bordaduras y figuras como la \textit{cambiata}, exigiendo consonancia en el tiempo fuerte principal y tratamiento reglado de las disonancias en tiempos débiles.
     \end{itemize}
 
-    \item \textbf{Cuarta Especie (Síncopas):} Utiliza suspensiones para generar tensión y resolución.
+    \item \textbf{Cuarta especie (síncopas y retardos):} Utiliza suspensiones para generar tensión y resolución.
     \begin{itemize}
-        \item \textbf{Regla:} Una nota consonante se prolonga hacia el siguiente compás convirtiéndose en disonancia (suspensión), la cual \textbf{debe} resolver descendentemente por grado conjunto.
+        \item \textbf{Regla:} Una nota consonante preparada en tiempo débil se prolonga hacia el tiempo fuerte siguiente convirtiéndose en disonancia (suspensión), la cual debe resolver descendentemente por grado conjunto hacia una consonancia.
      \end{itemize}
 \end{enumerate}
-
 
 \subsubsection{Modos griegos o modos eclesiásticos medievales}
 
 Antes de la consolidación del sistema tonal mayor-menor, la música occidental utilizaba diversos sistemas modales. Los llamados modos griegos —o más propiamente modos eclesiásticos medievales— representan diferentes configuraciones de intervalos dentro de la escala diatónica.
 
-Los siete modos principales derivados de la escala mayor son: Jónico, Dórico, Frigio, Lidio,Mixolidio, Eólico y Locrio.
-
-
-Cada modo puede entenderse como una rotación de la escala mayor \cite{carey1989aspects}. Por ejemplo:
-\begin{figure}[h]
-\centering
+Los siete modos principales derivados de la escala mayor son: jónico, dórico, frigio, lidio, mixolidio, eólico y locrio \cite{brent2011modalogy}. Cada modo puede entenderse como una rotación cíclica de la escala diatónica mayor \cite{carey1989aspects}:
 \[
 \begin{aligned}
-\text{Jónico:}      &\; C\; D\; E\; F\; G\; A\; B \\
-\text{Dórico:}      &\; D\; E\; F\; G\; A\; B\; C \\
-\text{Frigio:}      &\; E\; F\; G\; A\; B\; C\; D \\
-\text{Lidio:}       &\; F\; G\; A\; B\; C\; D\; E \\
-\text{Mixolidio:}   &\; G\; A\; B\; C\; D\; E\; F \\
-\text{Eólico:}      &\; A\; B\; C\; D\; E\; F\; G \\
-\text{Locrio:}      &\; B\; C\; D\; E\; F\; G\; A
+\text{Jónico:}      &\; \mathrm{C}\; \mathrm{D}\; \mathrm{E}\; \mathrm{F}\; \mathrm{G}\; \mathrm{A}\; \mathrm{B} \\
+\text{Dórico:}      &\; \mathrm{D}\; \mathrm{E}\; \mathrm{F}\; \mathrm{G}\; \mathrm{A}\; \mathrm{B}\; \mathrm{C} \\
+\text{Frigio:}      &\; \mathrm{E}\; \mathrm{F}\; \mathrm{G}\; \mathrm{A}\; \mathrm{B}\; \mathrm{C}\; \mathrm{D} \\
+\text{Lidio:}       &\; \mathrm{F}\; \mathrm{G}\; \mathrm{A}\; \mathrm{B}\; \mathrm{C}\; \mathrm{D}\; \mathrm{E} \\
+\text{Mixolidio:}   &\; \mathrm{G}\; \mathrm{A}\; \mathrm{B}\; \mathrm{C}\; \mathrm{D}\; \mathrm{E}\; \mathrm{F} \\
+\text{Eólico:}      &\; \mathrm{A}\; \mathrm{B}\; \mathrm{C}\; \mathrm{D}\; \mathrm{E}\; \mathrm{F}\; \mathrm{G} \\
+\text{Locrio:}      &\; \mathrm{B}\; \mathrm{C}\; \mathrm{D}\; \mathrm{E}\; \mathrm{F}\; \mathrm{G}\; \mathrm{A}
 \end{aligned}
 \]
-\caption{Modos griegos o modos eclesiásticos medievales}
-\end{figure}
 
-Cada modo posee un carácter sonoro particular debido a la disposición de tonos y semitonos.
+Cada modo posee un carácter sonoro particular debido a la disposición específica de tonos y semitonos. Los modos desempeñaron un papel central en la música medieval y renacentista, y han sido retomados en contextos modernos como el \textit{jazz} modal y la música contemporánea. Desde una perspectiva analítica, pueden interpretarse como diferentes regiones dentro del espacio armónico descrito por Tymoczko \cite{tymoczko2011}, donde las transformaciones entre acordes y escalas pueden representarse mediante geometrías musicales.
 
-Los modos desempeñaron un papel central en la música medieval y renacentista, y han sido retomados en contextos modernos como el jazz modal y la música contemporánea. Desde una perspectiva analítica, pueden interpretarse como diferentes regiones dentro del espacio armónico descrito por Tymoczko, donde las transformaciones entre acordes y escalas pueden representarse mediante geometrías musicales.
-
-Asimismo, el estudio de la armonía funcional fue profundamente reformulado en el siglo XX por Arnold Schoenberg, quien analizó la tonalidad como un sistema de fuerzas dirigidas y tensiones estructurales. Sus tratados influyeron significativamente en la teoría musical moderna y en la comprensión de la transición hacia lenguajes armónicos más complejos \cite{brent2011modalogy}.
-
-\subsubsection{Conclusión}
-
-La armonía funcional, el contrapunto y los sistemas modales representan tres enfoques complementarios para comprender la organización musical. Mientras que la armonía funcional describe las relaciones jerárquicas entre acordes dentro de una tonalidad, el contrapunto analiza la interacción entre voces independientes y los modos ofrecen sistemas alternativos de organización de las alturas. Estos marcos conceptuales han evolucionado a lo largo de siglos de práctica musical y continúan siendo herramientas fundamentales tanto para la composición como para el análisis teórico \cite{pachet1998content}.
+En síntesis, la armonía funcional, el contrapunto y los sistemas modales representan tres enfoques complementarios para comprender la organización musical. Mientras que la armonía funcional describe las relaciones jerárquicas entre acordes dentro de una tonalidad, el contrapunto analiza la interacción entre voces independientes y los modos ofrecen sistemas alternativos de organización de las alturas. Estos marcos conceptuales han evolucionado a lo largo de siglos de práctica musical y continúan siendo herramientas fundamentales tanto para la composición como para los sistemas de armonización asistida por restricciones \cite{pachet1998content}.
 
 \subsection{Espacios geométricos musicales y conducción de voces}
 Una de las aproximaciones contemporáneas más influyentes para el estudio de la armonía y la conducción de voces consiste en modelar las relaciones entre acordes y estructuras musicales mediante espacios geométricos. Este enfoque parte de la idea de que las configuraciones de alturas musicales pueden representarse como puntos dentro de un espacio matemático, donde las distancias reflejan transformaciones musicales como el movimiento de voces o la relación entre acordes. A través de esta perspectiva, fenómenos tradicionalmente descritos mediante reglas armónicas pueden analizarse utilizando herramientas de la geometría, la topología y la teoría de grupos \cite{roeder1984geometric}.
 
-En la teoría musical tradicional, la conducción de voces describe la manera en que las diferentes voces de una textura polifónica se desplazan de un acorde a otro. Este concepto es fundamental en el análisis de la música tonal, especialmente en la práctica común de los siglos XVII al XIX. Las reglas de conducción de voces buscan minimizar movimientos innecesarios entre las notas de los acordes, favorecer el movimiento conjunto y evitar paralelismos considerados problemáticos, como quintas u octavas paralelas. En términos generales, la conducción de voces eficiente implica que las notas individuales se muevan lo menos posible al pasar de una sonoridad a otra \cite{tymoczko2006geometry7274}.
+En la teoría musical tradicional, la conducción de voces describe la manera en que las diferentes voces de una textura polifónica se desplazan de un acorde a otro. Este concepto es fundamental en el análisis de la música tonal, especialmente en la práctica común de los siglos XVII al XIX. Las reglas de conducción de voces buscan minimizar movimientos innecesarios entre las notas de los acordes, favorecer el movimiento conjunto y evitar paralelismos considerados problemáticos, como quintas u octavas paralelas. En términos generales, la conducción de voces eficiente implica que las notas individuales se muevan lo menos posible al pasar de una sonoridad a otra \cite{tymoczko2006geometry}.
 
-El enfoque geométrico formaliza esta intuición mediante la representación de los acordes como puntos en un espacio multidimensional. Si consideramos un acorde compuesto por $n$ notas, cada nota puede representarse como una coordenada que corresponde a su altura en una escala cromática. De esta manera, un acorde puede representarse como un vector \cite{callender2008generalized}:
-
-\begin{figure}[h]
-\centering
-\[
-(x_1, x_2, \dots, x_n)
-\]
-\caption{Representación de acordes como puntos}
-\end{figure}
-
-
-donde cada $x_i$ representa la altura de una voz específica. La transición entre dos acordes puede interpretarse entonces como el desplazamiento entre dos puntos en este espacio. La distancia entre dichos puntos representa la cantidad total de movimiento requerido por las voces.
+El enfoque geométrico formaliza esta intuición mediante la representación de los acordes como puntos en un espacio multidimensional. Si se considera un acorde compuesto por $n$ notas, cada nota puede representarse como una coordenada que corresponde a su altura en una escala cromática. De esta manera, un acorde se expresa como el vector $(x_1, x_2, \dots, x_n)$ \cite{callender2008generalized}, donde cada $x_i$ representa la altura de una voz específica. La transición entre dos acordes puede interpretarse entonces como el desplazamiento entre dos puntos en este espacio, y la distancia entre dichos puntos cuantifica la cantidad total de movimiento requerido por las voces.
 
 Sin embargo, la música presenta ciertas simetrías que deben tenerse en cuenta al construir estos espacios. Por ejemplo, las octavas se perciben como equivalentes en muchos contextos musicales, lo que significa que dos notas separadas por una octava pueden considerarse funcionalmente iguales dentro de ciertos modelos. Asimismo, el orden de las voces puede ser irrelevante cuando se estudian únicamente las clases de acordes. Estas consideraciones conducen a la construcción de espacios geométricos más sofisticados donde se identifican puntos equivalentes mediante relaciones de simetría.
 
-En su trabajo sobre la geometría de la música, Tymoczko\cite{tymoczko2011geometry} propone representar los acordes dentro de espacios llamados orbifolds, que surgen al considerar las equivalencias entre permutaciones de voces, transposiciones y equivalencias de octava. Estos espacios permiten visualizar las relaciones entre acordes como trayectorias continuas dentro de una estructura geométrica. En particular, las progresiones armónicas comunes corresponden a caminos cortos dentro de estos espacios, lo que refleja el principio de conducción de voces eficiente.
+En su trabajo sobre la geometría de la música, Tymoczko \cite{tymoczko2011} propone representar los acordes dentro de espacios cociente denominados \textit{orbifolds} (orbivariedades), que surgen al considerar las equivalencias entre permutaciones de voces, transposiciones y equivalencias de octava. Estos espacios permiten visualizar las relaciones entre acordes como trayectorias continuas dentro de una estructura geométrica. En particular, las progresiones armónicas comunes corresponden a caminos cortos dentro de estos espacios, lo que refleja el principio de conducción de voces eficiente.
 
-Por ejemplo, la transición entre los acordes $C$ mayor $(C,E,G)$ y $F$ mayor $(F,A,C)$ puede describirse como un movimiento relativamente pequeño en el espacio de acordes, ya que varias notas pueden desplazarse por intervalos cortos. En términos geométricos, esta transición corresponde a un desplazamiento corto entre dos puntos dentro del espacio tridimensional asociado a tríadas \cite{bent2011modalogy}.
+Por ejemplo, la transición entre los acordes de Do mayor $(\mathrm{C}, \mathrm{E}, \mathrm{G})$ y Fa mayor $(\mathrm{F}, \mathrm{A}, \mathrm{C})$ puede describirse como un movimiento relativamente pequeño en el espacio de acordes, ya que varias notas permanecen comunes o se desplazan por intervalos cortos. En términos geométricos, esta transición corresponde a un desplazamiento breve entre dos puntos dentro del espacio tridimensional asociado a las tríadas \cite{tymoczko2006geometry, tymoczko2011}.
 
 Otro aspecto importante de estos modelos es la noción de distancia musical. Existen diferentes métricas que pueden utilizarse para medir la distancia entre acordes, dependiendo del tipo de transformación que se desee modelar. Una métrica común consiste en minimizar la suma de los movimientos absolutos de cada voz al pasar de un acorde a otro. Esta métrica captura formalmente la idea de que las progresiones armónicas tienden a favorecer movimientos pequeños y suaves entre las voces \cite{tymoczko2008scale}.
 
-Los espacios geométricos también permiten describir transformaciones armónicas más complejas. Por ejemplo, ciertas progresiones características de la música romántica o del jazz pueden interpretarse como trayectorias específicas dentro de estos espacios. De manera similar, relaciones entre acordes aparentemente distantes pueden visualizarse como conexiones cercanas cuando se consideran transformaciones como la inversión o la equivalencia de octava.
+Los espacios geométricos también permiten describir transformaciones armónicas más complejas. Por ejemplo, ciertas progresiones características de la música romántica o del \textit{jazz} pueden interpretarse como trayectorias específicas dentro de estos espacios. De manera similar, relaciones entre acordes aparentemente distantes pueden visualizarse como conexiones cercanas cuando se consideran transformaciones como la inversión o la equivalencia de octava.
 
-El Tonnetz, originalmente introducido en el siglo XIX por teóricos como Euler y posteriormente desarrollado por Riemann \cite{cohn1997neo}, constituye uno de los antecedentes históricos más importantes de los modelos geométricos modernos. En esta red bidimensional, las notas se organizan de manera que los acordes mayores y menores aparecen como triángulos conectados. Las transformaciones entre acordes pueden representarse como desplazamientos dentro de esta red.
+El \textit{Tonnetz}, originalmente introducido en el siglo XVIII por Leonhard Euler (1739) y desarrollado posteriormente en el siglo XIX por teóricos como Arthur von Oettingen y Hugo Riemann \cite{cohn1997neo}, constituye uno de los antecedentes históricos más importantes de los modelos geométricos modernos. En esta red bidimensional (Figura~\ref{fig:tonnetz}), las notas se organizan de manera que los acordes mayores y menores aparecen como triángulos conectados, y las transformaciones armónicas se representan como desplazamientos locales dentro de la malla.
 
 \begin{figure}[htbp]
     \centering
-    \begin{center}
-        \includegraphics[width=0.5\textwidth]{img/tonnetz.png} 
-    \end{center}
-    \caption{Red de tonos o Tonnetz \cite{catanzaro2011topological}}
-    \label{fig:teclado_do_mayor} % Añadir una etiqueta para referencias cruzadas
+    \includegraphics[width=0.5\textwidth]{img/tonnetz.png}
+    \caption[Red de tonos o \textit{Tonnetz}]{Red de tonos o \textit{Tonnetz} \cite{catanzaro2011topological}.}
+    \label{fig:tonnetz}
 \end{figure}
 
-
-La formalización matemática de estos conceptos ha permitido establecer conexiones entre la teoría musical y diversas áreas de las matemáticas. En particular, la topología y la geometría diferencial han sido utilizadas para describir las propiedades estructurales de los espacios de acordes. Estos modelos también han encontrado aplicaciones en campos como la musicología computacional, donde se utilizan para analizar grandes corpus musicales o para desarrollar algoritmos de generación automática de armonías \cite{bergomi2015topological}.
+La formalización matemática de estos conceptos ha permitido establecer conexiones entre la teoría musical y diversas áreas de las matemáticas. En particular, la topología algebraica y la geometría métrica han sido utilizadas para describir las propiedades estructurales de los espacios de acordes. Estos modelos también han encontrado aplicaciones en campos como la musicología computacional, donde se utilizan para analizar grandes corpus musicales o para desarrollar algoritmos de generación automática de armonías \cite{bergomi2015topological}.
 
 Además, los espacios geométricos musicales ofrecen una herramienta pedagógica poderosa, ya que permiten visualizar conceptos abstractos de la teoría musical. Al representar acordes y progresiones como puntos y trayectorias dentro de un espacio, los estudiantes pueden comprender de manera intuitiva cómo se relacionan diferentes estructuras armónicas \cite{hall2008topology}.
 
 En conclusión, el enfoque geométrico de la música proporciona un marco unificado para analizar la conducción de voces y las relaciones armónicas. Al modelar los acordes como puntos dentro de espacios matemáticos estructurados, es posible describir de manera precisa fenómenos que tradicionalmente se explicaban mediante reglas heurísticas. Este enfoque no solo amplía nuestra comprensión teórica de la música, sino que también abre nuevas posibilidades para la investigación interdisciplinaria entre música, matemáticas y ciencias computacionales.
 
-\section{Representación de Datos en IA Musical}
-\subsection{Representaciones Absolutas vs. Relativas}
+\section{Representación de datos en IA musical}
+\subsection{Representaciones absolutas frente a relativas}
 Uno de los aspectos fundamentales en el desarrollo de sistemas de inteligencia artificial aplicados a la música es la forma en que los datos musicales son representados para su procesamiento computacional. La música, en su forma acústica, es una señal continua en el tiempo; sin embargo, para poder ser analizada o generada por algoritmos, debe transformarse en estructuras discretas y manipulables. Dentro de este contexto, existen dos enfoques principales para representar información musical: las representaciones absolutas y las representaciones relativas. Cada una de estas aproximaciones tiene implicaciones distintas en términos de generalización, aprendizaje estadístico y capacidad de modelado de estructuras musicales.
 
-Las representaciones absolutas describen los eventos musicales utilizando valores específicos de altura, duración o tiempo sin considerar explícitamente las relaciones estructurales entre ellos. En este enfoque, cada nota se representa mediante atributos concretos, como su número MIDI \cite{midi1996specification}, su duración en unidades temporales discretas o su posición dentro de una secuencia. Por ejemplo, en el estándar MIDI, las alturas se representan mediante enteros entre 0 y 127, donde cada número corresponde a una frecuencia específica dentro del sistema de temperamento igual. De esta manera, una melodía puede representarse como una secuencia de números que indican las alturas absolutas de las notas \cite{briot2020deep}.
+Las representaciones absolutas describen los eventos musicales utilizando valores específicos de altura, duración o tiempo sin considerar explícitamente las relaciones estructurales entre ellos. En este enfoque, cada nota se representa mediante atributos concretos, como su número MIDI (\textit{Musical Instrument Digital Interface}) \cite{midi1996specification}, su duración en unidades temporales discretas o su posición dentro de una secuencia. Por ejemplo, en el estándar MIDI, las alturas se representan mediante enteros entre 0 y 127, donde cada número corresponde a una frecuencia específica dentro del sistema de temperamento igual. De esta manera, una melodía puede representarse como una secuencia de números que indican las alturas absolutas de las notas \cite{briot2020deep}.
 
-Una forma común de representación absoluta consiste en el uso de matrices que codifican eventos musicales en función del tiempo y la altura. En este esquema, las filas de la matriz corresponden a diferentes alturas o clases de notas, mientras que las columnas representan unidades discretas de tiempo. Un valor binario o real dentro de la matriz indica la presencia o intensidad de una nota en un momento determinado. Este tipo de representación, conocido frecuentemente como \textit{piano roll}, es ampliamente utilizado en sistemas de aprendizaje automático para música simbólica.
+Una forma común de representación absoluta consiste en el uso de matrices que codifican eventos musicales en función del tiempo y la altura. En este esquema, las filas de la matriz corresponden a diferentes alturas o clases de notas, mientras que las columnas representan unidades discretas de tiempo. Un valor binario o real dentro de la matriz indica la presencia o intensidad de una nota en un momento determinado. Este tipo de representación, conocido frecuentemente como \textit{piano roll} (Figura~\ref{fig:piano_roll}), es ampliamente utilizado en sistemas de aprendizaje automático para música simbólica.
 
 \begin{figure}[htbp]
     \centering
-    \begin{center}
-        \includegraphics[width=0.5\textwidth]{img/pianoroll.png} 
-    \end{center}
-    \caption{Interfaz de piano roll \cite{dong2018musegan}}
-    \label{fig:teclado_do_mayor} % Añadir una etiqueta para referencias cruzadas
+    \includegraphics[width=0.5\textwidth]{img/pianoroll.png}
+    \caption[Interfaz de \textit{piano roll}]{Interfaz de \textit{piano roll} \cite{dong2018musegan}.}
+    \label{fig:piano_roll}
 \end{figure}
 
-
-Formalmente, una representación matricial absoluta puede describirse como
-\begin{figure}[h]
-\centering
+Formalmente, una representación matricial absoluta puede describirse como:
 \[
-X \in \mathbb{R}^{P \times T}
+\mathbf{X} \in \mathbb{R}^{P \times T},
 \]
-\caption{Representación absoluta}
-\end{figure}
-
-
 donde $P$ representa el número de posibles alturas (por ejemplo, 128 valores MIDI) y $T$ el número de pasos temporales discretizados. Cada elemento $X_{p,t}$ indica la presencia o intensidad de la altura $p$ en el instante $t$.
 
 Las representaciones absolutas tienen la ventaja de ser simples y directas, lo que facilita su integración con modelos de aprendizaje profundo como redes neuronales recurrentes, redes convolucionales o transformadores. Sin embargo, presentan ciertas limitaciones cuando se trata de capturar relaciones musicales abstractas. Por ejemplo, dos melodías idénticas pero transpuestas a diferentes tonalidades se representan como secuencias completamente distintas en términos absolutos, lo que puede dificultar la generalización del modelo \cite{huang2018music}.
 
-Para abordar este problema, se utilizan representaciones relativas, las cuales describen la música en términos de relaciones entre eventos musicales en lugar de valores absolutos. En este enfoque, las alturas no se codifican directamente, sino que se representan mediante intervalos respecto a una nota anterior o a un centro tonal. Por ejemplo, en lugar de representar una melodía como la secuencia de alturas
+Para abordar este problema, se utilizan representaciones relativas, las cuales describen la música en términos de relaciones entre eventos musicales en lugar de valores absolutos. En este enfoque, las alturas no se codifican directamente, sino que se representan mediante intervalos respecto a una nota anterior o a un centro tonal. Por ejemplo, en lugar de representar una melodía como la secuencia de alturas absolutas $[60, 62, 64, 65, 67]$, una representación relativa puede codificarla como la secuencia de intervalos $[+2, +2, +1, +2]$ que describen los desplazamientos en semitonos entre notas consecutivas \cite{conklin1995multiple}.
 
-\begin{figure}[h]
-\centering
-\[
-[60, 62, 64, 65, 67]
-\]
-\caption{Ejemplo de representación absoluta}
-\end{figure}
-
-
-una representación relativa podría codificarla como una secuencia de intervalos
-
-\begin{figure}[h]
-\centering
-\[
-[+2, +2, +1, +2]
-\]
-\caption{Ejemplo de representación relativa}
-\end{figure}
-
-
-que describen los desplazamientos entre notas consecutivas \cite{conklin1995multiple}.
-
-Este tipo de representación refleja de manera más directa ciertos principios fundamentales de la teoría musical, donde las relaciones intervalares y las estructuras tonales desempeñan un papel central. Además, las representaciones relativas permiten capturar invariancias musicales importantes, como la equivalencia entre melodías transpuestas a diferentes tonalidades.
+Este tipo de representación refleja de manera más directa principios fundamentales de la teoría musical, donde las relaciones interválicas y las estructuras tonales desempeñan un papel central. Además, las representaciones relativas permiten capturar invariancias musicales importantes, como la equivalencia entre melodías transpuestas a diferentes tonalidades.
 
 Otra forma de representación relativa consiste en describir las notas en función de su posición dentro de una escala o de un acorde. Por ejemplo, una melodía puede codificarse mediante grados de la escala en lugar de alturas absolutas. De esta manera, el patrón melódico se mantiene constante incluso cuando cambia la tonalidad. Este enfoque resulta particularmente útil en tareas como la generación automática de melodías o el análisis de progresiones armónicas \cite{temperley2004bayesian}.
 
-Las representaciones relativas también se han utilizado en modelos modernos de aprendizaje profundo para capturar dependencias musicales de largo alcance. En particular, ciertos modelos basados en arquitecturas de transformadores utilizan mecanismos de atención relativa que codifican la distancia entre eventos musicales en lugar de sus posiciones absolutas. Este enfoque permite modelar estructuras musicales como repeticiones, secuencias y patrones rítmicos de manera más eficiente \cite{shaw2018self}.
-
-
+Las representaciones relativas también se han utilizado en modelos modernos de aprendizaje profundo para capturar dependencias musicales de largo alcance. En particular, los mecanismos de atención relativa propuestos inicialmente para el modelado de secuencias \cite{shaw2018self} y adaptados al dominio musical en \textit{Music Transformer} \cite{huang2018music} codifican la distancia relativa entre eventos musicales en lugar de sus posiciones absolutas, permitiendo modelar repeticiones, motivos y estructuras periódicas de forma más eficiente.
 
 Desde una perspectiva computacional, la elección entre representaciones absolutas y relativas depende en gran medida del tipo de tarea que se desea abordar. Las representaciones absolutas suelen ser adecuadas para tareas donde la información precisa de altura y tiempo es esencial, como la síntesis musical o la transcripción automática de audio a notación. En cambio, las representaciones relativas resultan particularmente útiles para tareas que requieren capturar patrones estructurales, como la generación de melodías, el análisis estilístico o la modelización de progresiones armónicas \cite{roberts2018hierarchical}.
 
-En muchos sistemas modernos de inteligencia artificial musical se utilizan enfoques híbridos que combinan ambos tipos de representación. Por ejemplo, un modelo puede utilizar alturas absolutas para describir eventos musicales concretos mientras emplea codificaciones relativas para capturar relaciones estructurales entre ellos. Esta combinación permite aprovechar las ventajas de ambas aproximaciones y mejorar la capacidad de generalización del modelo \cite{wiering2009modeling}.
+En muchos sistemas modernos de inteligencia artificial musical se utilizan enfoques híbridos que combinan múltiples puntos de vista y atributos absolutos y relativos (como altura, intervalo y posición métrica), aprovechando las ventajas complementarias de ambas aproximaciones para mejorar la alineación y la generalización del modelo \cite{conklin1995multiple, vankranenburg2009musical}.
 
 En conclusión, la representación de datos constituye un elemento crucial en el diseño de sistemas de inteligencia artificial musical. Las representaciones absolutas ofrecen una descripción directa y detallada de los eventos musicales, mientras que las representaciones relativas permiten capturar relaciones estructurales e invariancias fundamentales del lenguaje musical. La elección adecuada entre estos enfoques —o la combinación de ambos— puede influir significativamente en el rendimiento y la capacidad de aprendizaje de los modelos computacionales aplicados al análisis y generación de música.
 
-\subsection{El concepto de Representación Matricial Relativa de Armonía Funcional}
-En los sistemas de inteligencia artificial aplicados a la música, la forma en que se codifica la información armónica tiene un impacto significativo en la capacidad del modelo para aprender patrones musicales. Mientras que muchas representaciones tradicionales utilizan codificaciones absolutas de acordes o alturas, en numerosos contextos resulta más adecuado emplear representaciones relativas que capturen las relaciones funcionales entre los elementos armónicos. En este contexto surge el concepto de representación matricial relativa de la armonía funcional, una estrategia de codificación que describe progresiones armónicas en función de sus relaciones dentro de una tonalidad en lugar de sus valores absolutos de altura \cite{hadjeres2017deepbach}.
+\subsection{El concepto de representación matricial relativa de armonía funcional}
+En los sistemas de inteligencia artificial aplicados a la música, la forma en que se codifica la información armónica tiene un impacto significativo en la capacidad del modelo para aprender patrones musicales. Mientras que diversos sistemas neuronales como DeepBach emplean codificaciones de alturas absolutas orientadas al muestreo polifónico \cite{hadjeres2017deepbach}, en contextos de composición paramétrica resulta más adecuado emplear representaciones relativas que capturen explícitamente las relaciones funcionales e interválicas dentro de una tonalidad \cite{lattner2015learning, dehaas2013modeling}. En este contexto surge el concepto de representación matricial relativa de la armonía funcional, una estrategia de codificación que describe progresiones y melodías en función de sus relaciones dentro de una escala y centro tonal en lugar de depender exclusivamente de alturas MIDI absolutas.
 
-La armonía funcional, como se discutió en secciones anteriores, describe los acordes en términos de su papel dentro de una escala tonal. En lugar de tratar los acordes como colecciones independientes de notas, se clasifican según su función armónica, como tónica, subdominante o dominante. Esta organización permite identificar regularidades estructurales en la música tonal que se mantienen invariantes bajo transformaciones como la transposición. Por ejemplo, la progresión armónica I–IV–V–I conserva su estructura funcional independientemente de la tonalidad en la que se interprete \cite{dehaas2013modeling}.
+La armonía funcional, como se discutió en secciones anteriores, describe los acordes en términos de su papel dentro de una escala tonal. En lugar de tratar los acordes como colecciones independientes de notas, se clasifican según su función armónica, como tónica, subdominante o dominante. Esta organización permite identificar regularidades estructurales en la música tonal que se mantienen invariantes bajo transformaciones como la transposición. Por ejemplo, la progresión armónica $\mathrm{I}-\mathrm{IV}-\mathrm{V}-\mathrm{I}$ conserva su estructura funcional independientemente de la tonalidad en la que se interprete \cite{dehaas2013modeling}.
 
-En una representación absoluta, esta progresión podría aparecer como:
+En una representación absoluta, esta progresión aparece como $\mathrm{C} \quad \mathrm{F} \quad \mathrm{G} \quad \mathrm{C}$ en la tonalidad de Do mayor, o como $\mathrm{D} \quad \mathrm{G} \quad \mathrm{A} \quad \mathrm{D}$ en la tonalidad de Re mayor. Aunque ambas secuencias cumplen exactamente la misma función armónica, sus representaciones absolutas difieren por completo en términos de alturas, lo que dificulta el aprendizaje de patrones generales por parte de un modelo de aprendizaje automático.
 
-\begin{figure}[h]
-\centering
+La representación matricial relativa resuelve este problema codificando los acordes o notas según su grado dentro de la escala o su función tonal. En este caso, ambas progresiones se representan de manera idéntica como $\mathrm{I} \quad \mathrm{IV} \quad \mathrm{V} \quad \mathrm{I}$, permitiendo que el modelo aprenda la estructura armónica sin depender de una tonalidad específica \cite{collins2014computational}.
+
+Para su implementación computacional, estas representaciones suelen organizarse en matrices que describen la evolución de grados armónicos o atributos relativos a lo largo del tiempo, por ejemplo mediante una matriz:
 \[
-C \quad F \quad G \quad C
+\mathbf{H} \in \mathbb{R}^{G \times T},
 \]
-\caption{Progresión absoluta}
-\end{figure}
+donde $G$ representa el número de posibles grados armónicos dentro del sistema tonal y $T$ el número de pasos temporales discretos \cite{dehaas2013modeling}. Cada elemento $H_{g,t}$ indica la presencia o probabilidad de que el grado armónico $g$ ocurra en el instante temporal $t$.
 
-
-en la tonalidad de Do mayor, o como
-
-\begin{figure}[h]
-\centering
-\[
-D \quad G \quad A \quad D
-\]
-\caption{Progresión absoluta en re mayor}
-\end{figure}
-
-
-
-en la tonalidad de Re mayor. Aunque ambas secuencias cumplen la misma función armónica, sus representaciones absolutas difieren completamente en términos de alturas. Esto puede dificultar el aprendizaje de patrones armónicos generales por parte de un modelo de aprendizaje automático.
-
-La representación matricial relativa resuelve este problema codificando los acordes según su grado dentro de la escala o su función tonal. En este caso, ambas progresiones se representarían simplemente como:
-
-\begin{figure}[h]
-\centering
-\[
-I \quad IV \quad V \quad I
-\]
-\caption{Representación realativa de las progresiones}
-\end{figure}
-
-
-De esta manera, el modelo puede aprender la estructura armónica sin depender de una tonalidad específica \cite{collins2014computational}.
-
-Para su implementación computacional, estas representaciones suelen organizarse en matrices que describen la presencia o transición entre grados armónicos a lo largo del tiempo. Una posible formulación consiste en representar una secuencia armónica mediante una matriz
-
-\begin{figure}[h]
-\centering
-\[
-H \in \mathbb{R}^{G \times T}
-\]
-\caption{Representación computacional realativa de las progresiones \cite{christensen2002cambridge}}
-\end{figure}
-
-
-donde $G$ representa el número de posibles grados armónicos dentro del sistema tonal y $T$ el número de pasos temporales discretos. Cada elemento $H_{g,t}$ indica la presencia o probabilidad de que el grado armónico $g$ ocurra en el instante temporal $t$.
-
-Otra variante de esta representación consiste en utilizar matrices de transición armónica, en las cuales cada entrada describe la probabilidad de transición entre dos grados funcionales. Estas matrices pueden interpretarse como grafos dirigidos donde los nodos representan funciones armónicas y las aristas representan movimientos entre ellas. Este tipo de estructura ha sido utilizado ampliamente en modelos probabilísticos de música, como las cadenas de Markov aplicadas al análisis y generación de progresiones armónicas \cite{pachet2011finite}. 
+Otra variante de esta representación consiste en utilizar matrices de transición armónica, en las cuales cada entrada describe la probabilidad de transición entre dos grados funcionales. Estas matrices pueden interpretarse como grafos dirigidos (Figura~\ref{fig:grafo_transicion}) donde los nodos representan funciones armónicas y las aristas representan movimientos entre ellas. Este tipo de estructura ha sido utilizado ampliamente en modelos probabilísticos de música, como las cadenas de Markov con restricciones aplicadas al análisis y generación de progresiones armónicas \cite{pachet2011finite}.
 
 \begin{figure}[htbp]
     \centering
-    \begin{center}
-        \includegraphics[width=0.5\textwidth]{img/grafos.png} 
-    \end{center}
-    \caption{Respresentación visual de un grafo}
-    \label{fig:teclado_do_mayor} % Añadir una etiqueta para referencias cruzadas
+    \includegraphics[width=0.5\textwidth]{img/grafos.png}
+    \caption{Representación visual de un grafo de transiciones armónicas.}
+    \label{fig:grafo_transicion}
 \end{figure}
 
 Además de facilitar el aprendizaje estadístico, las representaciones relativas presentan ventajas importantes desde el punto de vista musical. Al codificar las progresiones en términos de funciones tonales, se preservan propiedades estructurales fundamentales del lenguaje armónico, como las relaciones de tensión y resolución entre dominante y tónica. Asimismo, esta representación permite integrar conocimientos teóricos de la armonía dentro de modelos computacionales, lo cual puede mejorar la interpretabilidad de los resultados generados por sistemas de inteligencia artificial \cite{farbood2012quantifying}.
@@ -501,208 +301,120 @@ En modelos más avanzados, las representaciones matriciales relativas pueden com
 En conclusión, la representación matricial relativa de la armonía funcional constituye una herramienta poderosa para modelar progresiones armónicas en sistemas de inteligencia artificial musical. Al abstraer las relaciones armónicas fundamentales y eliminar la dependencia de tonalidades específicas, este enfoque facilita el aprendizaje de patrones musicales generales y mejora la capacidad de los modelos para generar o analizar música dentro de diferentes contextos tonales.
 
 
-\section{Inteligencia artíficial para la generación musical}
+\section{Inteligencia artificial para la generación musical}
 
-\subsection{Redes neuronales como generadores musicales estocasticos}
+\subsection{Redes neuronales como generadores musicales estocásticos}
 Las redes neuronales profundas han demostrado ser una de las herramientas más eficaces para modelar datos secuenciales complejos. En el contexto de la inteligencia artificial musical, estas arquitecturas permiten aprender patrones temporales presentes en melodías, progresiones armónicas y estructuras rítmicas. En particular, las redes neuronales recurrentes (RNN, por sus siglas en inglés) se han utilizado ampliamente para la generación estocástica de música debido a su capacidad para modelar dependencias temporales entre eventos musicales consecutivos \cite{todd1989connectionist}.
 
-La arquitectura del modelo se fundamenta en la composición de capas neuronales, donde cada una actúa como una función paramétrica que transforma las representaciones del nivel anterior. Formalmente, la activación de una capa intermedia $l$ se define mediante la siguiente expresión:
-
-\begin{figure}[h]
-    \centering
-    \[
-    \mathbf{h}^{(l)} = \sigma \left( \mathbf{W}^{(l)} \mathbf{h}^{(l-1)} + \mathbf{b}^{(l)} \right)
-    \]
-    \caption{Representación matemática de una capa neuronal funcional. \cite{goodfellow2016deep}}
-    \label{fig:neural_layer}
-\end{figure}
-
-Donde:
+La arquitectura de una red neuronal profunda se fundamenta en la composición jerárquica de capas paramétricas que transforman las representaciones del nivel anterior mediante operaciones afines y funciones de activación no lineales \cite{goodfellow2016deep, lecun2015deep}. Formalmente, la activación de una capa intermedia $l$ se define mediante la Ecuación~\eqref{eq:capa_neuronal}:
+\begin{equation}
+    \mathbf{h}^{(l)} = \sigma \left( \mathbf{W}^{(l)} \mathbf{h}^{(l-1)} + \mathbf{b}^{(l)} \right),
+    \label{eq:capa_neuronal}
+\end{equation}
+donde:
 \begin{itemize}
     \item $\mathbf{h}^{(l)} \in \mathbb{R}^{d_l}$ representa el vector de activación (o estado oculto) de la capa $l$.
     \item $\mathbf{W}^{(l)} \in \mathbb{R}^{d_l \times d_{l-1}}$ es la matriz de pesos sinápticos que conecta la capa $l-1$ con la capa $l$.
     \item $\mathbf{b}^{(l)} \in \mathbb{R}^{d_l}$ es el vector de sesgo (\textit{bias}) que permite el desplazamiento de la función de activación.
-    \item $\sigma(\cdot)$ denota la función de activación no lineal (e.g., \textit{ReLU, Sigmoid} o \textit{Tanh}), la cual dota a la red de la capacidad de aproximar funciones no lineales complejas.
+    \item $\sigma(\cdot)$ denota la función de activación no lineal (p. ej., ReLU, sigmoide o tangente hiperbólica), la cual dota a la red de la capacidad de aproximar funciones no lineales complejas.
 \end{itemize}
 
-Una red neuronal puede entenderse como una función paramétrica compuesta por múltiples capas que transforman una entrada en una salida mediante operaciones lineales y funciones de activación no lineales. En términos generales, una capa neuronal realiza una transformación de la forma
+Sin embargo, las redes neuronales tradicionales o \textit{feedforward} \cite{rumelhart1986learning} presentan limitaciones cuando se aplican a datos secuenciales, ya que procesan cada entrada de forma independiente. En contraste, las redes neuronales recurrentes incorporan un estado interno que se actualiza a lo largo del tiempo, permitiendo que la red mantenga memoria de eventos anteriores dentro de la secuencia. Formalmente, una red neuronal recurrente puede describirse mediante la Ecuación~\eqref{eq:rnn_recursiva}:
+\begin{equation}
+    \mathbf{h}_t = \sigma(\mathbf{W}_x \mathbf{x}_t + \mathbf{W}_h \mathbf{h}_{t-1} + \mathbf{b}),
+    \label{eq:rnn_recursiva}
+\end{equation}
+donde $\mathbf{x}_t$ representa el vector de entrada en el instante $t$, $\mathbf{h}_t$ es el estado oculto actual, $\mathbf{h}_{t-1}$ corresponde al estado del paso temporal anterior, $\mathbf{W}_x$ y $\mathbf{W}_h$ son las matrices de pesos de entrada y recurrencia respectivamente, $\mathbf{b}$ es el vector de sesgo y $\sigma$ es la función de activación. Esta estructura permite capturar dependencias temporales dentro de secuencias musicales, como patrones rítmicos recurrentes o relaciones melódicas entre notas consecutivas.
 
-\begin{figure}[htbp]
-    \centering
-    \begin{equation}
-        \mathbf{h} = \sigma(\mathbf{W}\mathbf{x} + \mathbf{b})
-        \label{eq:capa_neuronal}
-    \end{equation}
-    \caption{Función de transformación lineal y activación en una capa densa \cite{lecun2015deep}.}
-\end{figure}
+En la práctica computacional contemporánea, estas arquitecturas suelen implementarse mediante marcos de aprendizaje profundo como TensorFlow y su interfaz de alto nivel Keras, que facilitan la construcción modular de redes neuronales y su optimización mediante diferenciación automática \cite{abadi2016tensorflow}.
 
+Dentro de los bloques constructivos relevantes para el modelado simbólico se encuentran las capas densas (\textit{Dense}), las capas convolucionales unidimensionales (\textit{Conv1D}) para la extracción de patrones motívicos locales, las capas recurrentes simples (\textit{SimpleRNN}) y variantes con compuertas como las capas LSTM (\textit{Long Short-Term Memory}) \cite{hochreiter1997lstm} y GRU (\textit{Gated Recurrent Units}) \cite{cho2014gru}. Estas últimas introducen mecanismos de compuertas que regulan el flujo de información dentro de la red, mitigando el problema clásico del desvanecimiento del gradiente en secuencias extensas \cite{bengio1994learning}.
 
+Las capas LSTM, en particular, incorporan celdas de memoria que controlan qué información debe almacenarse, actualizarse o descartarse a lo largo del tiempo, lo cual resulta especialmente útil en tareas musicales donde motivos o cadencias se extienden a lo largo de varios compases \cite{eck2002finding}.
 
-donde $x$ representa el vector de entrada, $W$ es la matriz de pesos, $b$ es un vector de sesgos y $\sigma$ corresponde a una función de activación no lineal. La composición de múltiples capas permite construir representaciones jerárquicas cada vez más abstractas de los datos de entrada.
+En los modelos generativos discretos, la salida en el instante $t$ suele interpretarse como un vector de probabilidades sobre $n$ eventos posibles (Ecuación~\eqref{eq:vector_probabilidades}):
+\begin{equation}
+    \mathbf{p}_t = (p_{t,1}, p_{t,2}, \dots, p_{t,n}), \qquad \sum_{i=1}^{n} p_{t,i} = 1, \quad p_{t,i} \ge 0,
+    \label{eq:vector_probabilidades}
+\end{equation}
+donde cada componente $p_{t,i}$ representa la probabilidad de seleccionar el evento musical $i$ en el instante $t$. En lugar de elegir de forma puramente determinista el evento más probable, el muestreo estocástico controlado (o la perturbación térmica en modelos de regresión continua) introduce variabilidad creativa y evita secuencias repetitivas \cite{holtzman2019curious}.
 
-Sin embargo, las redes neuronales tradicionales o \textit{feedforward} \cite{rumelhart1986learning} presentan limitaciones cuando se aplican a datos secuenciales, ya que procesan cada entrada de forma independiente. En contraste, las redes neuronales recurrentes incorporan un estado interno que se actualiza a lo largo del tiempo, permitiendo que la red mantenga memoria de eventos anteriores dentro de la secuencia.
+Durante el proceso de entrenamiento, los parámetros de la red se optimizan utilizando algoritmos adaptativos de descenso de gradiente como Adam \cite{kingma2014adam}, minimizando la entropía cruzada en formulaciones categóricas o el error cuadrático medio (MSE) en formulaciones de regresión continua sobre vectores paramétricos.
 
-Formalmente, una red neuronal puede describirse mediante la ecuación recursiva
+Como se desarrollará en la Sección~2.3.3 y en el Capítulo~3, la topología de la red neuronal dentro de una arquitectura híbrida puede explorarse mediante técnicas de neuroevolución \cite{stanley2002evolving}, combinando el aprendizaje estadístico profundo con filtros simbólicos y algoritmos evolutivos \cite{miranda2013evolutionary}. Esta integración proporciona un marco robusto para el desarrollo de sistemas de generación musical asistidos por inteligencia artificial.
 
-\begin{figure}[htbp]
-    \centering
-    \begin{equation}
-        \mathbf{h}_t = \sigma(\mathbf{W}_x \mathbf{x}_t + \mathbf{W}_h \mathbf{h}_{t-1} + \mathbf{b})
-        \label{eq:rnn_recursiva}
-    \end{equation}
-    \caption{Representación matemática de la actualización del estado oculto en una Red Neuronal Recurrente (RNN).}
-\end{figure}
+En conclusión, las redes neuronales recurrentes y convolucionales constituyen un núcleo generativo eficaz para el modelado temporal de secuencias simbólicas. Al combinarlas con métodos evolutivos y filtros deterministas basados en reglas, es posible aprovechar las fortalezas complementarias de distintos paradigmas para producir resultados musicalmente coherentes y estilísticamente variados.
 
-donde $x_t$ representa la entrada en el tiempo $t$, $h_t$ es el estado oculto de la red y $h_{t-1}$ corresponde al estado del paso temporal anterior. Esta estructura permite que la red capture dependencias temporales dentro de secuencias musicales, como patrones rítmicos recurrentes o relaciones melódicas entre notas consecutivas.
+\subsection{Árboles de decisión como filtros de restricción armónica}
+En los sistemas contemporáneos de generación musical basados en aprendizaje automático, uno de los principales desafíos consiste en equilibrar la capacidad creativa de los modelos generativos con el cumplimiento de reglas estructurales propias del lenguaje musical. Las redes neuronales profundas son particularmente eficaces para aprender patrones estadísticos a partir de grandes conjuntos de datos, pero no garantizan que las salidas generadas respeten restricciones teóricas específicas \cite{briot2020deep}, como las reglas de la armonía tonal o del contrapunto. Para abordar este problema, resulta pertinente integrar filtros simbólicos basados en árboles de decisión que apliquen restricciones armónicas estrictas (\textit{hard constraints}) sobre las secuencias candidatas.
 
-En el presente proyecto, las redes neuronales se implementarán utilizando la biblioteca TensorFlow, una de las plataformas más utilizadas para el desarrollo de modelos de aprendizaje profundo. TensorFlow proporciona herramientas de alto nivel para definir arquitecturas neuronales complejas, entrenarlas mediante optimización basada en gradiente y desplegarlas en distintos entornos computacionales. En particular, la interfaz Keras integrada en TensorFlow facilita la construcción modular de redes neuronales mediante la composición de capas \cite{abadi2016tensorflow}.
+Tradicionalmente, los árboles de decisión han sido estudiados en el aprendizaje supervisado como modelos predictivos jerárquicos (CART) \cite{breiman2017classification}, destacando por su alta interpretabilidad al descomponer las decisiones en una secuencia explícita de pruebas lógicas condicionales \cite{molnar2020interpretable}. Sin embargo, en la arquitectura híbrida de esta investigación, el árbol de decisión no opera como un clasificador inducido estadísticamente, sino como un \textbf{sistema experto determinista de nodos condicionales codificados a partir de la teoría musical}. Después de que la red neuronal produzca una secuencia candidata, el árbol evalúa cada evento frente a un conjunto parametrizado de restricciones normativas; cuando detecta una infracción, aplica una proyección de reparación local en lugar de descartar toda la secuencia \cite{pachet2011finite, papadopoulos1999ai}.
 
-Dado que el objetivo del sistema es explorar diferentes arquitecturas dentro de un marco evolutivo, se experimentará con múltiples tipos de capas neuronales. Entre las más relevantes se encuentran las capas densas (\textit{Dense}), que realizan transformaciones completamente conectadas; las capas recurrentes simples (\textit{SimpleRNN}); y variantes más avanzadas como las capas LSTM (\textit{Long Short-Term Memory}) y GRU (\textit{Gated Recurrent Units}). Estas últimas introducen mecanismos de compuertas que permiten controlar el flujo de información dentro de la red, mitigando problemas clásicos de las RNN como el desvanecimiento del gradiente \cite{bengio1994learning}.
+Este enfoque combina la flexibilidad estadística de las redes neuronales con la precisión normativa de los sistemas simbólicos. En lugar de exigir que la red neuronal aprenda de manera implícita e infalible todas las restricciones de la teoría musical, el modelo neuronal se concentra en capturar contornos y patrones estilísticos generales, mientras que el filtro determinista garantiza que el resultado permanezca dentro de un espacio musicalmente válido \cite{papadopoulos1999ai}.
 
-Las capas LSTM, por ejemplo, incorporan estructuras internas que regulan qué información debe almacenarse, actualizarse o descartarse a lo largo del tiempo. Estas compuertas permiten que la red mantenga información relevante durante intervalos temporales más largos, lo cual resulta particularmente útil en tareas musicales donde ciertos patrones pueden repetirse después de varios compases \cite{eck2002finding}.
+Las restricciones evaluadas por el árbol de decisión se articulan en torno a parámetros estructurales explícitos: la tonalidad (verificando pertenencia a la escala diatónica activa) \cite{lerdahl1985generative}, el modo griego (que determina las configuraciones interválicas específicas, como jónico, dórico, frigio, lidio, mixolidio, eólico o locrio), la métrica y las reglas del contrapunto estricto de Fux (prohibición de quintas y octavas paralelas u ocultas, consonancia en tiempos fuertes y tratamiento reglado de disonancias) \cite{fux1965study}.
 
-La salida de la red neuronal se interpretará como una distribución de probabilidad sobre posibles eventos musicales. En lugar de seleccionar determinísticamente el evento con mayor probabilidad, el sistema utilizará muestreo estocástico para generar nuevas secuencias musicales. Este enfoque permite introducir variabilidad creativa en las composiciones generadas y evita que el modelo produzca siempre las mismas secuencias \cite{holtzman2019curious}.
+Formalmente, dada una secuencia candidata $S = (s_1, s_2, \dots, s_T)$ generada por la red neuronal, el validador lógico del árbol implementa una función booleana de conformidad $f: \mathcal{S} \to \{0, 1\}$, donde $f(S) = 1$ indica que la secuencia satisface todas las restricciones activas y $f(S) = 0$ activa el operador de corrección local para proyectar los eventos infractores hacia el candidato válido más cercano \cite{herremans2017morpheus}. A diferencia de esquemas puramente basados en rechazo o muestreo iterativo \cite{hadjeres2017deepbach}, la reparación local opera en tiempo determinista lineal respecto a la longitud de la secuencia.
 
-Si denotamos la salida de la red en el instante $t$ como un vector de probabilidades
+Una ventaja adicional de este enfoque es su modularidad: los umbrales del árbol pueden configurarse desde un régimen estrictamente normativo (cero alteraciones no diatónicas y contrapunto estricto de 1.\textsuperscript{a} a 4.\textsuperscript{a} especie) hasta un régimen de tolerancia configurable en modo libre para admitir cromatismos controlados. Esta integración entre aprendizaje estadístico y razonamiento simbólico se inscribe en el paradigma de la inteligencia artificial neurosimbólica \cite{garcez2020neurosymbolic}.
 
+\subsection{Algoritmos genéticos aplicados a las preferencias del usuario}
 
-\begin{figure}[htbp]
-    \centering
-    \begin{equation}
-        \mathbf{p}_t = (p_{t,1}, p_{t,2}, \dots, p_{t,n})
-        \label{eq:vector_probabilidades}
-    \end{equation}
-    \caption{Representación del vector de probabilidades de salida $\mathbf{p}_t$ en el instante discreto $t$.}
-\end{figure}
+Es pertinente aclarar que el perfil de usuario objetivo corresponde a un compositor musical, ya que la salida generada se entrega en formato estándar MIDI para ser importada, editada y orquestada en entornos profesionales de composición.
 
-donde cada componente $p_i$ representa la probabilidad de seleccionar un evento musical específico, entonces la generación estocástica consiste en muestrear un evento según dicha distribución. Este procedimiento se utiliza ampliamente en modelos generativos modernos y permite equilibrar coherencia estructural con diversidad creativa.
+Dentro del campo del aprendizaje automático aplicado a la música, una de las dificultades más importantes consiste en definir tanto representaciones estilísticas como arquitecturas de modelos capaces de capturar las preferencias estéticas de un compositor. Aunque las redes neuronales profundas aprenden representaciones complejas, la selección de su topología e hiperparámetros sigue siendo un problema combinatorio complejo. En este contexto, los algoritmos genéticos ofrecen una estrategia efectiva para explorar espacios de diseño discretos y paramétricos \cite{liu2017hierarchical}.
 
-Durante el proceso de entrenamiento, la red se optimiza utilizando algoritmos de descenso de gradiente, como Adam \cite{kingma2014adam} o RMSProp. Estos métodos ajustan los parámetros del modelo para minimizar una función de pérdida que mide la diferencia entre las predicciones de la red y los datos reales del conjunto de entrenamiento. En el caso de modelos generativos de secuencias, es común utilizar la entropía cruzada como función de pérdida, ya que permite comparar distribuciones de probabilidad.
+Los algoritmos genéticos pertenecen a una familia de métodos de optimización inspirados en la evolución biológica (selección natural, recombinación y mutación). Cada solución candidata se codifica como un cromosoma formado por genes dentro de una población que evoluciona a lo largo de generaciones maximizando una función de aptitud o \textit{fitness} \cite{holland1992adaptation}. En el ámbito de la neuroevolución, un cromosoma $G = (g_1, g_2, \dots, g_n)$ puede codificar las capas y parámetros de una red neuronal (tipo de capa densa, recurrente o convolucional, número de unidades o filtros, tamaño de \textit{kernel}, activación y tasa de \textit{dropout}) \cite{stanley2019designing, young2015optimizing}, mientras que en la composición evolutiva simbólica el cromosoma puede codificar directamente estructuras melódicas \cite{biles1994genjam, miranda2013evolutionary}.
 
-Un aspecto importante del presente sistema es que la arquitectura exacta de la red neuronal no se definirá de manera fija. En cambio, como se discutió en secciones anteriores, un algoritmo genético \cite{stanley2002evolving} explorará diferentes configuraciones posibles de capas y parámetros. Esto incluye variaciones en el número de capas recurrentes, el tamaño de los estados ocultos, los tipos de funciones de activación y otros hiperparámetros relevantes. De esta manera, el sistema podrá descubrir arquitecturas particularmente adecuadas para modelar estructuras musicales específicas.
-
-La integración de redes neuronales recurrentes dentro de una arquitectura híbrida que también incluye sistemas evolutivos y filtros basados en reglas permite combinar diferentes paradigmas de inteligencia artificial \cite{miranda2013evolutionary}. Mientras que las RNN capturan regularidades estadísticas complejas presentes en los datos musicales, los componentes evolutivos exploran configuraciones arquitectónicas y los sistemas basados en reglas garantizan el cumplimiento de restricciones teóricas. Esta combinación proporciona un marco robusto para el desarrollo de sistemas de generación musical asistidos por inteligencia artificial .
-
-En conclusión, las redes neuronales recurrentes implementadas en TensorFlow constituyen el núcleo generativo del sistema propuesto. Su capacidad para modelar dependencias temporales y producir secuencias estocásticas las convierte en herramientas especialmente adecuadas para la generación musical. Al combinar estas arquitecturas con métodos evolutivos y filtros basados en reglas, el sistema busca aprovechar las fortalezas de distintos enfoques de inteligencia artificial para producir resultados musicalmente coherentes y estilísticamente variados.
-
-\subsection{Árboles de Decisión como filtros de restricción armónica}
-En los sistemas contemporáneos de generación musical basados en aprendizaje automático, uno de los principales desafíos consiste en equilibrar la capacidad creativa de los modelos generativos con el cumplimiento de reglas estructurales propias del lenguaje musical. Las redes neuronales profundas son particularmente eficaces para aprender patrones estadísticos a partir de grandes conjuntos de datos, pero no siempre garantizan que las salidas generadas respeten restricciones teóricas específicas \cite{briot2020deep}, como las reglas de la armonía tonal o del contrapunto. Para abordar este problema, es posible integrar sistemas basados en reglas dentro de la arquitectura general del modelo. En el presente proyecto, los árboles de decisión se utilizarán como mecanismos de filtrado para aplicar restricciones armónicas estrictas, conocidas como \textit{hard constraints}, sobre las secuencias musicales generadas por la red neuronal.
-
-Los árboles de decisión constituyen una clase de modelos de aprendizaje supervisado ampliamente utilizados en tareas de clasificación y regresión. Su estructura consiste en una representación jerárquica de decisiones donde cada nodo interno corresponde a una prueba lógica sobre alguna característica de los datos, y cada rama representa el resultado posible de dicha prueba. Las hojas del árbol contienen la decisión final o la categoría asignada \cite{breiman2017classification}. Una de las principales ventajas de los árboles de decisión es su interpretabilidad, ya que el proceso de inferencia puede describirse mediante una secuencia explícita de reglas condicionales \cite{molnar2020interpretable}.
-
-En el contexto de este sistema híbrido de generación musical, los árboles de decisión no se utilizarán como modelos predictivos tradicionales, sino como filtros estructurales aplicados sobre la salida generada por la red neuronal. Específicamente, después de que la red produzca una secuencia de notas o acordes candidatos, el árbol de decisión evaluará dicha secuencia para verificar si cumple con un conjunto de restricciones armónicas previamente definidas. Si la secuencia viola alguna de estas reglas, el sistema puede rechazarla, modificarla o solicitar una nueva generación al modelo neuronal \cite{pachet2011finite}.
-
-Este enfoque permite combinar la flexibilidad estadística de las redes neuronales con la precisión normativa de los sistemas basados en reglas. En lugar de exigir que la red neuronal aprenda explícitamente todas las restricciones teóricas del lenguaje musical, el modelo puede concentrarse en capturar patrones estilísticos generales, mientras que el árbol de decisión garantiza que el resultado final permanezca dentro de un espacio musicalmente válido \cite{papadopoulos1999ai}.
-
-Las restricciones aplicadas por el árbol de decisión pueden definirse en función de diversos parámetros del sistema. Uno de los parámetros fundamentales es la tonalidad. En la música tonal, cada pieza se organiza alrededor de un centro tonal específico, lo que implica que las notas y acordes utilizados deben pertenecer, en general, a la escala correspondiente. El árbol de decisión puede verificar si las notas generadas pertenecen al conjunto permitido de alturas dentro de la tonalidad seleccionada. En caso contrario, el sistema puede aplicar correcciones automáticas o descartar la secuencia \cite{lerdahl1985generative}.
-
-Otro parámetro relevante es el modo musical. Como se discutió en secciones anteriores, los modos definen diferentes configuraciones intervalares dentro de una escala diatónica. Dependiendo del modo seleccionado (por ejemplo, jónico, dórico o mixolidio), ciertas alturas pueden ser preferidas o restringidas. El árbol de decisión puede incorporar reglas específicas para cada modo, evaluando si las progresiones generadas respetan estas configuraciones modales.
-
-Además de las restricciones tonales y modales, el sistema puede incorporar reglas derivadas del contrapunto clásico. Estas reglas regulan la conducción de voces y buscan evitar configuraciones consideradas problemáticas dentro de la tradición polifónica occidental. Entre las restricciones más comunes se encuentran la prohibición de quintas y octavas paralelas, la preferencia por el movimiento contrario entre voces y el tratamiento adecuado de disonancias \cite{fux1965study}. En este contexto, cada nodo del árbol de decisión puede evaluar condiciones específicas relacionadas con la relación entre notas consecutivas o simultáneas dentro de la textura musical.
-
-Formalmente, el proceso de filtrado puede describirse como una función de validación aplicada a la salida del modelo neuronal. Si denotamos la secuencia generada por la red como
-\begin{figure}[h]
-\centering
-\[
-S = (s_1, s_2, \dots, s_T)
-\]
-\caption{Salida de la red neuronal}
-\end{figure}
-
-
-donde cada $s_t$ representa un evento musical en el instante $t$, el árbol de decisión implementa una función
-
-\begin{figure}[h]
-\centering
-\[
-f(S) \rightarrow \{0,1\}
-\]
-\caption{Función del arbol de decisión}
-\end{figure}
-
-
-donde el valor $1$ indica que la secuencia cumple con todas las restricciones armónicas establecidas, mientras que el valor $0$ indica que la secuencia debe ser descartada o corregida \cite{herremans2017morpheus}.
-
-Este mecanismo de filtrado puede integrarse dentro de un ciclo iterativo de generación. En cada iteración, la red neuronal produce una nueva secuencia candidata, la cual es evaluada por el árbol de decisión. Si la secuencia no cumple las restricciones, el sistema genera una alternativa hasta encontrar una solución válida. Este proceso puede interpretarse como una forma de búsqueda guiada dentro del espacio de posibles secuencias musicales \cite{hadjeres2017deepbach}.
-
-Una ventaja adicional de este enfoque es su modularidad. Las reglas implementadas en el árbol de decisión pueden modificarse fácilmente para adaptarse a diferentes estilos musicales o niveles de complejidad teórica. Por ejemplo, un modo de operación básico podría aplicar únicamente restricciones tonales, mientras que un modo avanzado podría incluir reglas detalladas de contrapunto y conducción de voces.
-
-En conjunto, la incorporación de árboles de decisión como filtros de restricciones armónicas permite construir una arquitectura híbrida donde los modelos generativos y los sistemas simbólicos trabajan de manera complementaria. Mientras que la red neuronal explora el espacio creativo de posibles secuencias musicales, el sistema basado en reglas garantiza que los resultados finales respeten principios fundamentales de la teoría musical. Este tipo de integración entre aprendizaje automático y conocimiento experto representa una dirección prometedora para el desarrollo de sistemas de inteligencia artificial musical más robustos, interpretables y musicalmente coherentes \cite{garcez2020neurosymbolic}.
-
-
-\subsection{Algoritmos Genéticos aplicados a las preferencias del usuario}
-
-Es pertinente hacer la aclaración que el perfil de usuario objetivo es de un compositor musical, ya que la salida obtenida será en formato midi con la intención de ser importada a un sistema de composición que permita utilizar o modificar las ideas generadas por el modelo.
-
-Dentro del campo del aprendizaje automático aplicado a la música, una de las dificultades más importantes consiste en definir estructuras de modelos que sean capaces de capturar tanto regularidades estadísticas como características estéticas propias de un estilo musical. Aunque las redes neuronales profundas han demostrado una gran capacidad para aprender representaciones complejas de datos musicales, la selección de su arquitectura y de sus hiperparámetros continúa siendo un problema difícil. En este contexto, los sistemas evolutivos, y en particular los algoritmos genéticos, ofrecen una estrategia efectiva para explorar espacios de diseño de modelos de forma automática \cite{liu2017hierarchical}.
-
-Los algoritmos genéticos pertenecen a una familia de métodos de optimización inspirados en los principios de la evolución biológica, como la selección natural, la recombinación genética y la mutación. En estos algoritmos, cada posible solución a un problema se representa como un individuo dentro de una población. Dichos individuos se codifican mediante estructuras llamadas cromosomas, que a su vez están formadas por unidades denominadas genes. A lo largo de múltiples generaciones, la población evoluciona mediante operadores genéticos que favorecen la supervivencia de los individuos con mayor aptitud o \textit{fitness} \cite{holland1992adaptation}.
-
-En el contexto del presente proyecto, los algoritmos genéticos se utilizarán para diseñar arquitecturas de redes neuronales implementadas en TensorFlow. Cada arquitectura candidata será representada como un cromosoma, donde los diferentes componentes de la red neuronal —como el número de capas, el tipo de capa, el número de neuronas o filtros, las funciones de activación y otros hiperparámetros relevantes— se codificarán como genes individuales. De esta manera, cada individuo dentro de la población representará una configuración específica de una red neuronal \cite{stanley2019designing}.
-
-Por ejemplo, un cromosoma podría representarse como una secuencia estructurada de genes:
-
-\begin{figure}[h]
-\centering
-\[
-G = (g_1, g_2, g_3, \dots, g_n)
-\] 
-\caption{Representación de un cromosoma \cite{young2015optimizing}}
-\end{figure}
-
-
-donde cada gen $g_i$ describe un parámetro particular de la arquitectura de la red. Algunos genes pueden codificar el tipo de capa (densa, recurrente o convolucional), mientras que otros pueden especificar el número de unidades, el tamaño del kernel o la tasa de aprendizaje utilizada durante el entrenamiento. Esta representación permite describir un amplio espacio de arquitecturas posibles que pueden ser exploradas automáticamente mediante el proceso evolutivo.
-
-El ciclo evolutivo típico de un algoritmo genético comienza con la generación de una población inicial de arquitecturas aleatorias. Cada una de estas arquitecturas se entrena parcialmente sobre el conjunto de datos musicales correspondiente y posteriormente se evalúa mediante una función de aptitud. En sistemas tradicionales de optimización, esta función suele basarse en métricas cuantitativas como la precisión o la pérdida del modelo. Sin embargo, en aplicaciones creativas como la generación musical, los criterios puramente estadísticos pueden resultar insuficientes para capturar cualidades estéticas o estilísticas.
-
-Por esta razón, el presente proyecto introduce un componente interactivo dentro del proceso evolutivo. En lugar de depender exclusivamente de métricas automáticas, el sistema permitirá que el usuario final participe activamente en la evaluación de las soluciones generadas. Después de que varias arquitecturas produzcan ejemplos musicales, el usuario podrá seleccionar aquellas que considere más interesantes o estéticamente agradables. Estas selecciones se utilizarán como criterio de aptitud dentro del algoritmo genético, favoreciendo la reproducción de las arquitecturas asociadas con los resultados preferidos \cite{takagi2001interactive}.
-
-Este enfoque se relaciona con el concepto de evolución interactiva, donde la evaluación humana se integra dentro del proceso de optimización evolutiva. La evolución interactiva ha sido utilizada previamente en diferentes contextos creativos, incluyendo el diseño visual, la síntesis sonora y la composición algorítmica. Su principal ventaja consiste en permitir que criterios subjetivos, difíciles de formalizar matemáticamente, influyan directamente en el proceso de búsqueda \cite{dawkins1986blind}.
-
-Una vez evaluada la población, el algoritmo genético selecciona los individuos con mayor aptitud para participar en el proceso de reproducción. Durante la recombinación o \textit{crossover}, partes de los cromosomas de dos individuos se combinan para generar nuevas arquitecturas híbridas. Este proceso permite explorar combinaciones novedosas de capas y parámetros que podrían no haberse considerado en el diseño manual de la red. Posteriormente, el operador de mutación introduce pequeñas variaciones aleatorias en algunos genes, lo que ayuda a mantener la diversidad dentro de la población y evita la convergencia prematura hacia soluciones subóptimas \cite{goldberg1989genetic}.
-
-A lo largo de múltiples generaciones, la población de arquitecturas tiende a adaptarse progresivamente a las preferencias del usuario. Como resultado, el sistema no solo optimiza el rendimiento técnico del modelo, sino que también converge hacia estilos musicales que resultan estéticamente satisfactorios para el oyente \cite{branke2002evolutionary}. De esta manera, los algoritmos genéticos funcionan como un mecanismo de exploración dentro del espacio de arquitecturas neuronales, guiado tanto por métricas computacionales como por criterios humanos de valoración musical.
-
-Además de facilitar la selección de arquitecturas, este enfoque híbrido también permite explorar relaciones entre diferentes configuraciones de redes neuronales y los estilos musicales que producen. En otras palabras, el proceso evolutivo puede revelar qué tipos de estructuras de red son más adecuadas para modelar determinados patrones armónicos, rítmicos o melódicos. Esta información puede resultar valiosa tanto para el diseño de sistemas de generación musical como para la investigación en inteligencia artificial creativa.
-
-En conclusión, la integración de algoritmos genéticos dentro del proceso de diseño de redes neuronales constituye una estrategia prometedora para desarrollar arquitecturas adaptadas a contextos creativos. Al representar las capas y parámetros de las redes como genes dentro de un cromosoma evolutivo, es posible explorar automáticamente grandes espacios de diseño. Al mismo tiempo, la incorporación de la evaluación estética por parte del usuario permite orientar la evolución hacia resultados musicalmente significativos. Este enfoque híbrido combina así la capacidad de optimización de los métodos evolutivos con la potencia representacional de las redes neuronales profundas \cite{mccormack2013computers}.
-
+En aplicaciones creativas, las métricas puramente estadísticas de pérdida resultan insuficientes para capturar criterios estilísticos subjetivos. Por ello, la computación evolutiva interactiva (IEC, por sus siglas en inglés) incorpora al usuario humano en el ciclo de evaluación como fuente de aptitud \cite{takagi2001interactive, dawkins1986blind}. Tras evaluar la población, los individuos seleccionados se someten a operadores de recombinación (\textit{crossover}) y mutación para preservar rasgos estéticos valiosos y mantener la diversidad genética, evitando la convergencia prematura \cite{goldberg1989genetic}. Cuando las preferencias del compositor cambian o se refinan a lo largo de la sesión creativa, los mecanismos de mantenimiento de diversidad resultan cruciales para adaptarse dinámicamente sin colapsar la exploración \cite{branke2002evolutionary, mccormack2013computers}. En el Capítulo~3 se detalla cómo esta investigación articula ambos niveles evolutivos (evolución interactiva de poblaciones melódicas y neuroevolución de capas neuronales) de manera desacoplada y computacionalmente viable para mitigar la fatiga humana.
 
 \section{Estado de la generación musical}
 \subsection{Modelos generativos contemporáneos}
-Durante la última década, el desarrollo de modelos generativos aplicados a la música ha experimentado un crecimiento significativo gracias a los avances en aprendizaje profundo y al aumento en la disponibilidad de grandes conjuntos de datos musicales. Estos modelos buscan aprender estructuras musicales complejas a partir de ejemplos existentes con el objetivo de generar nuevas composiciones que mantengan coherencia estilística y estructural. Entre los sistemas más influyentes en este campo se encuentran plataformas y arquitecturas como Google Magenta, MuseGAN y Morpheus, cada una de las cuales explora diferentes enfoques para la generación automática de música \cite{roberts2018hierarchical}.
+Durante la última década, el desarrollo de modelos generativos aplicados a la música ha experimentado un crecimiento significativo gracias a los avances en aprendizaje profundo y a la disponibilidad de grandes conjuntos de datos simbólicos \cite{ji2020comprehensive, ji2023survey}. Entre las iniciativas y arquitecturas más influyentes se encuentran Google Magenta (con modelos como MusicVAE y Music Transformer), MuseGAN y MorpheuS, cada una representativa de un paradigma distinto de generación musical.
 
-Uno de los proyectos más conocidos en este ámbito es Magenta, desarrollado por Google como parte de su iniciativa de investigación en inteligencia artificial creativa. Magenta es una plataforma de código abierto que proporciona herramientas, modelos y conjuntos de datos orientados a la generación artística mediante aprendizaje automático. Dentro del contexto musical, Magenta \cite{dong2018musegan} incluye diversos modelos basados en redes neuronales recurrentes, transformadores y variational autoencoders (VAE) capaces de generar melodías, acompañamientos y secuencias polifónicas.
+Uno de los proyectos más conocidos es Magenta, iniciativa de código abierto desarrollada por Google para la investigación en inteligencia artificial creativa. Dentro del dominio simbólico, Magenta agrupa arquitecturas basadas en redes recurrentes, transformadores y autocodificadores variacionales (\textit{variational autoencoders}, VAE) capaces de generar melodías, acompañamientos y secuencias polifónicas \cite{roberts2018hierarchical, huang2018music}.
 
-Entre los modelos más representativos de Magenta se encuentra MusicVAE \cite{huang2018music}, una arquitectura basada en autoencoders variacionales diseñada para aprender representaciones latentes de secuencias musicales. Este modelo permite generar variaciones de melodías existentes, interpolar entre diferentes fragmentos musicales y explorar espacios continuos de composiciones posibles. Otra contribución relevante es Music Transformer, un modelo basado en mecanismos de atención que permite capturar dependencias de largo alcance dentro de secuencias musicales. Gracias a su arquitectura, este modelo ha demostrado una notable capacidad para generar composiciones más coherentes en escalas temporales largas.
+Entre los modelos más representativos de Magenta se encuentra MusicVAE \cite{roberts2018hierarchical}, una arquitectura basada en autocodificadores variacionales jerárquicos diseñada para aprender representaciones latentes de secuencias musicales, permitiendo interpolar fragmentos y generar variaciones controladas. Otra contribución fundamental es Music Transformer \cite{huang2018music}, basado en mecanismos de atención relativa, que demostró una notable capacidad para capturar dependencias de largo alcance y coherencia motívica a lo largo de varios minutos.
 
-Otro enfoque importante dentro del campo de la generación musical es el uso de redes generativas adversarias (GAN). MuseGAN es uno de los ejemplos más representativos de este tipo de modelos aplicados a la música simbólica. Este sistema utiliza una arquitectura GAN para generar música polifónica de múltiples pistas, como bajo, batería, piano y guitarra. En MuseGAN, el generador produce secuencias musicales candidatas mientras que el discriminador evalúa si dichas secuencias se asemejan a ejemplos reales del conjunto de entrenamiento. A través de este proceso competitivo, el modelo aprende gradualmente a producir estructuras musicales cada vez más realistas.
+Otro enfoque relevante es el uso de redes generativas adversarias (GAN). MuseGAN \cite{dong2018musegan} es uno de los ejemplos más destacados en música simbólica multipista, utilizando representaciones matriciales tipo \textit{piano roll} para generar simultáneamente pistas de bajo, batería, piano y guitarra mediante un proceso competitivo entre generador y discriminador. De manera complementaria, arquitecturas convolucionales como MidiNet \cite{yang2017midinet} demostraron la viabilidad de condicionar la generación melódica simbólica compás a compás mediante progresiones de acordes previas.
 
-Una de las características distintivas de MuseGAN es su capacidad para modelar simultáneamente múltiples instrumentos dentro de una composición. Para ello, utiliza representaciones matriciales tipo piano-roll que permiten describir la activación de diferentes notas a lo largo del tiempo \cite{yang2017midinet}. Este enfoque facilita la generación de arreglos completos en lugar de melodías aisladas, lo cual representa un paso importante hacia sistemas capaces de producir música estructuralmente más compleja.
+Más allá del aprendizaje profundo puro, existen sistemas híbridos y basados en optimización con restricciones. MorpheuS \cite{herremans2017morpheus}, por ejemplo, emplea optimización metaheurística mediante búsqueda en vecindad variable (\textit{Variable Neighborhood Search}, VNS) guiada por perfiles matemáticos de tensión tonal y detección de patrones estructurales como restricciones duras, logrando coherencia formal sin depender de redes neuronales profundas.
 
-Además de los modelos basados exclusivamente en aprendizaje profundo, también existen sistemas híbridos que combinan diferentes paradigmas de inteligencia artificial. MorpheuS es un ejemplo de este tipo de aproximaciones. Este sistema integra técnicas de generación musical algorítmica con modelos de aprendizaje automático para producir composiciones estilísticamente coherentes. En particular, MorpheuS se centra en la generación de progresiones armónicas y estructuras melódicas que respetan ciertos principios teóricos de la música tonal \cite{herremans2017morpheus}.
+El interés por estos modelos radica no solo en su capacidad de generación autónoma, sino también en su potencial como herramientas de cocreación asistida para compositores \cite{louie2020novice}. No obstante, la generación musical automática continúa enfrentando desafíos importantes: la coherencia formal de largo alcance, el control estilístico explícito en tiempo de inferencia y la integración transparente de reglas armónicas y contrapuntísticas sin degradar el flujo creativo \cite{pachet2021flow, ji2023survey}.
 
-El interés por estos modelos radica no solo en su capacidad para generar música automáticamente, sino también en su potencial como herramientas creativas para compositores e investigadores. En lugar de reemplazar el proceso creativo humano, muchos de estos sistemas están diseñados para funcionar como asistentes que sugieren ideas musicales \cite{lippit2021computational}, exploran variaciones estilísticas o generan material que posteriormente puede ser refinado por un músico.
+La Tabla~\ref{tab:comparativa_estado_arte} sintetiza comparativamente las capacidades de los sistemas representativos revisados frente al enfoque híbrido propuesto en la presente investigación.
 
-A pesar de los avances recientes, la generación musical automática continúa enfrentando desafíos importantes. Uno de los problemas más relevantes es la generación de estructuras musicales de largo alcance, como formas completas de composición o desarrollos temáticos coherentes \cite{pachet2021learning}. Otro desafío consiste en incorporar conocimiento musical explícito dentro de los modelos, de modo que las composiciones generadas respeten principios armónicos y contrapuntísticos bien establecidos.
+\begin{table}[htbp]
+\centering
+\caption{Comparativa de arquitecturas representativas del estado del arte frente al paradigma híbrido propuesto.}
+\label{tab:comparativa_estado_arte}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{2.4cm} >{\centering\arraybackslash}p{1.8cm} >{\centering\arraybackslash}p{2.0cm} >{\centering\arraybackslash}p{2.0cm} >{\centering\arraybackslash}p{2.0cm}}
+\toprule
+\textbf{Sistema / Modelo} & \textbf{Paradigma principal} & \textbf{Representación relativa} & \textbf{Contrapunto 1.\textsuperscript{a}--4.\textsuperscript{a} esp.} & \textbf{Evolución interactiva} & \textbf{Salida MIDI editable} \\
+\midrule
+MusicVAE \cite{roberts2018hierarchical} & VAE jerárquico & Parcial & No & No & Sí \\
+Music Transformer \cite{huang2018music} & Transformer (atención rel.) & Relativa temporal & No & No & Sí \\
+MuseGAN \cite{dong2018musegan} & GAN convolucional & No (\textit{piano roll}) & No & No & Sí \\
+MidiNet \cite{yang2017midinet} & CNN-GAN condicional & No (\textit{piano roll}) & No & No & Sí \\
+DeepBach \cite{hadjeres2017deepbach} & BiLSTM + Gibbs & No (absoluta) & Implícito (corpus) & Parcial & Sí \\
+MorpheuS \cite{herremans2017morpheus} & Metaheurística (VNS) & Tensión tonal & Patrones / tensión & No & Sí \\
+\textbf{Sistema propuesto} & \textbf{Neurosimbólico + AG} & \textbf{Matricial relativa} & \textbf{Sí (explícito)} & \textbf{Sí (2 niveles)} & \textbf{Sí (SMF 1.0)} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-En este contexto, el desarrollo de arquitecturas híbridas que combinen modelos generativos, conocimiento teórico y mecanismos interactivos de evaluación representa una dirección prometedora para futuras investigaciones. Sistemas como Magenta, MuseGAN y MorpheuS han demostrado que la integración de diferentes enfoques puede ampliar significativamente las capacidades de los modelos generativos musicales. Estos avances sientan las bases para el desarrollo de nuevas herramientas de inteligencia artificial capaces de colaborar activamente en procesos creativos dentro del ámbito musical.
-
-El modelo propuesto en el presente estudio aborda dimensiones funcionales y arquitectónicas no integradas en los sistemas precedentes, tales como los descritos en \cite{ji2020comprehensive}:
+Como se desprende de la Tabla~\ref{tab:comparativa_estado_arte} y de las revisiones recientes del área \cite{ji2020comprehensive, ji2023survey}, el modelo propuesto en el presente estudio integra de manera conjunta seis dimensiones clave:
 
 \begin{itemize}
-    \item \textbf{Parametrización musical avanzada:} Incorporación de variables estructurales (armadura, métrica) y teóricas complejas (especies de contrapunto, modelos armónicos e intercambio modal). Se incluye una capa de abstracción mediante interfaces de software para garantizar la extensibilidad futura del set de parámetros.
-
-    \item \textbf{Entrenamiento polifacético y granular:} Capacidad de la red neuronal para ser entrenada con datasets heterogéneos (géneros, autores y estilos), permitiendo la persistencia de múltiples modelos validados y seleccionables según el criterio del usuario.
-
-    \item \textbf{Retroalimentación de coherencia:} Implementación de un mecanismo de \textit{feedback} que trasciende la evaluación binaria. Se establece un modelo de coherencia donde el algoritmo genético optimiza el modelo entrenado basándose en métricas específicas del \textit{output} generado.
-
-    \item \textbf{Relajación heurística de reglas:} El árbol de decisión de la capa intermedia permite la transgresión controlada de las leyes del contrapunto estricto, bajo umbrales de tolerancia predefinidos.
-
-    \item \textbf{Interoperabilidad del flujo de trabajo:} Generación de archivos en formatos estándar editables, posicionando al sistema como una herramienta de composición asistida (\textit{Computer-Aided Composition}) que potencia, en lugar de sustituir, la labor del compositor.
-
-    \item \textbf{Arquitectura híbrida multicapa:} Integración sinérgica de redes neuronales y algoritmos genéticos (AG). La topología de la red es determinada por cromosomas del AG, permitiendo la evolución de hiperparámetros y filtros de forma estocástica y dirigida.
+    \item \textbf{Parametrización musical explícita:} Control directo sobre tonalidad, siete modos griegos, cuatro especies de contrapunto y métrica a través de interfaces modulares de \textit{software}.
+    \item \textbf{Entrenamiento granular y transferible:} Capacidad de entrenar y persistir modelos neuronales sobre distintos conjuntos de datos simbólicos mediante la representación matricial relativa.
+    \item \textbf{Retroalimentación evolutiva en dos niveles:} Integración de algoritmos genéticos tanto sobre poblaciones de matrices melódicas (guiadas por el compositor) como sobre la topología de capas de la red neuronal.
+    \item \textbf{Control normativo configurable:} Filtro determinista basado en árbol de decisión que garantiza cumplimiento estricto de las especies de contrapunto de Fux en modo académico, y admite umbrales configurables de saltos y cromatismos en modo libre.
+    \item \textbf{Interoperabilidad profesional:} Generación directa de archivos MIDI estándar (SMF 1.0) editables en programas de notación y estaciones de trabajo de audio digital (DAW), concebida como composición asistida por computadora (\textit{Computer-Aided Composition}).
+    \item \textbf{Arquitectura híbrida desacoplada:} Comunicación uniforme mediante tensores matriciales $N \times 4$ entre preprocesamiento, red neuronal profunda, filtro simbólico y optimizador evolutivo.
 \end{itemize}
 
-A pesar del estado del arte en generación musical, no se identifica un modelo que replique esta convergencia tecnológica ni que integre estas características bajo un paradigma híbrido de inteligencia artificial.
+De acuerdo con la revisión del estado del arte realizada, no se identifica una arquitectura abierta previa que unifique simultáneamente representación matricial relativa de armonía funcional, generación neuronal profunda, poda contrapuntística determinista de primera a cuarta especie y optimización genética interactiva orientada a flujos profesionales MIDI.
 

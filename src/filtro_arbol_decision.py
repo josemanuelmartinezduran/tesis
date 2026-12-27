@@ -258,7 +258,10 @@ def encontrar_correccion_minima(p_orig, p_prev, c_curr, c_prev, diatonic_pcs,
                 valido = False  # En 1ra especie toda nota debe ser consonancia
             elif species in [ESPECIE_2_1, ESPECIE_COMPLETA]:
                 if p_prev is not None and p_next is not None:
-                    if not (es_nota_de_paso_valida(p_prev, q, p_next) or es_bordadura_valida(p_prev, q, p_next)):
+                    cond_paso = es_nota_de_paso_valida(p_prev, q, p_next)
+                    cond_bord = es_bordadura_valida(p_prev, q, p_next)
+                    cond_camb = (species == ESPECIE_COMPLETA) and es_cambiata_fux(p_prev, q, p_next, p_next2)
+                    if not (cond_paso or cond_bord or cond_camb):
                         valido = False
                 else:
                     valido = False  # Sin contexto para verificar paso
@@ -294,9 +297,36 @@ def encontrar_correccion_minima(p_orig, p_prev, c_curr, c_prev, diatonic_pcs,
 # =============================================================================
 # 4. FILTRO DE CONTRAPUNTO DE 4 ESPECIES Y DIATONÍA INTEGRAL
 # =============================================================================
+def quantize_durations_to_meter(durations, time_signature=(4, 4)):
+    """
+    Aplica poda/cuantización métrica determinista sobre las duraciones (en semicorcheas, 1.0 = 1/16)
+    para asegurar la cuadratura exacta de cada compás según la signatura métrica (num, den).
+    """
+    num, den = int(time_signature[0]), int(time_signature[1])
+    # Duración de un compás en semicorcheas (16ths): 4/4 -> 16, 3/4 -> 12, 6/8 -> 12, 2/4 -> 8
+    bar_sixteenths = float(num * (16.0 / den))
+    allowed = np.array([1.0, 2.0, 3.0, 4.0, 6.0, 8.0], dtype=np.float32)
+
+    out_durs = []
+    pos_in_bar = 0.0
+    for d in durations:
+        # Cuantizar a la figura rítmica estándar más cercana
+        q_dur = float(allowed[np.argmin(np.abs(allowed - max(1.0, float(d))))])
+        rem = bar_sixteenths - pos_in_bar
+        if q_dur > rem:
+            q_dur = rem
+        out_durs.append(round(q_dur, 2))
+        pos_in_bar += q_dur
+        if pos_in_bar >= bar_sixteenths - 1e-6:
+            pos_in_bar = 0.0
+    # Si la última nota dejó un compás incompleto, ajustar su duración para cerrar el compás
+    if pos_in_bar > 1e-6 and len(out_durs) > 0:
+        out_durs[-1] = round(out_durs[-1] + (bar_sixteenths - pos_in_bar), 2)
+    return out_durs
+
 def apply_decision_tree_filter(melody_matrix, tonic=1, greek_mode=1, max_skips=2, max_leaps=1,
                               max_non_diatonic=0, start_note=60, species_mode=ESPECIE_COMPLETA,
-                              cantus_firmus=None):
+                              cantus_firmus=None, time_signature=None, verbose=True):
     """
     Aplica el Árbol de Decisión Neuro-Simbólico extendido con las 4 Especies de Johann Joseph Fux.
     
@@ -347,6 +377,9 @@ def apply_decision_tree_filter(melody_matrix, tonic=1, greek_mode=1, max_skips=2
     correcciones = 0
     paralelas_corregidas = 0
     disonancias_fuertes_corregidas = 0
+    non_diatonic_used = 0
+    skips_used = 0
+    leaps_used = 0
 
     # 3. Procesamiento secuencial mediante Árbol de Decisión por Especies
     for i, p_orig in enumerate(raw_pitches):
@@ -378,9 +411,26 @@ def apply_decision_tree_filter(melody_matrix, tonic=1, greek_mode=1, max_skips=2
         p_eval = p_orig
         necesita_correccion = False
 
-        # Chequeo 1: Diatonía estricta
+        # Chequeo 1: Diatonía (con tolerancia explícita max_non_diatonic solo en ESPECIE_LIBRE o si > 0)
         if (p_eval % 12) not in diatonic_pcs:
-            necesita_correccion = True
+            if non_diatonic_used < max_non_diatonic and species_mode == ESPECIE_LIBRE:
+                non_diatonic_used += 1
+            else:
+                necesita_correccion = True
+
+        # Chequeo 1b: Control de saltos melódicos en modo libre
+        if species_mode == ESPECIE_LIBRE and p_prev is not None:
+            interval_st = abs(p_eval - p_prev)
+            if interval_st >= 5:
+                if leaps_used < max_leaps:
+                    leaps_used += 1
+                else:
+                    necesita_correccion = True
+            elif interval_st in [3, 4]:
+                if skips_used < max_skips:
+                    skips_used += 1
+                else:
+                    necesita_correccion = True
 
         # Chequeo 2: Consonancia en Tiempo Fuerte (1ra, 2da, 3ra especie y Modo Completo)
         if species_mode != ESPECIE_LIBRE:
@@ -434,7 +484,10 @@ def apply_decision_tree_filter(melody_matrix, tonic=1, greek_mode=1, max_skips=2
             if species_mode == ESPECIE_COMPLETA:
                 if not is_downbeat and not es_consonancia(p_eval, c_curr):
                     if p_prev is not None and p_next is not None:
-                        if not (es_nota_de_paso_valida(p_prev, p_eval, p_next) or es_bordadura_valida(p_prev, p_eval, p_next)):
+                        cond_paso = es_nota_de_paso_valida(p_prev, p_eval, p_next)
+                        cond_bord = es_bordadura_valida(p_prev, p_eval, p_next)
+                        cond_camb = es_cambiata_fux(p_prev, p_eval, p_next, p_next2)
+                        if not (cond_paso or cond_bord or cond_camb):
                             necesita_correccion = True
                     else:
                         necesita_correccion = True
@@ -460,21 +513,28 @@ def apply_decision_tree_filter(melody_matrix, tonic=1, greek_mode=1, max_skips=2
             filtered_pitches.append(p_eval)
 
     # 4. Reconstrucción de Matriz Relativa Normalizada
+    quantized_durs = None
+    if time_signature is not None:
+        quantized_durs = quantize_durations_to_meter(melody_matrix[:, 1], time_signature=time_signature)
+
     filtered_matrix = []
     last_p = start_note
     for i, pitch in enumerate(filtered_pitches):
         row = melody_matrix[i].copy()
         row[0] = float(pitch % 12)  # Pitch class
+        if quantized_durs is not None:
+            row[1] = float(quantized_durs[i])
         row[2] = midi_processor.get_scale_degree(pitch % 12, root_note, scale_intervals)
         row[3] = (pitch - last_p) / 2.0  # Intervalo en tonos
         filtered_matrix.append(row)
         last_p = pitch
 
-    print(f"\n[Filtro Contrapunto 4 Especies - {NOMBRES_ESPECIES.get(species_mode, 'Personalizado')}]")
-    print(f"  - Total notas procesadas: {N}")
-    print(f"  - Intervenciones correctivas mínimas: {correcciones} ({(correcciones / max(1, N)) * 100:.1f}%)")
-    print(f"  - Paralelas suprimidas: {paralelas_corregidas}")
-    print(f"  - Disonancias en tiempo fuerte resueltas: {disonancias_fuertes_corregidas}")
+    if verbose:
+        print(f"\n[Filtro Contrapunto 4 Especies - {NOMBRES_ESPECIES.get(species_mode, 'Personalizado')}]")
+        print(f"  - Total notas procesadas: {N}")
+        print(f"  - Intervenciones correctivas mínimas: {correcciones} ({(correcciones / max(1, N)) * 100:.1f}%)")
+        print(f"  - Paralelas suprimidas: {paralelas_corregidas}")
+        print(f"  - Disonancias en tiempo fuerte resueltas: {disonancias_fuertes_corregidas}")
 
     return np.array(filtered_matrix, dtype=np.float32)
 
@@ -537,10 +597,14 @@ def evaluar_violaciones_fux(melody_pitches, cf_pitches, species_mode=ESPECIE_1_1
                 ocultas += 1
 
         # 3. Disonancias no preparadas en tiempo débil
+        p_next2 = melody_pitches[i + 2] if i + 2 < N else None
         if not is_downbeat and not es_consonancia(p_curr, c_curr):
             if species_mode != ESPECIE_RETARDO:
                 if p_prev is not None and p_next is not None:
-                    if not (es_nota_de_paso_valida(p_prev, p_curr, p_next) or es_bordadura_valida(p_prev, p_curr, p_next)):
+                    cond_paso = es_nota_de_paso_valida(p_prev, p_curr, p_next)
+                    cond_bord = es_bordadura_valida(p_prev, p_curr, p_next)
+                    cond_camb = (species_mode in [ESPECIE_4_1, ESPECIE_COMPLETA]) and es_cambiata_fux(p_prev, p_curr, p_next, p_next2)
+                    if not (cond_paso or cond_bord or cond_camb):
                         disonancias_no_preparadas += 1
                 else:
                     disonancias_no_preparadas += 1

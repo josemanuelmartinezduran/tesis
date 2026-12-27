@@ -369,9 +369,12 @@ def full_pipeline_generation(tonic=1, greek_mode=2, max_skips=2, max_leaps=1,
         cantus_firmus=cantus_firmus
     )
 
-    # Exportar MIDIs
-    midi_processor.matrix_to_midi(raw_matrix, output_raw, start_note=start_note)
-    midi_processor.matrix_to_midi(filtered_matrix, output_filtered, start_note=start_note)
+    # Exportar MIDIs con metaeventos normativos SMF 1.0
+    key_sig = midi_processor.resolve_mido_key_signature(tonic=tonic, greek_mode=greek_mode)
+    midi_processor.matrix_to_midi(raw_matrix, output_raw, start_note=start_note,
+                                  key_signature=key_sig, track_name="Melodia_IA_Cruda")
+    midi_processor.matrix_to_midi(filtered_matrix, output_filtered, start_note=start_note,
+                                  key_signature=key_sig, track_name="Melodia_IA_Filtrada")
 
     # Exportar Cantus Firmus si corresponde
     if output_cf:
