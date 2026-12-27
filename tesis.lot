@@ -2,22 +2,26 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {3.1}{\ignorespaces Parámetros de la interfaz condicional del filtro armónico.}}{77}{table.3.1}%
+\contentsline {table}{\numberline {3.1}{\ignorespaces Parámetros de la interfaz condicional del filtro armónico.}}{78}{table.3.1}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {4.1}{\ignorespaces Métricas estructurales y distribución del corpus musical de prueba.}}{90}{table.4.1}%
-\contentsline {table}{\numberline {4.2}{\ignorespaces Especificaciones del entorno computacional e hiperparámetros iniciales.}}{92}{table.4.2}%
-\contentsline {table}{\numberline {4.3}{\ignorespaces Matriz de contraste técnico: Modelo de Referencia (Baseline) vs. Arquitectura Híbrida.}}{95}{table.4.3}%
-\contentsline {table}{\numberline {4.4}{\ignorespaces Resumen de métricas objetivas de coherencia tonal, melódica y rítmica.}}{98}{table.4.4}%
-\contentsline {table}{\numberline {4.5}{\ignorespaces Comparativa de dinámica de convergencia y controlabilidad del output.}}{100}{table.4.5}%
-\contentsline {table}{\numberline {4.6}{\ignorespaces Evaluación de generalización e invarianza a la transposición tonal (Modelo entrenado en La menor).}}{103}{table.4.6}%
-\contentsline {table}{\numberline {4.7}{\ignorespaces Eficiencia de compresión del espacio de estados y evaluación multidimensional de controlabilidad.}}{107}{table.4.7}%
-\contentsline {table}{\numberline {4.8}{\ignorespaces Cuantificación y reducción de violaciones contrapuntísticas en 500 compases generados.}}{110}{table.4.8}%
-\contentsline {table}{\numberline {4.9}{\ignorespaces Comparativa de pureza melódica, control de excepciones y preservación de contorno.}}{115}{table.4.9}%
-\contentsline {table}{\numberline {4.10}{\ignorespaces Evaluación comparativa de los cuatro criterios antes y después de la poda frente a modelos de control.}}{117}{table.4.10}%
-\contentsline {table}{\numberline {4.11}{\ignorespaces Matriz de pruebas de parametrización determinista: Modos griegos, tonalidad y métrica.}}{121}{table.4.11}%
-\contentsline {table}{\numberline {4.12}{\ignorespaces Evolución intergeneracional de la aptitud, dispersión poblacional y tiempo de evaluación interactiva ($P = 10$ individuos).}}{124}{table.4.12}%
-\contentsline {table}{\numberline {4.13}{\ignorespaces Dinámica de diversidad fenotípica, deriva genética y singularidad del metaentrenador a través del historial de generaciones ($P = 10$ individuos).}}{128}{table.4.13}%
-\contentsline {table}{\numberline {4.14}{\ignorespaces Evaluación del balance entre coherencia motívica y riqueza estética bajo diferentes regímenes de cruce ($p_c$) y mutación ($p_m$).}}{132}{table.4.14}%
-\contentsline {table}{\numberline {4.15}{\ignorespaces Benchmarking de latencias, complejidad asintótica y primeras derivadas marginales por fase ($N$ medido en eventos/notas).}}{140}{table.4.15}%
-\contentsline {table}{\numberline {4.16}{\ignorespaces Matriz de auditoría del protocolo MIDI y pruebas de interoperabilidad en software y hardware.}}{145}{table.4.16}%
+\contentsline {table}{\numberline {4.1}{\ignorespaces Métricas estructurales y distribución del corpus musical de prueba.}}{91}{table.4.1}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Especificaciones del entorno computacional e hiperparámetros iniciales.}}{94}{table.4.2}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Matriz de contraste técnico: Modelo de Referencia (Baseline) vs. Arquitectura Híbrida.}}{96}{table.4.3}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces Resumen de métricas objetivas de coherencia tonal, melódica y rítmica.}}{100}{table.4.4}%
+\contentsline {table}{\numberline {4.5}{\ignorespaces Comparativa de dinámica de convergencia y controlabilidad del output.}}{102}{table.4.5}%
+\contentsline {table}{\numberline {4.6}{\ignorespaces Evaluación de generalización e invarianza a la transposición tonal (Modelo entrenado en La menor).}}{105}{table.4.6}%
+\contentsline {table}{\numberline {4.7}{\ignorespaces Eficiencia de compresión del espacio de estados y evaluación multidimensional de controlabilidad.}}{109}{table.4.7}%
+\contentsline {table}{\numberline {4.8}{\ignorespaces Cuantificación y reducción de violaciones contrapuntísticas en 500 compases generados.}}{112}{table.4.8}%
+\contentsline {table}{\numberline {4.9}{\ignorespaces Comparativa de pureza melódica, control de excepciones y preservación de contorno.}}{117}{table.4.9}%
+\contentsline {table}{\numberline {4.10}{\ignorespaces Evaluación comparativa de los cuatro criterios antes y después de la poda frente a modelos de control.}}{119}{table.4.10}%
+\contentsline {table}{\numberline {4.11}{\ignorespaces Matriz de pruebas de parametrización determinista: Modos griegos, tonalidad y métrica.}}{123}{table.4.11}%
+\contentsline {table}{\numberline {4.12}{\ignorespaces Evolución intergeneracional de la aptitud, dispersión poblacional y tiempo de evaluación interactiva ($P = 10$ individuos).}}{126}{table.4.12}%
+\contentsline {table}{\numberline {4.13}{\ignorespaces Dinámica de diversidad fenotípica, deriva genética y singularidad del metaentrenador a través del historial de generaciones ($P = 10$ individuos).}}{130}{table.4.13}%
+\contentsline {table}{\numberline {4.14}{\ignorespaces Evaluación del balance entre coherencia motívica y riqueza estética bajo diferentes regímenes de cruce ($p_c$) y mutación ($p_m$).}}{134}{table.4.14}%
+\contentsline {table}{\numberline {4.15}{\ignorespaces Benchmarking de latencias, complejidad asintótica y primeras derivadas marginales por fase ($N$ medido en eventos/notas).}}{142}{table.4.15}%
+\contentsline {table}{\numberline {4.16}{\ignorespaces Matriz de auditoría del protocolo MIDI y pruebas de interoperabilidad en software y hardware.}}{147}{table.4.16}%
+\contentsline {table}{\numberline {4.17}{\ignorespaces Matriz de evaluación de compatibilidad, parsing y editabilidad en DAWs y editores de notación.}}{150}{table.4.17}%
+\contentsline {table}{\numberline {4.18}{\ignorespaces Matriz comparativa integral: Modelo tradicional de caja negra vs. Arquitectura híbrida propuesta.}}{154}{table.4.18}%
+\contentsline {table}{\numberline {4.19}{\ignorespaces Pruebas estadísticas de contraste de hipótesis sobre errores armónicos y contrapuntísticos ($N=100$, nivel de significancia $\alpha = 0.01$).}}{161}{table.4.19}%
 \addvspace {10\p@ }
+\contentsline {table}{\numberline {5.1}{\ignorespaces Matriz de evaluación y trazabilidad del cumplimiento de objetivos de investigación.}}{169}{table.5.1}%

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2025.10.2)  26 SEP 2026 10:40
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2025.10.2)  30 SEP 2026 20:36
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -896,12 +896,14 @@ LaTeX Info: Redefining \% on input line 1.
 
 [11
 
-] (./tesis.lof
+]
+
+[12] (./tesis.lof
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
 
 
-[12
+[13
 
 ])
 \tf@lof=\write7
@@ -909,37 +911,37 @@ LaTeX Info: Redefining \% on input line 1.
 
 
 
-[13] (./capitulo1.tex
+[14] (./capitulo1.tex
 Cap\'{\i }tulo 1.
 
 
-[14
+[15
 
 ]
-
-[15]
 
 [16]
 
-[17]) (./capitulo2.tex
+[17]
 
-[18]
+[18]) (./capitulo2.tex
+
+[19]
 Cap\'{\i }tulo 2.
 
 
-[19
+[20
 
 ]
 
-[20]
-<img/teclado.png, id=820, 2826.56pt x 1541.76pt>
+[21]
+<img/teclado.png, id=840, 2826.56pt x 1541.76pt>
 File: img/teclado.png Graphic file (type png)
 <use img/teclado.png>
 Package pdftex.def Info: img/teclado.png  used on input line 40.
 (pdftex.def)             Requested size: 234.8775pt x 128.09543pt.
 
 
-[21
+[22
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2.1}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -952,14 +954,14 @@ has been already used, duplicate ignored
                                                   \__shipout_drop_firstpage_...
 l.50 
      ]
-<img/triadas.png, id=833, 2826.56pt x 1541.76pt>
+<img/triadas.png, id=853, 2826.56pt x 1541.76pt>
 File: img/triadas.png Graphic file (type png)
 <use img/triadas.png>
 Package pdftex.def Info: img/triadas.png  used on input line 64.
 (pdftex.def)             Requested size: 234.8775pt x 128.09543pt.
 
 
-[22
+[23
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2.3}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -972,14 +974,14 @@ has been already used, duplicate ignored
                                                   \__shipout_drop_firstpage_...
 l.74 
       <./img/teclado.png>]
-<img/quintas.png, id=844, 2826.56pt x 1541.76pt>
+<img/quintas.png, id=864, 2826.56pt x 1541.76pt>
 File: img/quintas.png Graphic file (type png)
 <use img/quintas.png>
 Package pdftex.def Info: img/quintas.png  used on input line 78.
 (pdftex.def)             Requested size: 234.8775pt x 128.09543pt.
 
 
-[23
+[24
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2.5}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -993,15 +995,15 @@ has been already used, duplicate ignored
 l.85 
       <./img/triadas.png> <./img/quintas.png>]
 
-[24]
-<img/acordes.png, id=864, 650.43pt x 271.0125pt>
+[25]
+<img/acordes.png, id=885, 650.43pt x 271.0125pt>
 File: img/acordes.png Graphic file (type png)
 <use img/acordes.png>
 Package pdftex.def Info: img/acordes.png  used on input line 119.
 (pdftex.def)             Requested size: 234.8775pt x 97.86629pt.
 
 
-[25
+[26
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2.7}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -1015,7 +1017,7 @@ has been already used, duplicate ignored
 l.128 
        <./img/acordes.png>]
 
-[26
+[27
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2.9}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -1028,7 +1030,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.2.10})
                                                   \__shipout_drop_firstpage_...
 l.164 \end{itemize}
                    ]
-<img/septimas.png, id=884, 650.43pt x 271.0125pt>
+<img/septimas.png, id=904, 650.43pt x 271.0125pt>
 File: img/septimas.png Graphic file (type png)
 <use img/septimas.png>
 Package pdftex.def Info: img/septimas.png  used on input line 184.
@@ -1039,7 +1041,7 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 
 
 
-[27
+[28
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2.11})
  has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -1052,14 +1054,14 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.2.12})
                                                   \__shipout_drop_firstpage_...
 l.231 \end{figure}
                    <./img/septimas.png>]
-<img/contrapunto.png, id=897, 407.5225pt x 269.005pt>
+<img/contrapunto.png, id=917, 407.5225pt x 269.005pt>
 File: img/contrapunto.png Graphic file (type png)
 <use img/contrapunto.png>
 Package pdftex.def Info: img/contrapunto.png  used on input line 247.
 (pdftex.def)             Requested size: 234.8775pt x 155.04198pt.
 
 
-[28
+[29
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2.13})
  has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -1073,7 +1075,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.2.14})
 l.251 \end{figure}
                   ]
 
-[29
+[30
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2.15})
  has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -1081,7 +1083,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.2.15})
 l.276      \end{itemize}
                          <./img/contrapunto.png>]
 
-[30
+[31
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2.16})
  has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -1089,32 +1091,32 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.2.16})
 l.309 
       ]
 
-[31]
+[32]
 
-[32
+[33
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2.17})
  has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.335 
       ]
-<img/tonnetz.png, id=948, 517.4532pt x 265.9536pt>
+<img/tonnetz.png, id=969, 517.4532pt x 265.9536pt>
 File: img/tonnetz.png Graphic file (type png)
 <use img/tonnetz.png>
 Package pdftex.def Info: img/tonnetz.png  used on input line 347.
 (pdftex.def)             Requested size: 234.8775pt x 120.72095pt.
 
 
-[33]
+[34]
 
-[34
+[35
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2.18})
  has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.363 
        <./img/tonnetz.png>]
-<img/pianoroll.png, id=969, 765.86125pt x 394.47375pt>
+<img/pianoroll.png, id=989, 765.86125pt x 394.47375pt>
 File: img/pianoroll.png Graphic file (type png)
 <use img/pianoroll.png>
 Package pdftex.def Info: img/pianoroll.png  used on input line 371.
@@ -1125,7 +1127,7 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 
 
 
-[35]
+[36]
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
@@ -1134,7 +1136,7 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 
 
 
-[36
+[37
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2.19})
  has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -1148,7 +1150,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.2.20})
 l.417 
        <./img/pianoroll.png>]
 
-[37
+[38
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2.21})
  has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -1162,13 +1164,13 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.2.22})
 l.425 
       ]
 
-[38]
+[39]
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 
 
-[39
+[40
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2.23})
  has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -1183,14 +1185,14 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.2.24})
 l.473 P
        ara su implementaciÃ³n computacional, estas representaciones suelen o...
 ]
-<img/grafos.png, id=1015, 440.1243pt x 462.528pt>
+<img/grafos.png, id=1035, 440.1243pt x 462.528pt>
 File: img/grafos.png Graphic file (type png)
 <use img/grafos.png>
 Package pdftex.def Info: img/grafos.png  used on input line 491.
 (pdftex.def)             Requested size: 234.8775pt x 246.83954pt.
 
 
-[40
+[41
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2.25})
  has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -1204,7 +1206,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.2.26})
 l.498 
       ]
 
-[41
+[42
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2.27})
  has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -1213,7 +1215,7 @@ l.504 \section
               {Inteligencia artÃ­ficial para la generaciÃ³n musical} <./img/gra
 fos.png>]
 
-[42
+[43
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2.28})
  has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -1221,7 +1223,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.2.28})
 l.526 \end{itemize}
                    ]
 
-[43
+[44
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2.29})
  has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -1235,9 +1237,9 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.2.30})
 l.557 
       ]
 
-[44]
+[45]
 
-[45
+[46
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2.31})
  has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -1245,11 +1247,11 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.2.31})
 l.585 
       ]
 
-[46]
-
 [47]
 
-[48
+[48]
+
+[49
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2.32})
  has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -1263,9 +1265,9 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.2.33})
 l.627 
       ]
 
-[49]
+[50]
 
-[50
+[51
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2.34})
  has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -1274,35 +1276,35 @@ l.656 E
        l ciclo evolutivo tÃ­pico de un algoritmo genÃ©tico comienza con la g...
 ]
 
-[51]
-
 [52]
 
 [53]
 
 [54]
 
-[55]) (./capitulo3.tex
+[55]
 
-[56]
+[56]) (./capitulo3.tex
+
+[57]
 Cap\'{\i }tulo 3.
 
 
-[57
+[58
 
 ]
 
-[58]
-<img/arquitecturaia.png, id=1178, 573.14125pt x 532.99126pt>
+[59]
+<img/arquitecturaia.png, id=1198, 573.14125pt x 532.99126pt>
 File: img/arquitecturaia.png Graphic file (type png)
 <use img/arquitecturaia.png>
 Package pdftex.def Info: img/arquitecturaia.png  used on input line 35.
 (pdftex.def)             Requested size: 234.8775pt x 218.4221pt.
 
 
-[59]
+[60]
 
-[60
+[61
 pdfTeX warning (ext4): destination with the same identifier (name{figure.3.1}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -1317,11 +1319,11 @@ dis-cre-to en un vec-tor bi-dimensional
 
 
 
-[61]
-
 [62]
 
 [63]
+
+[64]
 Overfull \hbox (42.64485pt too wide) in paragraph at lines 135--135
 []\T1/cmtt/m/n/12 result_matrix = midi_to_matrix(target_file, root_note_name='C
 ', scale_type='major')[] 
@@ -1329,9 +1331,9 @@ Overfull \hbox (42.64485pt too wide) in paragraph at lines 135--135
 
 
 
-[64]
-
 [65]
+
+[66]
 Overfull \hbox (6.6619pt too wide) in paragraph at lines 161--162
 []\T1/cmr/bx/n/12 Capa de En-tra-da: \T1/cmr/m/n/12 Re-ci-be ten-so-res con una
  for-ma de $\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 L; F\OT1/cmr/m/n/12 )$\T1/cmr/m/n
@@ -1339,8 +1341,6 @@ Overfull \hbox (6.6619pt too wide) in paragraph at lines 161--162
  []
 
 
-
-[66]
 
 [67]
 
@@ -1355,6 +1355,8 @@ Overfull \hbox (6.6619pt too wide) in paragraph at lines 161--162
 [72]
 
 [73]
+
+[74]
 Overfull \hbox (345.14598pt too wide) in paragraph at lines 341--341
 []\T1/cmtt/m/n/12 \REQUIRE Matriz de melodía original $\mathbf{M}$, parámetros 
 $T, M, \text{max\_skips}, \text{max\_leaps}, \text{max\_non\_diatonic}$[] 
@@ -1380,7 +1382,7 @@ Overfull \hbox (357.49297pt too wide) in paragraph at lines 341--341
 
 
 
-[74]
+[75]
 Overfull \hbox (141.42073pt too wide) in paragraph at lines 341--341
 []            \T1/cmtt/m/n/12 \STATE Modificar $p_i \leftarrow \text{get\_neare
 st\_diatonic}(p_i, \mathcal{D}_{T,M})$[] 
@@ -1406,7 +1408,7 @@ ión} \times \text{step\_size}$[]
 
 
 
-[75]
+[76]
 Overfull \hbox (42.64485pt too wide) in paragraph at lines 341--341
 []                \T1/cmtt/m/n/12 \STATE $\text{dirección} \leftarrow \text{sig
 no}(\text{intervalo})$[] 
@@ -1450,9 +1452,9 @@ basándose en las nuevas alturas corregidas $P$.[]
 
 
 
-[76]
+[77]
 
-[77
+[78
 pdfTeX warning (ext4): destination with the same identifier (name{table.3.1}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -1466,8 +1468,6 @@ Overfull \hbox (32.16512pt too wide) in paragraph at lines 395--396
 
 
 
-[78]
-
 [79]
 
 [80]
@@ -1479,6 +1479,8 @@ Overfull \hbox (32.16512pt too wide) in paragraph at lines 395--396
 [83]
 
 [84]
+
+[85]
 Overfull \hbox (42.3389pt too wide) in paragraph at lines 493--494
 []\T1/cmr/bx/n/12 De Po-bla-ción Evo-lu-ti-va a Da-tos de En-tre-na-mien-to: \T
 1/cmr/m/n/12 El script \T1/cmtt/m/n/12 optimizador_genetico.py
@@ -1492,9 +1494,9 @@ e-ne-ra-dor me-ló-di-co \T1/cmtt/m/n/12 generador_melodias.py
 
 
 
-[85]
-
 [86]
+
+[87]
 Overfull \hbox (6.79504pt too wide) in paragraph at lines 524--525
 []\T1/cmr/m/n/12 Este pi-pe-li-ne ge-ne-ra dos ar-chi-vos MI-DI in-de-pen-dien-
 tes: \T1/cmtt/m/n/12 melodia_generada_ia_cruda.mid
@@ -1502,34 +1504,34 @@ tes: \T1/cmtt/m/n/12 melodia_generada_ia_cruda.mid
 
 ) (./capitulo4.tex
 
-[87]
+[88]
 Cap\'{\i }tulo 4.
 
 
-[88
+[89
 
 ]
-Underfull \hbox (badness 3861) in paragraph at lines 23--23
+
+[90]
+Underfull \hbox (badness 3861) in paragraph at lines 25--25
 []\T1/cmr/m/n/10.95 Concierto en La me-nor
  []
 
 
-Underfull \hbox (badness 3492) in paragraph at lines 24--24
+Underfull \hbox (badness 3492) in paragraph at lines 26--26
 []\T1/cmr/m/n/10.95 Concierto en Re me-nor
  []
 
 
 
-[89]
-
-[90
+[91
 pdfTeX warning (ext4): destination with the same identifier (name{table.4.1}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.40 
+l.42 
      ]
-Overfull \hbox (1.4479pt too wide) in paragraph at lines 41--42
+Overfull \hbox (1.4479pt too wide) in paragraph at lines 43--44
 \T1/cmr/m/n/12 GNU/Linux 13 (\T1/cmr/m/it/12 Tri-xie\T1/cmr/m/n/12 ), go-ber-na
 -da por el ker-nel Li-nux en su ver-sión \T1/cmtt/m/n/12 6.12.107+deb13-amd64\T
 1/cmr/m/n/12 .
@@ -1537,152 +1539,148 @@ Overfull \hbox (1.4479pt too wide) in paragraph at lines 41--42
 
 
 
-[91]
-Underfull \hbox (badness 1281) in paragraph at lines 56--56
+[92]
+Underfull \hbox (badness 1281) in paragraph at lines 58--58
 []\T1/cmr/m/n/10.95 Intel Co-re i7-8665U (8
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 58--58
+Underfull \hbox (badness 10000) in paragraph at lines 60--60
 []\T1/cmr/m/n/10.95 Python 3.13, NumPy,
  []
 
 
-Underfull \hbox (badness 1546) in paragraph at lines 60--60
+Underfull \hbox (badness 1546) in paragraph at lines 62--62
 []$\OT1/cmr/m/n/10.95 1 \OMS/cmsy/m/n/10.95 ^^B \OT1/cmr/m/n/10.95 10[]$ \T1/cm
 r/m/n/10.95 (Op-ti-mi-za-dor
  []
 
 
-Underfull \hbox (badness 4416) in paragraph at lines 60--60
+Underfull \hbox (badness 4416) in paragraph at lines 62--62
 []\T1/cmr/m/n/10.95 Convergencia rá-pi-da con ta-sa
  []
 
 
 
-[92
+[93]
+
+[94
 pdfTeX warning (ext4): destination with the same identifier (name{table.4.2}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.70 
+l.74 
      ]
 
-[93]
-Underfull \hbox (badness 10000) in paragraph at lines 91--91
+[95]
+Underfull \hbox (badness 10000) in paragraph at lines 93--93
 []\T1/cmr/bx/n/10.95 Línea Ba-se (Ba-se-li-ne
  []
 
 
-Underfull \hbox (badness 5217) in paragraph at lines 93--93
+Underfull \hbox (badness 5217) in paragraph at lines 95--95
 []\T1/cmr/m/n/10.95 Absoluta es-ca-lar ($[] \OT1/cmr/m/n/10.95 =
  []
 
 
-Underfull \hbox (badness 2875) in paragraph at lines 95--95
+Underfull \hbox (badness 2875) in paragraph at lines 97--97
 []\T1/cmr/m/n/10.95 Ceguera to-nal (sen-si-ble a
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 96--96
+Underfull \hbox (badness 10000) in paragraph at lines 98--98
 []\T1/cmr/m/n/10.95 Paradigma Com-po-si-
  []
 
 
 
-[94]
-
-[95
+[96
 pdfTeX warning (ext4): destination with the same identifier (name{table.4.3}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.106 \begin{equation}
-                      ]
+l.105 
+      ]
 
-[96]
-Underfull \hbox (badness 2103) in paragraph at lines 154--154
+[97]
+
+[98]
+Underfull \hbox (badness 2103) in paragraph at lines 156--156
 []\T1/cmr/bx/n/10.95 Métrica de Eva-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 154--154
+Underfull \hbox (badness 10000) in paragraph at lines 156--156
 []\T1/cmr/bx/n/10.95 Símbolo
  []
 
 
 
-[97]
+[99]
 
-[98
+[100
 pdfTeX warning (ext4): destination with the same identifier (name{table.4.4}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.170 B
-       ajo este enfoque, la verdadera utilidad del algoritmo no se evalÃºa Ã...
-]
+l.173 
+      ]
 
-[99]
-Underfull \hbox (badness 10000) in paragraph at lines 188--188
+[101]
+Underfull \hbox (badness 10000) in paragraph at lines 190--190
 []\T1/cmr/bx/n/10.95 Representación Re-la-ti-va
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 189--189
+Underfull \hbox (badness 10000) in paragraph at lines 191--191
 []\T1/cmr/m/n/10.95 Pérdida Fi-nal Train
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 194--194
+Underfull \hbox (badness 10000) in paragraph at lines 196--196
 []\T1/cmr/m/n/10.95 Baja (Ce-gue-ra an-te
  []
 
 
-Underfull \hbox (badness 5939) in paragraph at lines 194--194
+Underfull \hbox (badness 5939) in paragraph at lines 196--196
 []\T1/cmr/bx/n/10.95 Absoluta (In-va-rian-za por
  []
 
 
 
-[100
+[102
 pdfTeX warning (ext4): destination with the same identifier (name{table.4.5}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.202 
+l.204 
       ]
 
-[101]
+[103]
 
-[102]
-Underfull \hbox (badness 10000) in paragraph at lines 231--231
+[104]
+Underfull \hbox (badness 10000) in paragraph at lines 233--233
 []\T1/cmr/bx/n/10.95 Escenario To-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 231--231
+Underfull \hbox (badness 10000) in paragraph at lines 233--233
 []\T1/cmr/bx/n/10.95 Modelo
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 231--231
+Underfull \hbox (badness 10000) in paragraph at lines 233--233
 []\T1/cmr/bx/n/10.95 Adherencia
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 231--231
+Underfull \hbox (badness 10000) in paragraph at lines 233--233
 []\T1/cmr/bx/n/10.95 Suavidad
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 231--231
-[]\T1/cmr/bx/n/10.95 Saltos
- []
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 233--233
-[]\T1/cmr/bx/n/10.95 Híbrido
+[]\T1/cmr/bx/n/10.95 Saltos
  []
 
 
@@ -1706,472 +1704,473 @@ Underfull \hbox (badness 10000) in paragraph at lines 241--241
  []
 
 
+Underfull \hbox (badness 10000) in paragraph at lines 243--243
+[]\T1/cmr/bx/n/10.95 Híbrido
+ []
 
-[103
+
+
+[105
 pdfTeX warning (ext4): destination with the same identifier (name{table.4.6}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.248     \item \textbf
+l.250     \item \textbf
                        {Suavidad en la ConducciÃ³n de Voces:} En la arquitec...
 ]
 
-[104]
-
-[105]
-
 [106]
-Underfull \hbox (badness 10000) in paragraph at lines 290--290
+
+[107]
+
+[108]
+Underfull \hbox (badness 10000) in paragraph at lines 292--292
 []\T1/cmr/bx/n/10.95 Arquitectura Hí-bri-da
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 291--291
+Underfull \hbox (badness 10000) in paragraph at lines 293--293
 []\T1/cmr/m/n/10.95 Espacio de Bús-que-da
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 291--291
+Underfull \hbox (badness 10000) in paragraph at lines 293--293
 []$[]$ \T1/cmr/bx/n/10.95 (Com-pre-sión
  []
 
 
-Underfull \hbox (badness 2359) in paragraph at lines 292--292
+Underfull \hbox (badness 2359) in paragraph at lines 294--294
 []\T1/cmr/m/n/10.95 Entropía de Tran-si-ción
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 292--292
+Underfull \hbox (badness 10000) in paragraph at lines 294--294
 []$\OT1/cmr/m/n/10.95 4\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 82[]$ \T1/cmr/m/
 n/10.95 (Dis-per-sión
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 293--293
+Underfull \hbox (badness 10000) in paragraph at lines 295--295
 []$[]$ \T1/cmr/bx/n/10.95 (Pu-re-za
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 294--294
+Underfull \hbox (badness 10000) in paragraph at lines 296--296
 []$[]$ \T1/cmr/bx/n/10.95 (Flui-dez
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 295--295
+Underfull \hbox (badness 10000) in paragraph at lines 297--297
 []\T1/cmr/m/n/10.95 Precisión Ar-mó-ni-ca
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 296--296
+Underfull \hbox (badness 10000) in paragraph at lines 298--298
 []\T1/cmr/bx/n/10.95 Determinista (Com-pás,
  []
 
 
 
-[107
+[109
 pdfTeX warning (ext4): destination with the same identifier (name{table.4.7}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.302 \section
+l.304 \section
               {DesempeÃ±o y ValidaciÃ³n de los Filtros Deterministas}]
 
-[108]
+[110]
 
-[109]
-Underfull \hbox (badness 10000) in paragraph at lines 339--339
+[111]
+Underfull \hbox (badness 10000) in paragraph at lines 341--341
 []\T1/cmr/bx/n/10.95 Línea Ba-se
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 339--339
+Underfull \hbox (badness 10000) in paragraph at lines 341--341
 []\T1/cmr/bx/n/10.95 IA Cru-da
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 339--339
+Underfull \hbox (badness 10000) in paragraph at lines 341--341
 []\T1/cmr/bx/n/10.95 Híbrido
  []
 
 
-Underfull \hbox (badness 4967) in paragraph at lines 343--343
+Underfull \hbox (badness 4967) in paragraph at lines 345--345
 []\T1/cmr/m/n/10.95 4ta Es-pe-cie (Re-tar-do
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 345--345
+Underfull \hbox (badness 10000) in paragraph at lines 347--347
 []\T1/cmr/bx/n/10.95 Total Ge-ne-ral de
  []
 
 
 
-[110
+[112
 pdfTeX warning (ext4): destination with the same identifier (name{table.4.8}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.352     \item \textbf
+l.354     \item \textbf
                        {Ventaja de la RepresentaciÃ³n Relativa (Salida Cruda...
 ]
 
-[111]
-
-[112]
-
 [113]
-Underfull \hbox (badness 2269) in paragraph at lines 445--445
+
+[114]
+
+[115]
+Underfull \hbox (badness 2269) in paragraph at lines 447--447
 []\T1/cmr/bx/n/10.95 Línea Ba-se
  []
 
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <10.95> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 445.
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 447.
 
-Underfull \hbox (badness 10000) in paragraph at lines 445--445
+Underfull \hbox (badness 10000) in paragraph at lines 447--447
 []\T1/cmr/bx/n/10.95 IA Cru-da
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 445--445
+Underfull \hbox (badness 10000) in paragraph at lines 447--447
 []\T1/cmr/bx/n/10.95 Híbrido
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 445--445
+Underfull \hbox (badness 10000) in paragraph at lines 447--447
 \T1/cmr/bx/n/10.95 Fil-tra-do
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 445--445
+Underfull \hbox (badness 10000) in paragraph at lines 447--447
 []\T1/cmr/bx/n/10.95 Filtro Tri-
  []
 
 
-Underfull \hbox (badness 4819) in paragraph at lines 447--447
+Underfull \hbox (badness 4819) in paragraph at lines 449--449
 []\T1/cmr/m/n/10.95 28.8$ $% (Rui-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 447--447
+Underfull \hbox (badness 10000) in paragraph at lines 449--449
 []\T1/cmr/m/n/10.95 8.6$ $% (Des-
  []
 
 
-Underfull \hbox (badness 1210) in paragraph at lines 448--448
+Underfull \hbox (badness 1210) in paragraph at lines 450--450
 []\T1/cmr/m/n/10.95 0.084 (Co-lap-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 449--449
+Underfull \hbox (badness 10000) in paragraph at lines 451--451
 []\T1/cmr/m/n/10.95 Entropía de Al-tu-ras
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 449--449
+Underfull \hbox (badness 10000) in paragraph at lines 451--451
 []\T1/cmr/m/n/10.95 0.00 bits
  []
 
 
-Underfull \hbox (badness 1484) in paragraph at lines 450--450
+Underfull \hbox (badness 1484) in paragraph at lines 452--452
 []\T1/cmr/m/n/10.95 7 diat. + 2
  []
 
 
 
-[114
+[116
 pdfTeX warning (ext4): destination with the same identifier (name{figure.4.1}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.453 
+l.455 
       ]
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <12> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 460.
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 462.
 
 
-[115
+[117
 pdfTeX warning (ext4): destination with the same identifier (name{table.4.9}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.461     \item \textbf
+l.463     \item \textbf
                        {Archivo Post-Poda (\texttt{melodia\_}\allowbreak\tex...
 ]
 
-[116]
-Underfull \hbox (badness 10000) in paragraph at lines 493--493
+[118]
+Underfull \hbox (badness 10000) in paragraph at lines 495--495
 []\T1/cmr/bx/n/10.95 Pre-Poda
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 493--493
+Underfull \hbox (badness 10000) in paragraph at lines 495--495
 []\T1/cmr/bx/n/10.95 Post-Poda
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 493--493
+Underfull \hbox (badness 10000) in paragraph at lines 495--495
 []\T1/cmr/bx/n/10.95 Algoritmo
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 493--493
+Underfull \hbox (badness 10000) in paragraph at lines 495--495
 []\T1/cmr/bx/n/10.95 Generador
  []
 
 
-Underfull \hbox (badness 2478) in paragraph at lines 495--495
+Underfull \hbox (badness 2478) in paragraph at lines 497--497
 []\T1/cmr/m/n/10.95 Suavidad Con-duc-ción
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 496--496
+Underfull \hbox (badness 10000) in paragraph at lines 498--498
 []\T1/cmr/m/n/10.95 Precisión Ar-mó-ni-ca
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 497--497
+Underfull \hbox (badness 10000) in paragraph at lines 499--499
 []\T1/cmr/m/n/10.95 Parcial (Des-
  []
 
 
-Underfull \hbox (badness 4872) in paragraph at lines 497--497
+Underfull \hbox (badness 4872) in paragraph at lines 499--499
 []\T1/cmr/m/n/10.95 Bajo (Im-pre-de-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 497--497
+Underfull \hbox (badness 10000) in paragraph at lines 499--499
 []\T1/cmr/m/n/10.95 Nulo (Rui-do
  []
 
 
-Underfull \hbox (badness 4132) in paragraph at lines 498--498
+Underfull \hbox (badness 4132) in paragraph at lines 500--500
 []\T1/cmr/m/n/10.95 Correlación de Con-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 498--498
+Underfull \hbox (badness 10000) in paragraph at lines 500--500
 []\T1/cmr/bx/n/10.95 0.962 (Pre-
  []
 
 
 
-[117
+[119
 pdfTeX warning (ext4): destination with the same identifier (name{table.4.10}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.506     \item \textbf
+l.508     \item \textbf
                        {Frente al Generador Aleatorio Puro:} Un algoritmo pu...
 ]
 
-[118]
-
-[119]
-
 [120]
-Underfull \hbox (badness 1168) in paragraph at lines 542--542
+
+[121]
+
+[122]
+Underfull \hbox (badness 1168) in paragraph at lines 544--544
 []\T1/cmr/bx/n/10.95 Modo Ob-je-ti-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 542--542
+Underfull \hbox (badness 10000) in paragraph at lines 544--544
 []\T1/cmr/bx/n/10.95 Compases
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 542--542
+Underfull \hbox (badness 10000) in paragraph at lines 544--544
 []\T1/cmr/bx/n/10.95 Exactitud
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 542--542
+Underfull \hbox (badness 10000) in paragraph at lines 544--544
 \T1/cmr/bx/n/10.95 Mo-dal /
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 542--542
+Underfull \hbox (badness 10000) in paragraph at lines 544--544
 []\T1/cmr/bx/n/10.95 Control
  []
 
 
-Underfull \hbox (badness 6775) in paragraph at lines 544--544
+Underfull \hbox (badness 6775) in paragraph at lines 546--546
 []\T1/cmr/bx/n/10.95 100.0$ $% \T1/cmr/m/n/10.95 (6ta
  []
 
 
-Underfull \hbox (badness 2913) in paragraph at lines 545--545
+Underfull \hbox (badness 2913) in paragraph at lines 547--547
 []\T1/cmr/bx/n/10.95 100.0$ $% \T1/cmr/m/n/10.95 (2da
  []
 
 
-Underfull \hbox (badness 6775) in paragraph at lines 546--546
+Underfull \hbox (badness 6775) in paragraph at lines 548--548
 []\T1/cmr/bx/n/10.95 100.0$ $% \T1/cmr/m/n/10.95 (4ta
  []
 
 
 
-[121
+[123
 pdfTeX warning (ext4): destination with the same identifier (name{table.4.11}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.559 
+l.561 
       ]
 
-[122]
-Underfull \hbox (badness 10000) in paragraph at lines 592--592
+[124]
+Underfull \hbox (badness 10000) in paragraph at lines 594--594
 []\T1/cmr/bx/n/10.95 Generación
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 592--592
+Underfull \hbox (badness 10000) in paragraph at lines 594--594
 []\T1/cmr/bx/n/10.95 Fitness
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 592--592
+Underfull \hbox (badness 10000) in paragraph at lines 594--594
 \T1/cmr/bx/n/10.95 Máx.
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 592--592
+Underfull \hbox (badness 10000) in paragraph at lines 594--594
 []\T1/cmr/bx/n/10.95 Fitness
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 592--592
+Underfull \hbox (badness 10000) in paragraph at lines 594--594
 []\T1/cmr/bx/n/10.95 Dispersión
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 592--592
+Underfull \hbox (badness 10000) in paragraph at lines 594--594
 []\T1/cmr/bx/n/10.95 Tiempo
  []
 
 
-Underfull \hbox (badness 1694) in paragraph at lines 592--592
+Underfull \hbox (badness 1694) in paragraph at lines 594--594
 \T1/cmr/bx/n/10.95 Eval. ($\OML/cmm/m/it/10.95 t[]$\T1/cmr/bx/n/10.95 ,
  []
 
 
-Underfull \hbox (badness 1132) in paragraph at lines 592--592
+Underfull \hbox (badness 1132) in paragraph at lines 594--594
 []\T1/cmr/bx/n/10.95 Nivel Fa-ti-ga
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 599--599
+Underfull \hbox (badness 10000) in paragraph at lines 601--601
 []\T1/cmr/bx/n/10.95 3 (Mo-de-ra-
  []
 
 
 
-[123]
+[125]
 
-[124
+[126
 pdfTeX warning (ext4): destination with the same identifier (name{table.4.12}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.608 
+l.610 
       ]
 
-[125]
-
-[126]
-
 [127]
-Underfull \hbox (badness 10000) in paragraph at lines 653--653
+
+[128]
+
+[129]
+Underfull \hbox (badness 10000) in paragraph at lines 655--655
 []\T1/cmr/bx/n/10.95 Diversidad
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 653--653
+Underfull \hbox (badness 10000) in paragraph at lines 655--655
 []\T1/cmr/bx/n/10.95 Entropía
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 653--653
+Underfull \hbox (badness 10000) in paragraph at lines 655--655
 []\T1/cmr/bx/n/10.95 Control Pa-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 653--653
+Underfull \hbox (badness 10000) in paragraph at lines 655--655
 []\T1/cmr/bx/n/10.95 Tasa Du-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 653--653
+Underfull \hbox (badness 10000) in paragraph at lines 655--655
 []\T1/cmr/bx/n/10.95 Singularidad
  []
 
 
 
-[128
+[130
 pdfTeX warning (ext4): destination with the same identifier (name{table.4.13}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.669     \item \textbf
+l.671     \item \textbf
                        {PrevenciÃ³n de la DegeneraciÃ³n y Ausencia de Duplic...
 ]
 
-[129]
+[131]
 
-[130]
-Underfull \hbox (badness 10000) in paragraph at lines 707--707
+[132]
+Underfull \hbox (badness 10000) in paragraph at lines 709--709
 []\T1/cmr/bx/n/10.95 Control
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 707--707
+Underfull \hbox (badness 10000) in paragraph at lines 709--709
 []\T1/cmr/bx/n/10.95 Riqueza
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 708--708
+Underfull \hbox (badness 10000) in paragraph at lines 710--710
 []\T1/cmr/m/n/10.95 I (Sub-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 709--709
+Underfull \hbox (badness 10000) in paragraph at lines 711--711
 []\T1/cmr/m/n/10.95 II (Ba-lan-ce
  []
 
 
-Underfull \hbox (badness 5667) in paragraph at lines 709--709
+Underfull \hbox (badness 5667) in paragraph at lines 711--711
 []\T1/cmr/bx/n/10.95 4.8 / 5.0
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 710--710
+Underfull \hbox (badness 10000) in paragraph at lines 712--712
 []\T1/cmr/m/n/10.95 4.2 / 5.0
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 711--711
+Underfull \hbox (badness 10000) in paragraph at lines 713--713
 []\T1/cmr/m/n/10.95 IV (Sobre-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 711--711
+Underfull \hbox (badness 10000) in paragraph at lines 713--713
 []\T1/cmr/m/n/10.95 2.9 / 5.0
  []
 
 
 
-[131]
+[133]
 
-[132
+[134
 pdfTeX warning (ext4): destination with the same identifier (name{table.4.14}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.720     \item \textbf
+l.722     \item \textbf
                        {RÃ©gimen IV (Sobre-mutaciÃ³n, $p_m = 0.15$):} La per...
 ]
-
-[133]
-
-[134]
 
 [135]
 
@@ -2180,165 +2179,557 @@ l.720     \item \textbf
 [137]
 
 [138]
-Underfull \hbox (badness 10000) in paragraph at lines 911--911
+
+[139]
+
+[140]
+Underfull \hbox (badness 10000) in paragraph at lines 913--913
 []\T1/cmr/bx/n/10.95 Modelo $\OML/cmm/m/it/10.95 T\OT1/cmr/m/n/10.95 (\OML/cmm/
 m/it/10.95 N\OT1/cmr/m/n/10.95 )$
  []
 
 
-Underfull \hbox (badness 3471) in paragraph at lines 915--915
+Underfull \hbox (badness 3471) in paragraph at lines 917--917
 []\T1/cmr/m/n/10.95 Síntesis MI-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 917--917
+Underfull \hbox (badness 10000) in paragraph at lines 919--919
 []\T1/cmr/m/n/10.95 Algoritmo
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 917--917
+Underfull \hbox (badness 10000) in paragraph at lines 919--919
 []$\OML/cmm/m/it/10.95 GP\OT1/cmr/m/n/10.95 (0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n
 /10.95 12 +
  []
 
 
 
-[139
+[141
 pdfTeX warning (ext4): destination with the same identifier (name{figure.4.2}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.920 
+l.922 
       ]
 
-[140
+[142
 pdfTeX warning (ext4): destination with the same identifier (name{table.4.15}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.926 
+l.928 
       ]
-
-[141]
-
-[142]
 
 [143]
 
 [144]
-Underfull \hbox (badness 10000) in paragraph at lines 989--989
+
+[145]
+
+[146]
+Underfull \hbox (badness 10000) in paragraph at lines 991--991
 []\T1/cmr/bx/n/10.95 Entorno de
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 989--989
+Underfull \hbox (badness 10000) in paragraph at lines 991--991
 []\T1/cmr/bx/n/10.95 Resultado
  []
 
 
-Underfull \hbox (badness 1286) in paragraph at lines 990--990
+Underfull \hbox (badness 1286) in paragraph at lines 992--992
 []\T1/cmr/m/n/10.95 Integridad de Ca-be-ce-ra
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 990--990
+Underfull \hbox (badness 10000) in paragraph at lines 992--992
 []\T1/cmr/m/n/10.95 Parser bi-na-rio
  []
 
 
-Underfull \hbox (badness 1701) in paragraph at lines 990--990
+Underfull \hbox (badness 1701) in paragraph at lines 992--992
 []\T1/cmr/m/n/10.95 Chunks MThd
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 991--991
+Underfull \hbox (badness 10000) in paragraph at lines 993--993
 []\T1/cmr/m/n/10.95 Analizador de
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 991--991
+Underfull \hbox (badness 10000) in paragraph at lines 993--993
 []\T1/cmr/m/n/10.95 Paridad 1:1
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 991--991
+Underfull \hbox (badness 10000) in paragraph at lines 993--993
 []\T1/cmr/bx/n/10.95 100.0$ $% \T1/cmr/m/n/10.95 (0
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 992--992
+Underfull \hbox (badness 10000) in paragraph at lines 994--994
 []\T1/cmr/m/n/10.95 Cuantizador
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 992--992
+Underfull \hbox (badness 10000) in paragraph at lines 994--994
 []$\OT1/cmr/m/n/10.95 0[]$ \T1/cmr/m/n/10.95 (256
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 992--992
+Underfull \hbox (badness 10000) in paragraph at lines 994--994
 []\T1/cmr/bx/n/10.95 Exacta
  []
 
 
-Underfull \hbox (badness 1189) in paragraph at lines 993--993
+Underfull \hbox (badness 1189) in paragraph at lines 995--995
 []\T1/cmr/m/n/10.95 Símbolo a by-te
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 993--993
+Underfull \hbox (badness 10000) in paragraph at lines 995--995
 []\T1/cmr/m/n/10.95 Clamped
  []
 
 
-Underfull \hbox (badness 7308) in paragraph at lines 994--994
+Underfull \hbox (badness 7308) in paragraph at lines 996--996
 []\T1/cmr/m/n/10.95 Partitura lim-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 994--994
+Underfull \hbox (badness 10000) in paragraph at lines 996--996
 []\T1/cmr/bx/n/10.95 Óptima
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 995--995
+Underfull \hbox (badness 10000) in paragraph at lines 997--997
 []\T1/cmr/m/n/10.95 Cero pér-di-da
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 996--996
+Underfull \hbox (badness 10000) in paragraph at lines 998--998
 []\T1/cmr/m/n/10.95 AstroLab 37
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 996--996
+Underfull \hbox (badness 10000) in paragraph at lines 998--998
 []\T1/cmr/bx/n/10.95 Tiempo
  []
 
-) (./capitulo5.tex
 
-[145
+
+[147
 pdfTeX warning (ext4): destination with the same identifier (name{table.4.16}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.1 \chapter
-            {Conclusiones, Recomendaciones y Trabajo Futuro}]
-
-[146]
-Cap\'{\i }tulo 5.
-) (./tesis.bbl
-
-[147
-
-]
-Overfull \vbox (1106.74568pt too high) has occurred while \output is active []
-
-
+l.1007 
+       ]
 
 [148]
 
-[149
+[149]
+Underfull \hbox (badness 10000) in paragraph at lines 1037--1037
+[]\T1/cmr/bx/n/10.95 Software /
+ []
+
+
+Underfull \hbox (badness 6625) in paragraph at lines 1037--1037
+[]\T1/cmr/bx/n/10.95 Metadatos y
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1037--1037
+[]\T1/cmr/bx/n/10.95 Rejilla /
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1038--1038
+[]\T1/cmr/bx/n/10.95 Cockos
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1038--1038
+\T1/cmr/bx/n/10.95 REAPER
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1038--1038
+[]\T1/cmr/m/n/10.95 Automático
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1038--1038
+[]\T1/cmr/m/n/10.95 Subdivisión
+ []
+
+
+Underfull \hbox (badness 1635) in paragraph at lines 1038--1038
+[]\T1/cmr/m/n/10.95 VST3, CLAP,
+ []
+
+
+Underfull \hbox (badness 2600) in paragraph at lines 1039--1039
+[]\T1/cmr/bx/n/10.95 Steinberg Cu-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1039--1039
+[]\T1/cmr/m/n/10.95 Windows,
+ []
+
+
+Underfull \hbox (badness 1721) in paragraph at lines 1039--1039
+[]\T1/cmr/m/n/10.95 Lectura per-fec-
+ []
+
+
+Underfull \hbox (badness 1137) in paragraph at lines 1039--1039
+\T1/cmr/m/n/10.95 ta de ca-be-ce-ra
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1039--1039
+[]\T1/cmr/m/n/10.95 Alineación ab-
+ []
+
+
+Underfull \hbox (badness 1769) in paragraph at lines 1040--1040
+[]\T1/cmr/m/n/10.95 Linux, ma-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1040--1040
+[]\T1/cmr/m/n/10.95 Rejilla lim-pia,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1040--1040
+[]\T1/cmr/m/n/10.95 LV2, VST3
+ []
+
+
+Underfull \hbox (badness 1810) in paragraph at lines 1041--1041
+[]\T1/cmr/m/n/10.95 Grabado edi-to-
+ []
+
+
+Underfull \hbox (badness 4595) in paragraph at lines 1041--1041
+[]\T1/cmr/m/n/10.95 SoundFonts /
+ []
+
+
+
+[150
+pdfTeX warning (ext4): destination with the same identifier (name{table.4.17}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.1049     \item \textbf
+                        {Independencia TÃ­mbrica y OrquestaciÃ³n Diferencial...
+]
+
+[151]
+
+[152]
+
+[153]
+Underfull \hbox (badness 10000) in paragraph at lines 1086--1086
+[]\T1/cmr/bx/n/10.95 Métrica de
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1086--1086
+[]\T1/cmr/bx/n/10.95 Línea Ba-se
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1086--1086
+[]\T1/cmr/bx/n/10.95 Arquitectura
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1086--1086
+[]\T1/cmr/bx/n/10.95 Diferencial /
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1087--1087
+[]\T1/cmr/m/n/10.95 Adherencia Dia-
+ []
+
+
+Underfull \hbox (badness 1132) in paragraph at lines 1087--1087
+[]$\OMS/cmsy/m/n/10.95 ^^@\OT1/cmr/m/n/10.95 100\OML/cmm/m/it/10.95 :\OT1/cmr/m
+/n/10.95 0 %[]$ \T1/cmr/m/n/10.95 (Pu-re-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1088--1088
+[]\T1/cmr/m/n/10.95 Movimiento
+ []
+
+
+Underfull \hbox (badness 5771) in paragraph at lines 1089--1089
+[]\T1/cmr/m/n/10.95 Saltos no re-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1090--1090
+[]\T1/cmr/m/n/10.95 Infracciones
+ []
+
+
+Underfull \hbox (badness 3989) in paragraph at lines 1091--1091
+[]\T1/cmr/m/n/10.95 Control $\OML/cmm/m/it/10.95 C[]$
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1091--1091
+[]$\OT1/cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 0 %[]$ \T1/cmr/m
+/n/10.95 (In-de-ter-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1091--1091
+[]\T1/cmr/m/n/10.95 Control to-tal
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1092--1092
+[]\T1/cmr/m/n/10.95 Aceleración
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1093--1093
+[]\T1/cmr/m/n/10.95 Integridad For-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1093--1093
+[]\T1/cmr/m/n/10.95 Paridad even-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1093--1093
+\T1/cmr/m/n/10.95 tos No-te
+ []
+
+
+
+[154
+pdfTeX warning (ext4): destination with the same identifier (name{table.4.18}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.1100 
+       ]
+
+[155]
+
+[156]
+
+[157]
+
+[158]
+
+[159]
+
+[160]
+Underfull \hbox (badness 2689) in paragraph at lines 1191--1191
+[]\T1/cmr/bx/n/10.95 Estadístico $\OML/cmm/m/it/10.95 t$
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1191--1191
+[]\T1/cmr/bx/n/10.95 Estadístico
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1191--1191
+\OML/cmm/m/it/10.95 W$ \T1/cmr/bx/n/10.95 (Wil-co-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1191--1191
+[]\T1/cmr/bx/n/10.95 Decisión
+ []
+
+
+Underfull \hbox (badness 2698) in paragraph at lines 1192--1192
+[]\T1/cmr/m/n/10.95 Adherencia Dia-tó-ni-ca
+ []
+
+
+Underfull \hbox (badness 2393) in paragraph at lines 1194--1194
+[]\T1/cmr/m/n/10.95 Resolución de Sal-tos
+ []
+
+
+
+[161
+pdfTeX warning (ext4): destination with the same identifier (name{table.4.19}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.1208     \item \textbf
+                        {Eficiencia AlgorÃ­tmica y Escalabilidad Lineal:} La...
+]
+
+[162]) (./capitulo5.tex
+
+[163]
+Cap\'{\i }tulo 5.
+
+
+[164
+
+]
+
+[165]
+
+[166]
+
+[167]
+Underfull \hbox (badness 7667) in paragraph at lines 67--67
+[]\T1/cmr/m/n/10.95 Adherencia dia-tó-ni-ca
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 67--67
+\T1/cmr/m/n/10.95 con-trol mo-dal/tonal
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 67--67
+\T1/cmr/m/n/10.95 del $\OT1/cmr/m/n/10.95 100\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/
+10.95 0 %[]$\T1/cmr/m/n/10.95 , la-ten-cia
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 67--67
+[]\T1/cmr/bx/n/10.95 Cumplido
+ []
+
+
+Underfull \hbox (badness 2990) in paragraph at lines 68--68
+\T1/cmr/m/n/10.95 For-ma-li-zar ma-te-má-ti-ca-
+ []
+
+
+Underfull \hbox (badness 2426) in paragraph at lines 68--68
+\T1/cmr/m/n/10.95 men-te el al-go-rit-mo de
+ []
+
+
+Underfull \hbox (badness 2951) in paragraph at lines 68--68
+[]\T1/cmr/m/n/10.95 Compresión de es-ta-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 68--68
+[]\T1/cmr/m/n/10.95 Formalización ana-lí-ti-ca
+ []
+
+
+Underfull \hbox (badness 1546) in paragraph at lines 68--68
+\T1/cmr/m/n/10.95 en Cap. 3; com-pre-sión
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 68--68
+\OT1/cmr/m/n/10.95 18\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 3\OMS/cmsy/m/n/10.
+95 ^^B$\T1/cmr/m/n/10.95 ; con-ver-gen-cia
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 68--68
+[]\T1/cmr/bx/n/10.95 Cumplido
+ []
+
+
+Underfull \hbox (badness 1371) in paragraph at lines 69--69
+\T1/cmr/m/n/10.95 Im-ple-men-tar el sis-te-ma
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 69--69
+[]\T1/cmr/m/n/10.95 Módulos en
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 69--69
+\T1/cmr/m/n/10.95 Python/TensorFlow;
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 69--69
+\T1/cmr/m/n/10.95 pa-ri-dad No-te On/Off
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 69--69
+[]\T1/cmr/bx/n/10.95 Cumplido
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 70--70
+[]\T1/cmr/m/n/10.95 Pruebas es-ta-dís-ti-cas
+ []
+
+
+Underfull \hbox (badness 1810) in paragraph at lines 70--70
+\T1/cmr/m/n/10.95 pa-rea-das fren-te a la
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 70--70
+[]\T1/cmr/bx/n/10.95 Cumplido
+ []
+
+
+
+[168]
+
+[169
+pdfTeX warning (ext4): destination with the same identifier (name{table.5.1}) h
+as been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.75 
+     ]
+
+[170]
+
+[171]
+
+[172]
+
+[173]
+
+[174]
+
+[175]
+
+[176]
+
+[177]
+
+[178]
+
+[179]
+
+[180]
+
+[181]
+
+[182]) (./tesis.bbl
+
+[183]
+
+[184
 
 ]
 Underfull \hbox (badness 10000) in paragraph at lines 100--107
@@ -2360,31 +2751,33 @@ Underfull \hbox (badness 10000) in paragraph at lines 100--107
 
 
 
-[150]
+[185]
 
-[151]
+[186]
 
-[152]
+[187]
 
-[153]
+[188]
 
-[154]
+[189]
 
-[155]
+[190]
 
-[156]
+[191]
 
-[157]
+[192]
 
-[158]
+[193]
 Underfull \hbox (badness 1418) in paragraph at lines 636--642
 []\T1/cmr/m/n/12 Arturia.  As-tro-lab: Avant-garde sta-ge key-board.  []$\T1/cm
 tt/m/n/12 https : / / www . arturia . com /
  []
 
-)
 
-[159] (./tesis.aux
+
+[194])
+
+[195] (./tesis.aux
 LaTeX Info: Redefining \. on input line 7.
 LaTeX Info: Redefining \% on input line 7.
 )
@@ -2397,53 +2790,54 @@ L3 programming layer <2025-01-18>
 LaTeX Warning: There were multiply-defined labels.
 
 Package rerunfilecheck Info: File `tesis.out' has not changed.
-(rerunfilecheck)             Checksum: 124F0A26D6F66998F140C523CCC6F52C;35160.
+(rerunfilecheck)             Checksum: 760040F9874A96FCADFA9F4751F5F9E6;36080.
  ) 
 Here is how much of TeX's memory you used:
- 26383 strings out of 475075
- 503103 string characters out of 5763586
- 944449 words of memory out of 5000000
- 48326 multiletter control sequences out of 15000+600000
- 584943 words of font info for 99 fonts, out of 8000000 for 9000
+ 26490 strings out of 475075
+ 504169 string characters out of 5763586
+ 945741 words of memory out of 5000000
+ 48335 multiletter control sequences out of 15000+600000
+ 585642 words of font info for 100 fonts, out of 8000000 for 9000
  62 hyphenation exceptions out of 8191
  84i,15n,91p,1344b,847s stack positions out of 10000i,1000n,20000p,200000b,200000s
- </home/zhiker/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecit1200.60
-0pk> </home/zhiker/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm0700.
-600pk> </home/zhiker/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt109
-5.600pk> </home/zhiker/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1
-000.600pk> </home/zhiker/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecr
-m0600.600pk> </home/zhiker/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/e
-cbx0800.600pk> </home/zhiker/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec
-/ecti1095.600pk> </home/zhiker/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/
-ec/ecrm1095.600pk> </home/zhiker/.texlive2025/texmf-var/fonts/pk/ljfour/jknappe
-n/ec/ecbx1095.600pk> </home/zhiker/.texlive2025/texmf-var/fonts/pk/ljfour/jknap
-pen/ec/ecrm0800.600pk> </home/zhiker/.texlive2025/texmf-var/fonts/pk/ljfour/jkn
-appen/ec/ectt1200.600pk> </home/zhiker/.texlive2025/texmf-var/fonts/pk/ljfour/j
-knappen/ec/ecbx1440.600pk> </home/zhiker/.texlive2025/texmf-var/fonts/pk/ljfour
-/jknappen/ec/ecbx1728.600pk> </home/zhiker/.texlive2025/texmf-var/fonts/pk/ljfo
-ur/jknappen/ec/ecbx2488.600pk> </home/zhiker/.texlive2025/texmf-var/fonts/pk/lj
-four/jknappen/ec/ecti1200.600pk> </home/zhiker/.texlive2025/texmf-var/fonts/pk/
-ljfour/jknappen/ec/ecbx1200.600pk> </home/zhiker/.texlive2025/texmf-var/fonts/p
-k/ljfour/jknappen/ec/ecrm1200.600pk></usr/share/texlive/texmf-dist/fonts/type1/
-public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public
-/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfo
-nts/cm/cmbx8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/
-cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10
-.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb><
-/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/sh
-are/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/tex
-live/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/te
-xmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dis
-t/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist/fonts/
-type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/pu
-blic/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/a
-msfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts
-/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbol
-s/msbm10.pfb>
-Output written on tesis.pdf (159 pages, 18400890 bytes).
+ </home/zhiker/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbi1200.60
+0pk> </home/zhiker/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecit1200.
+600pk> </home/zhiker/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm070
+0.600pk> </home/zhiker/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1
+095.600pk> </home/zhiker/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecr
+m1000.600pk> </home/zhiker/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/e
+crm0600.600pk> </home/zhiker/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec
+/ecbx0800.600pk> </home/zhiker/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/
+ec/ecti1095.600pk> </home/zhiker/.texlive2025/texmf-var/fonts/pk/ljfour/jknappe
+n/ec/ecrm1095.600pk> </home/zhiker/.texlive2025/texmf-var/fonts/pk/ljfour/jknap
+pen/ec/ecbx1095.600pk> </home/zhiker/.texlive2025/texmf-var/fonts/pk/ljfour/jkn
+appen/ec/ecrm0800.600pk> </home/zhiker/.texlive2025/texmf-var/fonts/pk/ljfour/j
+knappen/ec/ectt1200.600pk> </home/zhiker/.texlive2025/texmf-var/fonts/pk/ljfour
+/jknappen/ec/ecbx1440.600pk> </home/zhiker/.texlive2025/texmf-var/fonts/pk/ljfo
+ur/jknappen/ec/ecbx1728.600pk> </home/zhiker/.texlive2025/texmf-var/fonts/pk/lj
+four/jknappen/ec/ecbx2488.600pk> </home/zhiker/.texlive2025/texmf-var/fonts/pk/
+ljfour/jknappen/ec/ecti1200.600pk> </home/zhiker/.texlive2025/texmf-var/fonts/p
+k/ljfour/jknappen/ec/ecbx1200.600pk> </home/zhiker/.texlive2025/texmf-var/fonts
+/pk/ljfour/jknappen/ec/ecrm1200.600pk></usr/share/texlive/texmf-dist/fonts/type
+1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/publ
+ic/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/ams
+fonts/cm/cmbx8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/c
+m/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi
+10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb
+></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/
+share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/t
+exlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/
+texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist/font
+s/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/
+public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public
+/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfon
+ts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symb
+ols/msbm10.pfb>
+Output written on tesis.pdf (195 pages, 18493919 bytes).
 PDF statistics:
- 2973 PDF objects out of 2984 (max. 8388607)
- 1902 compressed objects within 20 object streams
- 597 named destinations out of 1000 (max. 500000)
+ 3289 PDF objects out of 3580 (max. 8388607)
+ 2142 compressed objects within 22 object streams
+ 694 named destinations out of 1000 (max. 500000)
  871 words of extra memory for PDF output out of 10000 (max. 10000000)
 

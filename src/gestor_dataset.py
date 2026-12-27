@@ -133,6 +133,24 @@ def listar_archivos_midi():
     archivos.sort()
     return archivos
 
+def obtener_info_archivos_midi():
+    """
+    Retorna información estructurada de todos los archivos MIDI en DATOS_DIR:
+    nombre de archivo, tamaño en KB y ruta completa en disco.
+    """
+    ensure_dataset_dir()
+    archivos = listar_archivos_midi()
+    info = []
+    for f in archivos:
+        fpath = os.path.join(DATOS_DIR, f)
+        size_kb = os.path.getsize(fpath) / 1024.0
+        info.append({
+            'archivo': f,
+            'tamano_kb': size_kb,
+            'fpath': fpath
+        })
+    return info
+
 def obtener_estadisticas_dataset(root_note='C', scale_type='major'):
     """
     Analiza todos los archivos del dataset y calcula estadísticas:

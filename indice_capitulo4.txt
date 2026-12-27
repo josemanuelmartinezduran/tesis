@@ -1,7 +1,7 @@
 Capítulo 4: Resultados Experimentales y Análisis
 
 4.1 Configuración Experimental y Entorno de Evaluación
-    4.1.1 Caracterización del corpus musical de prueba (Conciertos de violín de Bach y piezas seleccionadas)
+    4.1.1 Caracterización del corpus musical de prueba: Selección de obras para instrumentos solistas
     4.1.2 Entorno de ejecución: Plataforma de hardware, software y configuración de hiperparámetros
     4.1.3 Definición de escenarios de prueba y modelos de referencia (Línea base vs. Arquitectura híbrida)
     4.1.4 Métricas objetivas de evaluación (Tasa de error armónico, entropía melódica y convergencia)

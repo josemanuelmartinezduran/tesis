@@ -26,6 +26,8 @@ SRC_DIR = os.path.dirname(os.path.abspath(__file__))
 if SRC_DIR not in sys.path:
     sys.path.insert(0, SRC_DIR)
 
+import math
+import mido
 import procesador_midi as midi_proc
 import constructor_red as net_builder
 import filtro_arbol_decision as dt_filter
@@ -35,6 +37,7 @@ import optimizador_genetico as genetic_opt
 import gestor_dataset
 import procesador_tradicional
 import modelo_tradicional
+import generar_graficas_capitulo4
 
 # Paleta de Colores Moderna (Slate Dark Theme)
 BG_MAIN = "#181825"
@@ -83,6 +86,11 @@ class TesisMusicalApp(tk.Tk):
         self.current_trad_matrix = None
         self.current_trad_melody = None
         self.is_training_trad = False
+
+        # Variables de estado de contrapunto y cantus firmus
+        self.current_cf_pitches = None
+        self.custom_cf_path = None
+        self.is_generating_graphs = False
 
         self._configure_styles()
         self._build_header()
@@ -658,61 +666,159 @@ class TesisMusicalApp(tk.Tk):
         paned = ttk.PanedWindow(self.tab2, orient='horizontal')
         paned.pack(fill='both', expand=True, padx=10, pady=10)
 
-        # Panel Izquierdo: Inspección de Arquitectura
+        # Panel Izquierdo: Inspección de Arquitectura y Persistencia
         left_card = ttk.Frame(paned, style='Card.TFrame', padding=12)
         paned.add(left_card, weight=1)
 
         ttk.Label(left_card, text="Arquitectura Neuronal Paramétrica", style='Title.TLabel').pack(anchor='w', pady=(0, 6))
 
         self.txt_arch = tk.Text(left_card, bg=BG_INPUT, fg=FG_TEXT, font=('Consolas', 9),
-                                height=14, relief='flat', padx=8, pady=8)
-        self.txt_arch.pack(fill='both', expand=True, pady=(0, 8))
+                                height=12, relief='flat', padx=8, pady=8)
+        self.txt_arch.pack(fill='both', expand=True, pady=(0, 6))
 
         btn_row_arch = ttk.Frame(left_card, style='Card.TFrame')
         btn_row_arch.pack(fill='x', pady=2)
         ttk.Button(btn_row_arch, text="🔄 Recargar Tensor", command=self._recargar_texto_arquitectura).pack(side='left', expand=True, fill='x', padx=2)
         ttk.Button(btn_row_arch, text="💾 Guardar Cambios", command=self._guardar_texto_arquitectura).pack(side='right', expand=True, fill='x', padx=2)
 
+        # Sección de Persistencia de Modelos TensorFlow (.keras / .h5)
+        ttk.Separator(left_card, orient='horizontal').pack(fill='x', pady=8)
+        ttk.Label(left_card, text="Persistencia del Modelo TensorFlow", style='Title.TLabel').pack(anchor='w', pady=(0, 4))
+
+        btn_model_io = ttk.Frame(left_card, style='Card.TFrame')
+        btn_model_io.pack(fill='x', pady=2)
+        ttk.Button(btn_model_io, text="💾 Guardar Modelo (.keras)...", style='Warning.TButton',
+                   command=self._guardar_modelo_tensorflow_manual).pack(side='left', expand=True, fill='x', padx=2)
+        ttk.Button(btn_model_io, text="📂 Cargar Modelo...",
+                   command=self._cargar_modelo_manual).pack(side='right', expand=True, fill='x', padx=2)
+
+        self.lbl_active_model_info = tk.Label(
+            left_card,
+            text="Modelo Activo: modelo_melodias.keras",
+            bg=BG_INPUT, fg=FG_TEXT, font=('Helvetica', 8), padx=6, pady=4, relief='flat', anchor='w'
+        )
+        self.lbl_active_model_info.pack(fill='x', pady=(4, 0))
+
         # Panel Derecho: Centro de Entrenamiento
         right_card = ttk.Frame(paned, style='Card.TFrame', padding=12)
-        paned.add(right_card, weight=1)
+        paned.add(right_card, weight=2)
 
-        ttk.Label(right_card, text="Entrenamiento del Núcleo Generativo (LSTM / Conv1D)", style='Title.TLabel').pack(anchor='w', pady=(0, 10))
+        ttk.Label(right_card, text="Entrenamiento del Núcleo Híbrido (Matrices Relativas)", style='Title.TLabel').pack(anchor='w', pady=(0, 6))
+
+        # Selector de Dataset: Todas las piezas vs Selección de piezas específicas
+        dataset_box = ttk.LabelFrame(right_card, text="Selección de Piezas MIDI para Entrenamiento", padding=6)
+        dataset_box.pack(fill='x', pady=(0, 6))
+
+        mode_row = ttk.Frame(dataset_box)
+        mode_row.pack(fill='x', pady=(0, 4))
+        self.train_dataset_mode = tk.StringVar(value="all")
+        rb_all = ttk.Radiobutton(mode_row, text="Usar TODAS las piezas del dataset",
+                                 variable=self.train_dataset_mode, value="all",
+                                 command=self._on_train_dataset_mode_changed)
+        rb_all.pack(side='left', padx=(0, 10))
+        rb_sel = ttk.Radiobutton(mode_row, text="Seleccionar piezas específicas (Multi-selección)",
+                                 variable=self.train_dataset_mode, value="selected",
+                                 command=self._on_train_dataset_mode_changed)
+        rb_sel.pack(side='left')
+
+        # Tabla multi-selección de MIDIs
+        tree_frame = ttk.Frame(dataset_box)
+        tree_frame.pack(fill='x', pady=2)
+        self.tree_train_midi = ttk.Treeview(tree_frame, columns=('archivo', 'tamano'), show='headings', height=5, selectmode='extended')
+        self.tree_train_midi.heading('archivo', text='Archivo MIDI en datos_entrada/')
+        self.tree_train_midi.heading('tamano', text='Tamaño (KB)')
+        self.tree_train_midi.column('archivo', width=280)
+        self.tree_train_midi.column('tamano', width=80, anchor='e')
+
+        scroll_train = ttk.Scrollbar(tree_frame, orient='vertical', command=self.tree_train_midi.yview)
+        self.tree_train_midi.configure(yscrollcommand=scroll_train.set)
+        self.tree_train_midi.pack(side='left', fill='x', expand=True)
+        scroll_train.pack(side='right', fill='y')
+        self.tree_train_midi.bind('<<TreeviewSelect>>', self._on_tree_train_select)
+
+        # Botones auxiliares de selección
+        sel_btn_row = ttk.Frame(dataset_box)
+        sel_btn_row.pack(fill='x', pady=(4, 0))
+        ttk.Button(sel_btn_row, text="☑ Seleccionar Todas", command=self._seleccionar_todos_train_midi).pack(side='left', padx=2)
+        ttk.Button(sel_btn_row, text="☐ Deseleccionar", command=self._deseleccionar_train_midi).pack(side='left', padx=2)
+        ttk.Button(sel_btn_row, text="🔄 Actualizar Lista", command=self._actualizar_lista_train_midi).pack(side='left', padx=2)
+
+        self.lbl_train_selection_info = ttk.Label(sel_btn_row, text="Modo: Dataset completo", style='Card.TLabel')
+        self.lbl_train_selection_info.pack(side='right', padx=4)
 
         # Controles de Hiperparámetros
         params_grid = ttk.Frame(right_card, style='Card.TFrame')
-        params_grid.pack(fill='x', pady=(0, 10))
+        params_grid.pack(fill='x', pady=(4, 6))
 
-        ttk.Label(params_grid, text="Épocas de Entrenamiento:", style='Card.TLabel').grid(row=0, column=0, sticky='w', pady=4)
+        ttk.Label(params_grid, text="Épocas:", style='Card.TLabel').grid(row=0, column=0, sticky='w', pady=2)
         self.slider_epochs = tk.Scale(params_grid, from_=5, to=100, orient='horizontal',
                                       bg=BG_CARD, fg=FG_TEXT, highlightthickness=0, troughcolor=BG_INPUT)
         self.slider_epochs.set(30)
-        self.slider_epochs.grid(row=0, column=1, sticky='we', padx=8)
+        self.slider_epochs.grid(row=0, column=1, sticky='we', padx=6)
 
-        ttk.Label(params_grid, text="Tamaño del Batch:", style='Card.TLabel').grid(row=1, column=0, sticky='w', pady=4)
-        self.combo_batch = ttk.Combobox(params_grid, values=[8, 16, 32, 64], state='readonly', width=10)
+        ttk.Label(params_grid, text="Batch Size:", style='Card.TLabel').grid(row=0, column=2, sticky='w', pady=2, padx=(10, 0))
+        self.combo_batch = ttk.Combobox(params_grid, values=[8, 16, 32, 64], state='readonly', width=6)
         self.combo_batch.set(16)
-        self.combo_batch.grid(row=1, column=1, sticky='w', padx=8)
+        self.combo_batch.grid(row=0, column=3, sticky='w', padx=4)
 
         # Botones de Acción de Entrenamiento
         btn_train_row = ttk.Frame(right_card, style='Card.TFrame')
-        btn_train_row.pack(fill='x', pady=6)
-        self.btn_train = ttk.Button(btn_train_row, text="🚀 Iniciar Entrenamiento con Dataset Ampliado",
+        btn_train_row.pack(fill='x', pady=4)
+        self.btn_train = ttk.Button(btn_train_row, text="🚀 Entrenar Red Neuronal (Matrices Relativas)",
                                     style='Success.TButton', command=self._iniciar_entrenamiento_hilo)
         self.btn_train.pack(side='left', expand=True, fill='x', padx=2)
-        ttk.Button(btn_train_row, text="📂 Cargar Modelo Guardado", command=self._cargar_modelo_manual).pack(side='right', padx=2)
+        ttk.Button(btn_train_row, text="💾 Guardar Modelo...", style='Warning.TButton',
+                   command=self._guardar_modelo_tensorflow_manual).pack(side='left', padx=2)
+        ttk.Button(btn_train_row, text="📂 Cargar", command=self._cargar_modelo_manual).pack(side='left', padx=2)
 
         # Barra de progreso
         self.progress_bar = ttk.Progressbar(right_card, mode='determinate')
-        self.progress_bar.pack(fill='x', pady=6)
+        self.progress_bar.pack(fill='x', pady=4)
 
         # Consola de logs de entrenamiento
-        ttk.Label(right_card, text="Registro de Entrenamiento en Tiempo Real:", style='Card.TLabel').pack(anchor='w', pady=(4, 2))
-        self.txt_train_log = tk.Text(right_card, bg=BG_INPUT, fg=FG_TEXT, font=('Consolas', 9),
-                                     height=12, relief='flat', padx=8, pady=8)
+        ttk.Label(right_card, text="Registro de Entrenamiento y Conversión Relativa [pc, dur, deg, int]:", style='Card.TLabel').pack(anchor='w', pady=(2, 2))
+        self.txt_train_log = tk.Text(right_card, bg=BG_INPUT, fg=FG_TEXT, font=('Consolas', 8),
+                                     height=8, relief='flat', padx=8, pady=6)
         self.txt_train_log.pack(fill='both', expand=True)
 
         self._recargar_texto_arquitectura()
+        self._actualizar_lista_train_midi()
+
+    def _actualizar_lista_train_midi(self):
+        for item in self.tree_train_midi.get_children():
+            self.tree_train_midi.delete(item)
+        info = gestor_dataset.obtener_info_archivos_midi()
+        for item in info:
+            self.tree_train_midi.insert('', 'end', values=(item['archivo'], f"{item['tamano_kb']:.1f}"))
+        self._update_train_selection_label()
+
+    def _seleccionar_todos_train_midi(self):
+        self.train_dataset_mode.set("selected")
+        children = self.tree_train_midi.get_children()
+        self.tree_train_midi.selection_set(children)
+        self._update_train_selection_label()
+
+    def _deseleccionar_train_midi(self):
+        children = self.tree_train_midi.get_children()
+        self.tree_train_midi.selection_remove(children)
+        self._update_train_selection_label()
+
+    def _on_tree_train_select(self, event=None):
+        if self.train_dataset_mode.get() != "selected":
+            self.train_dataset_mode.set("selected")
+        self._update_train_selection_label()
+
+    def _on_train_dataset_mode_changed(self):
+        self._update_train_selection_label()
+
+    def _update_train_selection_label(self):
+        mode = self.train_dataset_mode.get()
+        total = len(self.tree_train_midi.get_children())
+        if mode == "all":
+            self.lbl_train_selection_info.config(text=f"Modo: Todas las piezas ({total} MIDIs)")
+        else:
+            sel_count = len(self.tree_train_midi.selection())
+            self.lbl_train_selection_info.config(text=f"Seleccionadas: {sel_count} de {total} MIDIs")
 
     def _recargar_texto_arquitectura(self):
         if os.path.exists(melody_gen.DEFAULT_ARCH_FILE):
@@ -733,6 +839,8 @@ class TesisMusicalApp(tk.Tk):
                 import tensorflow as tf
                 self.active_model = tf.keras.models.load_model(melody_gen.DEFAULT_MODEL_PATH)
                 self.header_badge.config(text="Modelo Activo: modelo_melodias.keras", fg=ACCENT_GREEN)
+                if hasattr(self, 'lbl_active_model_info'):
+                    self.lbl_active_model_info.config(text="Modelo Activo: modelo_melodias.keras")
                 self.set_status("Modelo neuronal previamente entrenado cargado exitosamente.")
             except Exception as e:
                 self.header_badge.config(text="Modelo No Inicializado", fg=ACCENT_YELLOW)
@@ -741,28 +849,84 @@ class TesisMusicalApp(tk.Tk):
 
     def _cargar_modelo_manual(self):
         filepath = filedialog.askopenfilename(
-            title="Cargar Modelo Keras",
-            filetypes=[("Modelos Keras", "*.keras *.h5")]
+            title="Cargar Modelo TensorFlow / Keras",
+            filetypes=[("Modelos Keras / TensorFlow", "*.keras *.h5"), ("Todos los archivos", "*.*")]
         )
         if filepath:
             try:
                 import tensorflow as tf
                 self.active_model = tf.keras.models.load_model(filepath)
-                self.header_badge.config(text=f"Modelo: {os.path.basename(filepath)}", fg=ACCENT_GREEN)
-                messagebox.showinfo("Éxito", f"Modelo cargado desde: {filepath}")
+                bname = os.path.basename(filepath)
+                self.header_badge.config(text=f"Modelo: {bname}", fg=ACCENT_GREEN)
+                if hasattr(self, 'lbl_active_model_info'):
+                    self.lbl_active_model_info.config(text=f"Modelo Activo: {bname}")
+                messagebox.showinfo("Éxito", f"Modelo TensorFlow cargado exitosamente desde:\n{filepath}")
+                self.set_status(f"Modelo cargado: {bname}")
             except Exception as e:
                 messagebox.showerror("Error", f"No se pudo cargar el modelo: {e}")
+
+    def _guardar_modelo_tensorflow_manual(self):
+        if self.active_model is None:
+            if os.path.exists(melody_gen.DEFAULT_MODEL_PATH):
+                try:
+                    import tensorflow as tf
+                    self.active_model = tf.keras.models.load_model(melody_gen.DEFAULT_MODEL_PATH)
+                except Exception:
+                    pass
+        if self.active_model is None:
+            messagebox.showwarning(
+                "Atención",
+                "No hay ningún modelo neuronal cargado o entrenado en memoria.\nEntrena un modelo o carga uno existente primero."
+            )
+            return
+
+        filepath = filedialog.asksaveasfilename(
+            title="Guardar Modelo TensorFlow",
+            defaultextension=".keras",
+            filetypes=[("Modelo Keras / TensorFlow", "*.keras"), ("Modelo HDF5", "*.h5"), ("Todos los archivos", "*.*")],
+            initialfile="modelo_melodias_hibrido.keras"
+        )
+        if filepath:
+            try:
+                saved = melody_gen.save_tensorflow_model(self.active_model, filepath)
+                bname = os.path.basename(saved)
+                self.header_badge.config(text=f"Modelo: {bname}", fg=ACCENT_GREEN)
+                if hasattr(self, 'lbl_active_model_info'):
+                    self.lbl_active_model_info.config(text=f"Modelo Guardado: {bname}")
+                messagebox.showinfo(
+                    "Modelo Guardado",
+                    f"El modelo de TensorFlow se guardó exitosamente en:\n{saved}"
+                )
+                self.set_status(f"Modelo TensorFlow guardado en: {bname}")
+            except Exception as e:
+                messagebox.showerror("Error al Guardar Modelo", f"No se pudo guardar el modelo: {e}")
 
     def _iniciar_entrenamiento_hilo(self):
         if self.is_training:
             return
+
+        mode = self.train_dataset_mode.get()
+        selected_files = None
+        if mode == "selected":
+            sel_items = self.tree_train_midi.selection()
+            if not sel_items:
+                messagebox.showwarning(
+                    "Selección requerida",
+                    "Por favor selecciona al menos un archivo MIDI de la lista o activa la opción 'Usar TODAS las piezas'."
+                )
+                return
+            selected_files = [self.tree_train_midi.item(it)['values'][0] for it in sel_items]
+
         self.is_training = True
         self.btn_train.config(state='disabled')
         epochs = int(self.slider_epochs.get())
         batch_size = int(self.combo_batch.get())
 
         self.txt_train_log.delete('1.0', tk.END)
-        self.txt_train_log.insert(tk.END, f"Iniciando entrenamiento por {epochs} épocas (Batch: {batch_size})...\n")
+        desc_modo = f"{len(selected_files)} piezas seleccionadas" if selected_files else "TODAS las piezas del dataset"
+        self.txt_train_log.insert(tk.END, f"=== INICIANDO ENTRENAMIENTO DEL NÚCLEO HÍBRIDO ===\n")
+        self.txt_train_log.insert(tk.END, f"Modo de selección: {desc_modo}\n")
+        self.txt_train_log.insert(tk.END, f"Configuración: {epochs} épocas | Batch: {batch_size} | Ventanas relativas [pc, dur, deg, int]\n\n")
 
         def _log_callback(ep, total, loss, val_loss):
             pct = (ep / total) * 100
@@ -775,11 +939,19 @@ class TesisMusicalApp(tk.Tk):
                 model = melody_gen.train_model(
                     epochs=epochs,
                     batch_size=batch_size,
-                    callback=_log_callback
+                    callback=_log_callback,
+                    selected_files=selected_files,
+                    log_callback=lambda m: self.after(0, lambda: self._append_train_log(m + "\n"))
                 )
                 self.active_model = model
-                self.after(0, lambda: self.header_badge.config(text="Modelo: Recién Entrenado", fg=ACCENT_GREEN))
-                self.after(0, lambda: messagebox.showinfo("Entrenamiento Finalizado", "El modelo se entrenó y guardó con éxito."))
+                self.after(0, lambda: self.header_badge.config(text="Modelo: Recién Entrenado (Matrices Relativas)", fg=ACCENT_GREEN))
+                if hasattr(self, 'lbl_active_model_info'):
+                    self.after(0, lambda: self.lbl_active_model_info.config(text="Modelo Activo: modelo_melodias.keras"))
+                self.after(0, lambda: messagebox.showinfo(
+                    "Entrenamiento Finalizado",
+                    f"El modelo neuronal híbrido se ha entrenado con éxito sobre las matrices relativas.\n"
+                    f"Guardado automáticamente en: {melody_gen.DEFAULT_MODEL_PATH}"
+                ))
             except Exception as e:
                 self.after(0, lambda: messagebox.showerror("Error de Entrenamiento", str(e)))
             finally:
@@ -793,81 +965,112 @@ class TesisMusicalApp(tk.Tk):
         self.txt_train_log.see(tk.END)
 
     # =========================================================================
-    # TAB 3: GENERACIÓN Y FILTROS DETERMINISTAS (ÁRBOL DE DECISIÓN)
+    # =========================================================================
+    # TAB 4: GENERACIÓN Y FILTROS DETERMINISTAS DE CONTRAPUNTO (FUX 4 ESPECIES)
     # =========================================================================
     def _init_tab3(self):
         paned = ttk.PanedWindow(self.tab3, orient='horizontal')
         paned.pack(fill='both', expand=True, padx=10, pady=10)
 
-        # Panel Izquierdo: Parámetros del Filtro Armónico
+        # Panel Izquierdo: Parámetros del Filtro Armónico y Contrapunto
         left_card = ttk.Frame(paned, style='Card.TFrame', padding=12)
         paned.add(left_card, weight=1)
 
-        ttk.Label(left_card, text="Parámetros Musicales y Filtros", style='Title.TLabel').pack(anchor='w', pady=(0, 8))
+        ttk.Label(left_card, text="Parámetros Musicales y Contrapunto (Fux)", style='Title.TLabel').pack(anchor='w', pady=(0, 6))
 
         # Formulario de parámetros
         f_grid = ttk.Frame(left_card, style='Card.TFrame')
-        f_grid.pack(fill='x', pady=4)
+        f_grid.pack(fill='x', pady=2)
 
         # Tónica
-        ttk.Label(f_grid, text="Tónica Tonal:", style='Card.TLabel').grid(row=0, column=0, sticky='w', pady=4)
+        ttk.Label(f_grid, text="Tónica Tonal:", style='Card.TLabel').grid(row=0, column=0, sticky='w', pady=3)
         self.combo_tonic = ttk.Combobox(f_grid, values=[f"{i+1}: {NOTE_NAMES[i]}" for i in range(12)],
-                                        state='readonly', width=14)
+                                        state='readonly', width=16)
         self.combo_tonic.set("1: C")
         self.combo_tonic.grid(row=0, column=1, sticky='w', padx=6)
 
         # Modo Griego
-        ttk.Label(f_grid, text="Modo Griego:", style='Card.TLabel').grid(row=1, column=0, sticky='w', pady=4)
+        ttk.Label(f_grid, text="Modo Griego:", style='Card.TLabel').grid(row=1, column=0, sticky='w', pady=3)
         self.combo_mode = ttk.Combobox(f_grid, values=MODE_NAMES, state='readonly', width=18)
         self.combo_mode.set(MODE_NAMES[1]) # Dórico por defecto
         self.combo_mode.grid(row=1, column=1, sticky='w', padx=6)
 
+        # Especie de Contrapunto de Fux
+        ttk.Label(f_grid, text="Especie de Fux:", style='Card.TLabel').grid(row=2, column=0, sticky='w', pady=3)
+        self.combo_species = ttk.Combobox(f_grid, values=[f"{k}: {v}" for k, v in dt_filter.NOMBRES_ESPECIES.items()],
+                                          state='readonly', width=22)
+        self.combo_species.set(f"5: {dt_filter.NOMBRES_ESPECIES[5]}")
+        self.combo_species.grid(row=2, column=1, sticky='w', padx=6)
+
+        # Cantus Firmus (Voz de Bajo)
+        ttk.Label(f_grid, text="Cantus Firmus:", style='Card.TLabel').grid(row=3, column=0, sticky='w', pady=3)
+        cf_sel_box = ttk.Frame(f_grid, style='Card.TFrame')
+        cf_sel_box.grid(row=3, column=1, sticky='w', padx=6)
+        self.combo_cf_source = ttk.Combobox(cf_sel_box, values=["Bajo Funcional Automático", "Cargar Archivo MIDI..."],
+                                            state='readonly', width=15)
+        self.combo_cf_source.set("Bajo Funcional Automático")
+        self.combo_cf_source.pack(side='left')
+        self.combo_cf_source.bind('<<ComboboxSelected>>', self._on_cf_source_changed)
+
+        self.btn_load_cf = ttk.Button(cf_sel_box, text="📁", width=3, command=self._cargar_cf_midi_gui)
+        self.btn_load_cf.pack(side='left', padx=(3, 0))
+
+        # Indicador de Cantus Firmus
+        self.lbl_cf_status = tk.Label(left_card, text="Voz de Bajo: Progresión diatónica funcional (I-IV-V-I)",
+                                      bg=BG_CARD, fg=FG_MUTED, font=('Helvetica', 8), anchor='w')
+        self.lbl_cf_status.pack(fill='x', pady=(2, 6))
+
         # Separador de reglas de contrapunto
         sep = ttk.Separator(left_card, orient='horizontal')
-        sep.pack(fill='x', pady=8)
+        sep.pack(fill='x', pady=4)
 
-        ttk.Label(left_card, text="Reglas de Contrapunto (Árbol de Decisión):", style='Title.TLabel').pack(anchor='w', pady=(0, 4))
+        ttk.Label(left_card, text="Límites Melódicos y Métrica:", style='Title.TLabel').pack(anchor='w', pady=(0, 2))
 
         rule_grid = ttk.Frame(left_card, style='Card.TFrame')
-        rule_grid.pack(fill='x', pady=4)
+        rule_grid.pack(fill='x', pady=2)
 
         # Max Skips
-        ttk.Label(rule_grid, text="Máx Skips (3-4 semitonos):", style='Card.TLabel').grid(row=0, column=0, sticky='w', pady=3)
+        ttk.Label(rule_grid, text="Máx Skips (3-4 st):", style='Card.TLabel').grid(row=0, column=0, sticky='w', pady=2)
         self.spin_skips = tk.Spinbox(rule_grid, from_=0, to=10, width=5, bg=BG_INPUT, fg=FG_TEXT, relief='flat')
         self.spin_skips.delete(0, tk.END)
         self.spin_skips.insert(0, "2")
         self.spin_skips.grid(row=0, column=1, sticky='w', padx=6)
 
         # Max Leaps
-        ttk.Label(rule_grid, text="Máx Leaps (≥ 5 semitonos):", style='Card.TLabel').grid(row=1, column=0, sticky='w', pady=3)
+        ttk.Label(rule_grid, text="Máx Leaps (≥5 st):", style='Card.TLabel').grid(row=1, column=0, sticky='w', pady=2)
         self.spin_leaps = tk.Spinbox(rule_grid, from_=0, to=6, width=5, bg=BG_INPUT, fg=FG_TEXT, relief='flat')
         self.spin_leaps.delete(0, tk.END)
         self.spin_leaps.insert(0, "1")
         self.spin_leaps.grid(row=1, column=1, sticky='w', padx=6)
 
         # Max No Diatónicas
-        ttk.Label(rule_grid, text="Máx Notas Cromáticas:", style='Card.TLabel').grid(row=2, column=0, sticky='w', pady=3)
+        ttk.Label(rule_grid, text="Máx Cromáticas:", style='Card.TLabel').grid(row=2, column=0, sticky='w', pady=2)
         self.spin_chrom = tk.Spinbox(rule_grid, from_=0, to=6, width=5, bg=BG_INPUT, fg=FG_TEXT, relief='flat')
         self.spin_chrom.delete(0, tk.END)
         self.spin_chrom.insert(0, "1")
         self.spin_chrom.grid(row=2, column=1, sticky='w', padx=6)
 
-        # Longitud y Tempo
-        ttk.Label(rule_grid, text="Longitud (Notas):", style='Card.TLabel').grid(row=3, column=0, sticky='w', pady=3)
+        # Longitud
+        ttk.Label(rule_grid, text="Longitud (Notas):", style='Card.TLabel').grid(row=3, column=0, sticky='w', pady=2)
         self.spin_len = tk.Spinbox(rule_grid, from_=8, to=64, increment=4, width=5, bg=BG_INPUT, fg=FG_TEXT, relief='flat')
         self.spin_len.delete(0, tk.END)
         self.spin_len.insert(0, "16")
         self.spin_len.grid(row=3, column=1, sticky='w', padx=6)
 
-        # Botón Grande de Generación
-        ttk.Button(left_card, text="✨ Generar Melodía con IA Híbrida", style='Primary.TButton',
-                   command=self._generar_melodia_pipeline).pack(fill='x', pady=(12, 6))
+        # Botones de Acción Izquierda
+        btn_action_box = ttk.Frame(left_card, style='Card.TFrame')
+        btn_action_box.pack(fill='x', pady=(6, 4))
+
+        ttk.Button(btn_action_box, text="✨ Generar Melodía con IA Híbrida", style='Primary.TButton',
+                   command=self._generar_melodia_pipeline).pack(fill='x', pady=2)
+        ttk.Button(btn_action_box, text="📈 Generar Gráficas de Resultados (Capítulo 4)", style='Warning.TButton',
+                   command=self._generar_graficas_capitulo4_gui).pack(fill='x', pady=2)
 
         # Panel de Auditoría de Corrección
-        ttk.Label(left_card, text="Auditoría de Poda del Árbol de Decisión:", style='Card.TLabel').pack(anchor='w', pady=(8, 2))
+        ttk.Label(left_card, text="Auditoría Neuro-Simbólica de Fux:", style='Card.TLabel').pack(anchor='w', pady=(4, 2))
         self.txt_audit = tk.Text(left_card, bg=BG_INPUT, fg=ACCENT_GREEN, font=('Consolas', 9),
-                                 height=7, relief='flat', padx=8, pady=6)
-        self.txt_audit.pack(fill='both', expand=True, pady=(0, 6))
+                                 height=7, relief='flat', padx=8, pady=4)
+        self.txt_audit.pack(fill='both', expand=True, pady=(0, 4))
 
         # Panel Derecho: Visualizador Gráfico Piano Roll y Reproductor
         right_card = ttk.Frame(paned, style='Card.TFrame', padding=12)
@@ -875,53 +1078,181 @@ class TesisMusicalApp(tk.Tk):
 
         header_vis = ttk.Frame(right_card, style='Card.TFrame')
         header_vis.pack(fill='x', pady=(0, 4))
-        ttk.Label(header_vis, text="Visualizador Melódico (Piano Roll) - Cruda vs. Filtrada", style='Title.TLabel').pack(side='left')
+        ttk.Label(header_vis, text="Visualizador Piano Roll - Contrapunto a 2 Voces", style='Title.TLabel').pack(side='left')
 
         # Leyenda de Colores
         legend_frame = ttk.Frame(header_vis, style='Card.TFrame')
         legend_frame.pack(side='right')
-        tk.Label(legend_frame, text="■ Cruda (Red)", bg=BG_CARD, fg=ACCENT_BLUE, font=('Helvetica', 9, 'bold')).pack(side='left', padx=6)
-        tk.Label(legend_frame, text="■ Filtrada (Árbol)", bg=BG_CARD, fg=ACCENT_GREEN, font=('Helvetica', 9, 'bold')).pack(side='left', padx=6)
+        tk.Label(legend_frame, text="■ Cruda (Red)", bg=BG_CARD, fg=ACCENT_BLUE, font=('Helvetica', 9, 'bold')).pack(side='left', padx=5)
+        tk.Label(legend_frame, text="■ Filtrada (Árbol)", bg=BG_CARD, fg=ACCENT_GREEN, font=('Helvetica', 9, 'bold')).pack(side='left', padx=5)
+        tk.Label(legend_frame, text="■ Cantus Firmus (Bajo)", bg=BG_CARD, fg='#ffb300', font=('Helvetica', 9, 'bold')).pack(side='left', padx=5)
 
         # Canvas Piano Roll
         self.canvas_piano = tk.Canvas(right_card, bg="#11111b", highlightthickness=1,
                                       highlightbackground=BORDER_COLOR)
-        self.canvas_piano.pack(fill='both', expand=True, pady=(0, 10))
+        self.canvas_piano.pack(fill='both', expand=True, pady=(0, 6))
 
         # Botones de Reproducción y Exportación
-        player_frame = ttk.Frame(right_card, style='Card.TFrame')
-        player_frame.pack(fill='x', pady=2)
+        player_container = ttk.Frame(right_card, style='Card.TFrame')
+        player_container.pack(fill='x', pady=2)
 
-        ttk.Button(player_frame, text="▶ Escuchar Melodía Cruda", style='Primary.TButton',
-                   command=self._reproducir_cruda).pack(side='left', padx=3)
-        ttk.Button(player_frame, text="▶ Escuchar Melodía Filtrada", style='Success.TButton',
-                   command=self._reproducir_filtrada).pack(side='left', padx=3)
-        ttk.Button(player_frame, text="⏹ Detener", style='Danger.TButton',
-                   command=midi_proc.stop_audio).pack(side='left', padx=3)
+        # Fila 1: Reproducción Auditiva
+        p_row1 = ttk.Frame(player_container, style='Card.TFrame')
+        p_row1.pack(fill='x', pady=2)
 
-        ttk.Button(player_frame, text="💾 Exportar MIDI Filtrado", command=self._exportar_midi_filtrado).pack(side='right', padx=3)
-        ttk.Button(player_frame, text="💾 Exportar MIDI Crudo", command=self._exportar_midi_crudo).pack(side='right', padx=3)
+        ttk.Button(p_row1, text="▶ Melodía Filtrada", style='Success.TButton',
+                   command=self._reproducir_filtrada).pack(side='left', fill='x', expand=True, padx=2)
+        ttk.Button(p_row1, text="▶ Cantus Firmus (Bajo)", style='Primary.TButton',
+                   command=self._reproducir_cantus_firmus).pack(side='left', fill='x', expand=True, padx=2)
+        ttk.Button(p_row1, text="▶ Contrapunto Dúo", style='Warning.TButton',
+                   command=self._reproducir_duo_contrapunto).pack(side='left', fill='x', expand=True, padx=2)
+        ttk.Button(p_row1, text="⏹ Detener", style='Danger.TButton',
+                   command=midi_proc.stop_audio).pack(side='left', padx=2)
+
+        # Fila 2: Melodía Cruda y Exportaciones MIDI
+        p_row2 = ttk.Frame(player_container, style='Card.TFrame')
+        p_row2.pack(fill='x', pady=2)
+
+        ttk.Button(p_row2, text="▶ Melodía Cruda (IA)",
+                   command=self._reproducir_cruda).pack(side='left', fill='x', expand=True, padx=2)
+        ttk.Button(p_row2, text="💾 Exportar Dúo MIDI",
+                   command=self._exportar_duo_midi).pack(side='left', fill='x', expand=True, padx=2)
+        ttk.Button(p_row2, text="💾 Exportar Melodía",
+                   command=self._exportar_midi_filtrado).pack(side='left', fill='x', expand=True, padx=2)
+        ttk.Button(p_row2, text="💾 Exportar Cruda",
+                   command=self._exportar_midi_crudo).pack(side='left', fill='x', expand=True, padx=2)
+
+    def _on_cf_source_changed(self, event=None):
+        sel = self.combo_cf_source.get()
+        if sel.startswith("Cargar"):
+            if not self.custom_cf_path:
+                self._cargar_cf_midi_gui()
+            else:
+                fname = os.path.basename(self.custom_cf_path)
+                self.lbl_cf_status.config(text=f"Cantus Firmus cargado: {fname}", fg=ACCENT_GREEN)
+        else:
+            self.custom_cf_path = None
+            self.lbl_cf_status.config(text="Voz de Bajo: Progresión diatónica funcional (I-IV-V-I)", fg=FG_MUTED)
+
+    def _cargar_cf_midi_gui(self):
+        filepath = filedialog.askopenfilename(
+            title="Seleccionar Cantus Firmus MIDI",
+            filetypes=[("Archivos MIDI", "*.mid *.midi")]
+        )
+        if filepath:
+            self.custom_cf_path = filepath
+            fname = os.path.basename(filepath)
+            self.combo_cf_source.set("Cargar Archivo MIDI...")
+            self.lbl_cf_status.config(text=f"Cantus Firmus cargado: {fname}", fg=ACCENT_GREEN)
+            self.set_status(f"Cantus Firmus personalizado cargado: {fname}")
+
+    def _crear_archivo_cf_midi(self, cf_pitches, total_notes, species_mode, out_path):
+        mid = mido.MidiFile()
+        mid.ticks_per_beat = 480
+        track = mido.MidiTrack()
+        mid.tracks.append(track)
+        track.append(mido.MetaMessage('track_name', name='Cantus Firmus Bajo', time=0))
+        track.append(mido.Message('program_change', program=19, channel=0, time=0))
+
+        if species_mode in [dt_filter.ESPECIE_LIBRE, dt_filter.ESPECIE_1_1]:
+            ratio = 1
+        elif species_mode in [dt_filter.ESPECIE_2_1, dt_filter.ESPECIE_RETARDO, dt_filter.ESPECIE_COMPLETA]:
+            ratio = 2
+        else:
+            ratio = 4
+
+        num_cf = max(1, int(math.ceil(total_notes / ratio)))
+        ticks_note = 480 * ratio
+
+        for k in range(num_cf):
+            p = int(cf_pitches[k % len(cf_pitches)])
+            track.append(mido.Message('note_on', note=p, velocity=80, channel=0, time=0))
+            track.append(mido.Message('note_off', note=p, velocity=80, channel=0, time=ticks_note))
+
+        mid.save(out_path)
+        return out_path
+
+    def _crear_archivo_duo_midi(self, filtered_matrix, cf_pitches, species_mode, out_path, tonic=1, start_note=60):
+        mid = mido.MidiFile()
+        mid.ticks_per_beat = 480
+        ticks_per_16th = 120
+
+        # Pista 1: Melodía Principal (Soprano)
+        track_mel = mido.MidiTrack()
+        mid.tracks.append(track_mel)
+        track_mel.append(mido.MetaMessage('track_name', name='Melodia Filtrada IA', time=0))
+        track_mel.append(mido.Message('program_change', program=0, channel=0, time=0))
+
+        # Pista 2: Cantus Firmus (Bajo)
+        track_cf = mido.MidiTrack()
+        mid.tracks.append(track_cf)
+        track_cf.append(mido.MetaMessage('track_name', name='Cantus Firmus Bajo', time=0))
+        track_cf.append(mido.Message('program_change', program=19, channel=1, time=0))
+
+        # Eventos melodía
+        curr_p = start_note
+        total_ticks = 0
+        for row in filtered_matrix:
+            dur_u = max(0.5, float(row[1]))
+            d_ticks = int(round(dur_u * ticks_per_16th))
+            total_ticks += d_ticks
+            curr_p += int(round(float(row[3]) * 2.0))
+            track_mel.append(mido.Message('note_on', note=int(curr_p), velocity=85, channel=0, time=0))
+            track_mel.append(mido.Message('note_off', note=int(curr_p), velocity=85, channel=0, time=d_ticks))
+
+        # Eventos Cantus Firmus
+        if species_mode in [dt_filter.ESPECIE_LIBRE, dt_filter.ESPECIE_1_1]:
+            ratio = 1
+        elif species_mode in [dt_filter.ESPECIE_2_1, dt_filter.ESPECIE_RETARDO, dt_filter.ESPECIE_COMPLETA]:
+            ratio = 2
+        else:
+            ratio = 4
+
+        N = len(filtered_matrix)
+        num_cf = max(1, int(math.ceil(N / ratio)))
+        cf_dur = max(240, total_ticks // num_cf)
+
+        for k in range(num_cf):
+            p = int(cf_pitches[k % len(cf_pitches)])
+            d_k = cf_dur if k < num_cf - 1 else max(120, total_ticks - cf_dur * (num_cf - 1))
+            track_cf.append(mido.Message('note_on', note=p, velocity=75, channel=1, time=0))
+            track_cf.append(mido.Message('note_off', note=p, velocity=75, channel=1, time=d_k))
+
+        mid.save(out_path)
+        return out_path
 
     def _generar_melodia_pipeline(self):
         if self.active_model is None:
             self._auto_load_model_silent()
             if self.active_model is None:
-                messagebox.showwarning("Atención", "Por favor entrena el modelo primero en la Pestaña 2.")
+                messagebox.showwarning("Atención", "Por favor entrena el modelo primero en la Pestaña 3.")
                 return
 
         try:
             tonic = int(self.combo_tonic.get().split(':')[0])
             mode = int(self.combo_mode.get().split(':')[0])
+            species_mode = int(self.combo_species.get().split(':')[0])
             max_skips = int(self.spin_skips.get())
             max_leaps = int(self.spin_leaps.get())
             max_chrom = int(self.spin_chrom.get())
             length = int(self.spin_len.get())
 
-            self.set_status("Generando melodía con red neuronal y aplicando árbol de decisión...")
+            self.set_status("Generando melodía con red neuronal y aplicando contrapunto de Fux...")
 
-            # 1. Generar Cruda
+            # 1. Generar Melodía Cruda con Red Neuronal
             raw_matrix = melody_gen.generate_melody(self.active_model, length=length, temperature=0.7)
-            # 2. Filtrar
+            actual_len = len(raw_matrix)
+
+            # 2. Obtener Cantus Firmus (Bajo) adaptado a la longitud real
+            if self.combo_cf_source.get().startswith("Cargar") and self.custom_cf_path and os.path.exists(self.custom_cf_path):
+                cf_pitches = dt_filter.cargar_cantus_firmus_midi(self.custom_cf_path, target_length=actual_len)
+                if cf_pitches is None:
+                    cf_pitches = dt_filter.generar_bajo_funcional(actual_len, tonic=tonic, greek_mode=mode, octave=3)
+            else:
+                cf_pitches = dt_filter.generar_bajo_funcional(actual_len, tonic=tonic, greek_mode=mode, octave=3)
+            self.current_cf_pitches = cf_pitches
+
+            # 3. Aplicar Filtro de Árbol de Decisión con 4 Especies de Fux
             filtered_matrix = dt_filter.apply_decision_tree_filter(
                 raw_matrix,
                 tonic=tonic,
@@ -929,32 +1260,66 @@ class TesisMusicalApp(tk.Tk):
                 max_skips=max_skips,
                 max_leaps=max_leaps,
                 max_non_diatonic=max_chrom,
-                start_note=60
+                start_note=60,
+                species_mode=species_mode,
+                cantus_firmus=cf_pitches
             )
 
             self.current_raw_melody = raw_matrix
             self.current_filtered_melody = filtered_matrix
 
-            # Guardar archivos temporales por defecto
-            midi_proc.matrix_to_midi(raw_matrix, os.path.join(SRC_DIR, "melodia_generada_ia_cruda.mid"))
-            midi_proc.matrix_to_midi(filtered_matrix, os.path.join(SRC_DIR, "melodia_generada_ia_filtrada.mid"))
+            # 4. Reconstruir alturas absolutas para métricas y piano roll
+            curr_r = 60
+            raw_pitches = []
+            for row in raw_matrix:
+                curr_r += int(round(float(row[3]) * 2.0))
+                raw_pitches.append(int(curr_r))
 
-            # Auditoría de diferencias
-            cambios_nota = np.sum(np.round(raw_matrix[:, 0]) != np.round(filtered_matrix[:, 0]))
+            curr_f = 60
+            filt_pitches = []
+            for row in filtered_matrix:
+                curr_f += int(round(float(row[3]) * 2.0))
+                filt_pitches.append(int(curr_f))
+
+            # 5. Evaluación de infracciones contrapuntísticas y contorno
+            viol_raw = dt_filter.evaluar_violaciones_fux(raw_pitches, cf_pitches, species_mode=species_mode)
+            viol_filt = dt_filter.evaluar_violaciones_fux(filt_pitches, cf_pitches, species_mode=species_mode)
+            c_sim = dt_filter.calcular_similitud_contorno(raw_pitches, filt_pitches)
+            cambios_nota = sum(1 for p1, p2 in zip(raw_pitches, filt_pitches) if p1 != p2)
+            pct_intactas = ((actual_len - cambios_nota) / max(1, actual_len)) * 100.0
+
+            # 6. Guardar archivos MIDI temporales
+            raw_mid = os.path.join(SRC_DIR, "melodia_generada_ia_cruda.mid")
+            filt_mid = os.path.join(SRC_DIR, "melodia_generada_ia_filtrada.mid")
+            cf_mid = os.path.join(SRC_DIR, "bajo_cantus_firmus.mid")
+            duo_mid = os.path.join(SRC_DIR, "duo_contrapunto_hibrido.mid")
+
+            midi_proc.matrix_to_midi(raw_matrix, raw_mid, start_note=60)
+            midi_proc.matrix_to_midi(filtered_matrix, filt_mid, start_note=60)
+            self._crear_archivo_cf_midi(cf_pitches, actual_len, species_mode, cf_mid)
+            self._crear_archivo_duo_midi(filtered_matrix, cf_pitches, species_mode, duo_mid, tonic=tonic, start_note=60)
+
+            # 7. Actualizar panel de auditoría
+            res_pct = 100.0 if viol_raw['total'] == 0 else max(0.0, (1.0 - viol_filt['total'] / viol_raw['total']) * 100.0)
             self.txt_audit.delete('1.0', tk.END)
-            self.txt_audit.insert(tk.END, f"Generación completada:\n")
-            self.txt_audit.insert(tk.END, f"• Tónica: {NOTE_NAMES[(tonic-1)%12]} | Modo: {mode}\n")
-            self.txt_audit.insert(tk.END, f"• Notas corregidas por Árbol de Decisión: {cambios_nota}/{length}\n")
-            self.txt_audit.insert(tk.END, f"• Adhesión tonal estricta garantizada.\n")
+            self.txt_audit.insert(tk.END, "=== AUDITORÍA NEURO-SIMBÓLICA (FUX 4 ESPECIES) ===\n")
+            self.txt_audit.insert(tk.END, f"• Tónica: {NOTE_NAMES[(tonic-1)%12]} | Modo: {MODE_NAMES[mode-1].split(':')[1].strip()}\n")
+            self.txt_audit.insert(tk.END, f"• Especie: {dt_filter.NOMBRES_ESPECIES.get(species_mode, 'Modo Híbrido')}\n")
+            self.txt_audit.insert(tk.END, f"• Infracciones Crudas detectadas: {viol_raw['total']} "
+                                          f"(Paralelas: {viol_raw['paralelas']}, Ocultas: {viol_raw['ocultas']}, "
+                                          f"Dison. fuertes: {viol_raw['disonancias_tiempo_fuerte']}, Retardos: {viol_raw['retardos_invalidos']})\n")
+            self.txt_audit.insert(tk.END, f"• Infracciones Residuales tras Árbol: {viol_filt['total']} ({res_pct:.1f}% resolución)\n")
+            self.txt_audit.insert(tk.END, f"• Notas Intactas (Mínima Intervención): {actual_len - cambios_nota}/{actual_len} ({pct_intactas:.1f}%)\n")
+            self.txt_audit.insert(tk.END, f"• Similitud de Contorno (Schmuckler C_sim): {c_sim:.4f} (>=0.95: {'CUMPLE' if c_sim >= 0.95 else 'REVISAR'})\n")
 
-            # Dibujar en Canvas
-            self._dibujar_piano_roll(raw_matrix, filtered_matrix)
-            self.set_status("Melodías cruda y filtrada generadas exitosamente.")
+            # 8. Dibujar Piano Roll polifónico
+            self._dibujar_piano_roll(raw_matrix, filtered_matrix, cf_pitches, species_mode)
+            self.set_status(f"Generación y filtrado concluidos: {res_pct:.1f}% infracciones resueltas | C_sim={c_sim:.3f}")
 
         except Exception as e:
             messagebox.showerror("Error de Generación", str(e))
 
-    def _dibujar_piano_roll(self, raw_mat, filt_mat):
+    def _dibujar_piano_roll(self, raw_mat, filt_mat, cf_pitches=None, species_mode=0):
         self.canvas_piano.delete('all')
         w = self.canvas_piano.winfo_width()
         h = self.canvas_piano.winfo_height()
@@ -974,29 +1339,62 @@ class TesisMusicalApp(tk.Tk):
         raw_pitches = get_pitches(raw_mat)
         filt_pitches = get_pitches(filt_mat)
 
-        min_p = min(min(raw_pitches), min(filt_pitches)) - 2
-        max_p = max(max(raw_pitches), max(filt_pitches)) + 2
+        all_pitches = list(raw_pitches) + list(filt_pitches)
+        if cf_pitches is not None and len(cf_pitches) > 0:
+            all_pitches.extend([int(p) for p in cf_pitches])
+
+        min_p = min(all_pitches) - 2
+        max_p = max(all_pitches) + 2
         p_range = max(12, max_p - min_p)
 
         n_notes = len(raw_pitches)
-        x_step = (w - 60) / max(1, n_notes)
+        x_step = (w - 70) / max(1, n_notes)
         y_scale = (h - 40) / p_range
 
         # Dibujar líneas de rejilla horizontal
         for p in range(min_p, max_p + 1):
             y = h - 20 - (p - min_p) * y_scale
-            color = "#1f1f2e" if (p % 12 != 0) else "#313244"
-            self.canvas_piano.create_line(40, y, w - 10, y, fill=color)
-            if p % 12 == 0:
-                self.canvas_piano.create_text(25, y, text=f"{NOTE_NAMES[0]}{p//12 - 1}",
-                                              fill=FG_MUTED, font=('Helvetica', 8))
+            is_octave = (p % 12 == 0)
+            color = "#313244" if is_octave else ("#202030" if p % 12 in [0, 4, 7] else "#181825")
+            self.canvas_piano.create_line(45, y, w - 10, y, fill=color)
+            if is_octave:
+                self.canvas_piano.create_text(25, y, text=f"C{p//12 - 1}", fill=FG_MUTED, font=('Helvetica', 8))
 
-        # Dibujar barras de notas
-        # Crudas (Desplazadas ligeramente para comparación)
+        # Dibujar Cantus Firmus (Bajo en Ámbar)
+        if cf_pitches is not None and len(cf_pitches) > 0:
+            if species_mode in [dt_filter.ESPECIE_LIBRE, dt_filter.ESPECIE_1_1]:
+                cf_ratio = 1
+            elif species_mode in [dt_filter.ESPECIE_2_1, dt_filter.ESPECIE_RETARDO, dt_filter.ESPECIE_COMPLETA]:
+                cf_ratio = 2
+            else:
+                cf_ratio = 4
+
+            num_cf = int(math.ceil(n_notes / cf_ratio))
+            for k in range(num_cf):
+                p_cf = int(cf_pitches[k % len(cf_pitches)])
+                start_i = k * cf_ratio
+                end_i = min(n_notes, (k + 1) * cf_ratio)
+                x1_cf = 50 + start_i * x_step
+                x2_cf = 50 + end_i * x_step - 3
+                y_cf = h - 20 - (p_cf - min_p) * y_scale
+
+                # Barra de Cantus Firmus
+                self.canvas_piano.create_rectangle(
+                    x1_cf, y_cf - 6, x2_cf, y_cf + 6,
+                    fill='#ffb300', outline='#ffe082', width=1
+                )
+                pc_name = NOTE_NAMES[p_cf % 12]
+                self.canvas_piano.create_text(
+                    x1_cf + 16, y_cf,
+                    text=f"{pc_name}{p_cf//12 - 1}",
+                    fill='#11111b', font=('Helvetica', 7, 'bold')
+                )
+
+        # Dibujar barras de notas melódicas (Crudas y Filtradas)
         for i, (p_raw, p_filt) in enumerate(zip(raw_pitches, filt_pitches)):
             dur = max(0.5, raw_mat[i][1])
-            x1 = 45 + i * x_step
-            x2 = x1 + min(x_step * 0.9, x_step * dur * 0.4)
+            x1 = 50 + i * x_step
+            x2 = x1 + min(x_step * 0.9, x_step * dur * 0.45)
             y_r = h - 20 - (p_raw - min_p) * y_scale
             y_f = h - 20 - (p_filt - min_p) * y_scale
 
@@ -1010,7 +1408,7 @@ class TesisMusicalApp(tk.Tk):
 
             # Si hubo corrección, trazar línea conectora de cambio
             if p_raw != p_filt:
-                self.canvas_piano.create_line(x1 + 4, y_r, x1 + 4, y_f, fill=ACCENT_YELLOW, width=1)
+                self.canvas_piano.create_line(x1 + 4, y_r, x1 + 4, y_f, fill=ACCENT_YELLOW, width=2)
 
     def _reproducir_cruda(self):
         if self.current_raw_melody is None:
@@ -1030,6 +1428,47 @@ class TesisMusicalApp(tk.Tk):
         midi_proc.play_audio(wav_path)
         self.set_status("Reproduciendo melodía filtrada por el árbol de decisión...")
 
+    def _reproducir_cantus_firmus(self):
+        if self.current_cf_pitches is None:
+            messagebox.showwarning("Atención", "Genera una melodía con contrapunto primero.")
+            return
+        cf_mid = os.path.join(SRC_DIR, "bajo_cantus_firmus.mid")
+        if not os.path.exists(cf_mid):
+            species = int(self.combo_species.get().split(':')[0])
+            self._crear_archivo_cf_midi(self.current_cf_pitches, len(self.current_filtered_melody or [1]*16), species, cf_mid)
+        self.set_status("Reproduciendo Cantus Firmus (Voz de Bajo)...")
+        midi_proc.play_audio(cf_mid)
+
+    def _reproducir_duo_contrapunto(self):
+        if self.current_filtered_melody is None or self.current_cf_pitches is None:
+            messagebox.showwarning("Atención", "Genera una melodía con contrapunto primero.")
+            return
+        duo_mid = os.path.join(SRC_DIR, "duo_contrapunto_hibrido.mid")
+        if not os.path.exists(duo_mid):
+            tonic = int(self.combo_tonic.get().split(':')[0])
+            species = int(self.combo_species.get().split(':')[0])
+            self._crear_archivo_duo_midi(self.current_filtered_melody, self.current_cf_pitches, species, duo_mid, tonic=tonic)
+        self.set_status("Reproduciendo Contrapunto Polifónico a 2 Voces (Melodía + Bajo)...")
+        midi_proc.play_audio(duo_mid)
+
+    def _exportar_duo_midi(self):
+        if self.current_filtered_melody is None or self.current_cf_pitches is None:
+            messagebox.showwarning("Atención", "Genera una melodía con contrapunto primero.")
+            return
+        duo_mid = os.path.join(SRC_DIR, "duo_contrapunto_hibrido.mid")
+        if not os.path.exists(duo_mid):
+            tonic = int(self.combo_tonic.get().split(':')[0])
+            species = int(self.combo_species.get().split(':')[0])
+            self._crear_archivo_duo_midi(self.current_filtered_melody, self.current_cf_pitches, species, duo_mid, tonic=tonic)
+        path = filedialog.asksaveasfilename(
+            title="Exportar Dúo de Contrapunto MIDI",
+            defaultextension=".mid",
+            filetypes=[("MIDI", "*.mid")]
+        )
+        if path:
+            shutil.copy(duo_mid, path)
+            messagebox.showinfo("Exportado", f"Dúo de contrapunto guardado en: {path}")
+
     def _exportar_midi_crudo(self):
         if self.current_raw_melody is None:
             return
@@ -1045,6 +1484,35 @@ class TesisMusicalApp(tk.Tk):
         if path:
             midi_proc.matrix_to_midi(self.current_filtered_melody, path)
             messagebox.showinfo("Exportado", f"Melodía filtrada guardada en: {path}")
+
+    def _generar_graficas_capitulo4_gui(self):
+        if self.is_generating_graphs:
+            return
+        self.is_generating_graphs = True
+        self.set_status("Generando figuras científicas del Capítulo 4 (PNG 300 DPI + PDF vectorial)...")
+
+        def _cb(idx, total, msg):
+            self.after(0, lambda: self.set_status(f"[{idx}/{total}] {msg}"))
+
+        def _worker():
+            try:
+                out_dir = generar_graficas_capitulo4.generar_todas_las_graficas(callback=_cb)
+                self.after(0, lambda: messagebox.showinfo(
+                    "Gráficas Científicas Generadas (Capítulo 4)",
+                    f"¡Generación concluida exitosamente!\n\n"
+                    f"Se han generado las 8 figuras científicas (16 archivos en total:\n"
+                    f"8 imágenes PNG a 300 DPI y 8 documentos PDF vectoriales).\n\n"
+                    f"Directorio de Salida:\n{out_dir}\n\n"
+                    f"Listas para compilación e inclusión en LaTeX (tesis.tex)."
+                ))
+                self.after(0, lambda: self.set_status(f"Figuras científicas listas en: {out_dir}"))
+            except Exception as e:
+                self.after(0, lambda: messagebox.showerror("Error al Generar Gráficas", str(e)))
+                self.after(0, lambda: self.set_status(f"Error al generar gráficas: {e}"))
+            finally:
+                self.is_generating_graphs = False
+
+        threading.Thread(target=_worker, daemon=True).start()
 
     # =========================================================================
     # TAB 4: FEEDBACK HUMANO Y ALGORITMO GENÉTICO (NEUROEVOLUCIÓN)
@@ -1109,14 +1577,24 @@ class TesisMusicalApp(tk.Tk):
         self.spin_ga_gens.insert(0, "3")
         self.spin_ga_gens.grid(row=1, column=1, sticky='w', padx=6)
 
-        # Botón de Neuroevolución
+        # Botones de Neuroevolución y Guardado de Modelo Optimizado
+        btn_box_evol = ttk.Frame(right_card, style='Card.TFrame')
+        btn_box_evol.pack(fill='x', pady=(8, 10))
+
         self.btn_evolve = ttk.Button(
-            right_card,
+            btn_box_evol,
             text="🧬 Ejecutar Feedback Evolutivo (Mutar Capas de Red)",
             style='Warning.TButton',
             command=self._ejecutar_neuroevolucion_hilo
         )
-        self.btn_evolve.pack(fill='x', pady=(8, 10))
+        self.btn_evolve.pack(side='left', expand=True, fill='x', padx=(0, 4))
+
+        ttk.Button(
+            btn_box_evol,
+            text="💾 Guardar Red TensorFlow...",
+            style='Primary.TButton',
+            command=self._guardar_modelo_tensorflow_manual
+        ).pack(side='right', padx=(4, 0))
 
         # Consola de evolución
         ttk.Label(right_card, text="Proceso Evolutivo en Tiempo Real:", style='Card.TLabel').pack(anchor='w', pady=(2, 2))
@@ -1246,6 +1724,9 @@ class TesisMusicalApp(tk.Tk):
 
         ttk.Button(left_card, text="📊 Recalcular Métricas en Tiempo Real", style='Primary.TButton',
                    command=self._recalcular_metricas_en_vivo).pack(fill='x', pady=4)
+
+        ttk.Button(left_card, text="📈 Generar Gráficas de Resultados (Capítulo 4)", style='Warning.TButton',
+                   command=self._generar_graficas_capitulo4_gui).pack(fill='x', pady=4)
 
         # Panel Derecho: Gráfico de Comparación de Barras en Canvas
         right_card = ttk.Frame(paned, style='Card.TFrame', padding=14)

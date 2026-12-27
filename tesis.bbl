@@ -640,4 +640,29 @@ Mireia Civit, Jos{\'e} Miralles, Sergio Gonz{\'a}lez, and Juan~F. Huete.
 \newblock Sintetizador de escenario y controlador con conectividad USB-MIDI y
   motores de síntesis de hardware.
 
+\bibitem{pejrolo2016acoustic}
+Andrea Pejrolo and Richard DeRosa.
+\newblock {\em Acoustic and MIDI Orchestration for the Contemporary Composer: A
+  Practical Guide to Writing and Sequencing for the Studio Musician}.
+\newblock Focal Press / Routledge, New York, 2016.
+
+\bibitem{cockos2024reaper}
+{Cockos Incorporated}.
+\newblock Reaper: Complete digital audio production software.
+\newblock \url{https://www.reaper.fm}, 2024.
+\newblock Estación de trabajo de audio digital (DAW) multiplataforma.
+
+\bibitem{steinberg2023cubase}
+{Steinberg Media Technologies GmbH}.
+\newblock Cubase pro 13: Advanced music production system.
+\newblock \url{https://www.steinberg.net/cubase/}, 2023.
+\newblock Entorno profesional de secuenciación y producción de audio y MIDI.
+
+\bibitem{ardour2024}
+{The Ardour Community}.
+\newblock Ardour: The open source digital audio workstation.
+\newblock \url{https://ardour.org}, 2024.
+\newblock DAW libre de código abierto para grabación, edición y mezcla
+  multipista.
+
 \end{thebibliography}

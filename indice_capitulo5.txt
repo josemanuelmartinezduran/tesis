@@ -16,7 +16,7 @@ Capítulo 5: Conclusiones, Recomendaciones y Trabajo Futuro
     5.3.4 Publicación del artefacto de software y reproducibilidad del pipeline simbólico
 
 5.4 Limitaciones del Estudio
-    5.4.1 Delimitación a líneas melódicas monofónicas (Conciertos de violín)
+    5.4.1 Delimitación a líneas melódicas para instrumentos solistas
     5.4.2 Dependencia del juicio subjetivo humano y sesgo de fatiga en el algoritmo genético interactivo
     5.4.3 Complejidad en la resolución exhaustiva de especies contrapuntísticas polifónicas
 
@@ -26,7 +26,7 @@ Capítulo 5: Conclusiones, Recomendaciones y Trabajo Futuro
     5.5.3 Consideraciones éticas y de autoría en la co-creación algorítmica
 
 5.6 Líneas de Trabajo Futuro
-    5.6.1 Extensión de la arquitectura hacia contrapunto polifónico y orquestación multi-instrumental
+    5.6.1 Extensión de la arquitectura hacia contrapunto polifónico, armonías complejas y diversidad de géneros musicales
     5.6.2 Incorporación de arquitecturas basadas en Transformers con capas de atención matricial relativa
     5.6.3 Implementación de plugins en tiempo real (formatos VST3 / AU / CLAP) para integración con DAWs
     5.6.4 Modelado dinámico de expresividad acústica (micro-articulación, dinámicas y tempo rubato)

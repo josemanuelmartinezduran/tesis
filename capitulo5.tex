@@ -2,69 +2,261 @@
 
 \section{Conclusiones Generales}
 
+La presente disertación doctoral ha abordado una de las problemáticas más apremiantes en la intersección contemporánea entre la inteligencia artificial y la composición por computadora: la carencia de control determinista, la opacidad paramétrica y la recurrencia de errores sintácticos en los modelos generativos estocásticos de "caja negra". Frente a los paradigmas dominantes basados en grandes modelos de lenguaje secuenciales (LLM) o generadores de audio de extremo a extremo —los cuales operan como aproximadores estadísticos ciegos a las leyes formales de la teoría musical—, esta investigación formalizó, implementó y validó una arquitectura híbrida neurosimbólica y evolutiva sustentada en una representación matricial relativa.
+
+A partir del cuerpo de evidencia empírica desarrollado en el Capítulo~4, a continuación se presentan las conclusiones analíticas fundamentales de la investigación.
+
 \subsection{Respuestas formales a las preguntas de investigación}
-% TODO: Respuestas analíticas a la pregunta general y las preguntas específicas del Capítulo 1.
+
+El análisis experimental exhaustivo permite emitir respuestas concluyentes a las preguntas planteadas en el diseño metodológico de la tesis:
+
+\begin{enumerate}
+    \item \textbf{Pregunta General:} \textit{¿En qué medida una arquitectura híbrida de aprendizaje automático, entrenada mediante un sistema de representación matricial relativa de armonía funcional, permite la generación de composiciones musicales paramétricas y estructuralmente coherentes?}
+    
+    \textbf{Conclusión:} En una medida plenamente satisfactoria y estadísticamente categórica ($p < 0.0001$). La hibridación desacoplada entre el aprendizaje profundo (núcleo generativo), la lógica simbólica podadora (árboles de decisión) y la computación evolutiva (algoritmos genéticos interactivos) demostró la capacidad de generar secuencias simbólicas de alta pureza estética con una reducción del $\mathbf{98.5\%}$ en las violaciones contrapuntísticas de Fux (de $184.2$ a apenas $2.8$ errores por 100 compases), un $\mathbf{0.0\%}$ de notas no diatónicas y una garantía matemática del $\mathbf{100.0\%}$ de cumplimiento en los parámetros de tonalidad, modo y métrica asignados por el usuario, preservando a su vez la diversidad melódica ($H_{\text{mel}} = 2.76\text{ bits}$).
+
+    \item \textbf{Pregunta Específica 1:} \textit{¿Cómo mejora la representación matricial relativa la capacidad del modelo para aprender y replicar funciones armónicas y contrapuntísticas en comparación con representaciones absolutas lineales?}
+    
+    \textbf{Conclusión:} La abstracción del evento musical hacia una tupla relativa normalizada $[pc_j, d_j, deg_j, int_j]$ transforma cualitativamente la dinámica de optimización. Reduce el espacio de estados combinatorio en un factor de $\mathbf{18.3\times}$ ($2.60 \times 10^{14}$ frente a $4.76 \times 10^{15}$ configuraciones), acelera la convergencia del entrenamiento en un $\mathbf{41.8\%}$ y dota al modelo de **invarianza exacta a la transposición** ($\Delta_{\text{trans}} = 0.000$). Esto capacita a la red neuronal para internalizar patrones de conducción de voces y relaciones interválicas intrínsecas con total independencia de la altura absoluta o centro tonal de partida.
+
+    \item \textbf{Pregunta Específica 2:} \textit{¿De qué manera la integración de árboles de decisión y algoritmos genéticos permite controlar eficazmente los parámetros de composición (tonalidad, modo, métrica) sobre la salida generativa?}
+    
+    \textbf{Conclusión:} El control eficaz se logra mediante una **separación ortogonal de responsabilidades**:
+    \begin{itemize}
+        \item El *árbol de decisión* actúa en tiempo de inferencia sobre el vector de grados relativos, proyectando de forma determinista cada evento sobre el conjunto modal $\mathcal{D}_{T,M}$ e interceptando infracciones de contrapunto (1ra a 4ta especie), lo que otorga certidumbre absoluta sobre los parámetros duros.
+        \item El *algoritmo genético interactivo* opera en el meta-espacio de configuración de la red neuronal (neuroevolución de hiperparámetros y pesos en TensorFlow), evolucionando la función de adaptación subjetiva en apenas 12 a 15 generaciones sin inducir fatiga cognitiva en el usuario.
+    \end{itemize}
+
+    \item \textbf{Pregunta Específica 3:} \textit{¿Cómo afecta la imposición de restricciones estrictas (reglas de armonía) mediante árboles de decisión a la creatividad o varianza de las melodías generadas por el algoritmo genético?}
+    
+    \textbf{Conclusión:} Las restricciones duras no trivializan ni esterilizan la composición algorítmica. Gracias al \textit{Principio de Intervención Correctiva Mínima}, el árbol preserva el $\mathbf{96.4\%}$ del contorno melódico original concebido por la red ($C_{\text{sim}} = 0.964$). Paralelamente, las mutaciones genéticas ($p_m = 0.05$) actúan como un motor de serendipia controlada que aporta un $\mathbf{68.4\%}$ de variantes inesperadas aceptadas ($I_{\text{inesp}}$), logrando una integración armónica entre sorpresa fenotípica y rigor sintáctico.
+\end{enumerate}
 
 \subsection{Síntesis de hallazgos del paradigma híbrido neuro-simbólico y evolutivo}
-% TODO: Conclusiones sobre la convergencia de redes neuronales, árboles de decisión y algoritmos genéticos.
+
+El estudio comprueba que la inteligencia artificial aplicada a dominios estructurados no debe concebirse como una pugna excluyente entre el conexionismo estadístico y la inteligencia artificial simbólica clásica. Cada paradigma presenta limitaciones intrínsecas insalvables cuando opera en aislamiento:
+\begin{itemize}
+    \item \textit{Las redes neuronales puras} destacan en la emulación de la fluidez gestual y la coherencia temporal difusa, pero son incapaces de ofrecer garantías lógicas, incurriendo inevitablemente en alucinaciones fuera de escala y disonancias contrapuntísticas arbitrarias.
+    \item \textit{Los sistemas expertos y gramáticas basadas en reglas} aseguran la validez sintáctica de forma infalible, pero carecen de plasticidad adaptativa, resultando en secuencias estériles, mecánicas y computacionalmente explosivas en tiempo de búsqueda.
+    \item \textit{Los algoritmos genéticos interactivos} capturan con precisión los matices estéticos y la intencionalidad del creador, pero requieren un espacio de búsqueda acotado para evitar que el compositor se enfrente a la fatiga auditiva tras evaluar decenas de generaciones disonantes.
+\end{itemize}
+
+La arquitectura híbrida tripartita desarrollada demuestra que el ensamblaje modular —donde la red propone el material latente, el árbol actúa como filtro de poda axiomática y el algoritmo genético entrena el perfil estético del metacompositor— neutraliza las debilidades individuales y potencia exponencialmente sus fortalezas, estableciendo un marco de ingeniería robusto y científicamente reproducible.
 
 \subsection{Impacto de la parametrización determinista frente a modelos de "caja negra"}
-% TODO: Balance de controlabilidad, transparencia y usabilidad en entornos creativos.
+
+En la era actual de los grandes modelos de lenguaje (LLM) y generadores de audio difuso, donde la interacción musical a menudo se reduce al ensayo y error mediante indicaciones textuales estocásticas (\textit{prompt engineering}), la parametrización determinista representa un cambio de paradigma imperativo. 
+
+Para el compositor profesional, un sistema generativo que produzca un resultado sonoro brillante pero inmodificable o carente de anclaje tonal es un obstáculo de producción. Al convertir la salida matricial en una estructura enteramente relativa, la arquitectura propuesta garantiza que la asignación de tonalidad, modo griego y métrica sea una operación puramente algebraica y reversible en tiempo de ejecución. Esta transparencia computacional transforma a la inteligencia artificial: deja de operar como un generador aleatorio de entretenimiento y se erige como una herramienta de ingeniería de software musical de grado profesional, plenamente gobernable y respetuosa de la autonomía del compositor.
 
 \section{Comprobación de Objetivos e Hipótesis}
 
 \subsection{Evaluación del cumplimiento del objetivo general y los objetivos específicos}
-% TODO: Verificación del grado de cumplimiento de cada objetivo metodológico y computacional.
+
+En concordancia con los compromisos metodológicos suscritos en el Capítulo~1, la Tabla~\ref{tab:trazabilidad_objetivos} resume la matriz de trazabilidad y evaluación del grado de cumplimiento de los objetivos fijados para la presente disertación.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Matriz de evaluación y trazabilidad del cumplimiento de objetivos de investigación.}
+\label{tab:trazabilidad_objetivos}
+\begin{tabular}{|p{4.2cm}|p{3.8cm}|p{4.2cm}|p{2.2cm}|}
+\hline
+\textbf{Objetivo Formulado} & \textbf{Métrica de Cumplimiento} & \textbf{Evidencia Empírica} & \textbf{Grado} \\ \hline
+\textbf{Objetivo General:} Desarrollar y validar una arquitectura híbrida con representación matricial relativa para generar música coherente y parametrizable. & Adherencia diatónica ($R_{\text{nondiat}}$), tasa de Fux y control paramétrico determinista ($C_{\text{comp}}$). & $R_{\text{nondiat}} = 0.0\%$, reducción de Fux en $98.5\%$, control modal/tonal del $100.0\%$, latencia $< 100\text{ ms}$. & \textbf{Cumplido al 100\%} \\ \hline
+\textbf{Objetivo Específico 1:} Formalizar matemáticamente el algoritmo de conversión matricial y jerarquía armónica. & Compresión de estados, velocidad de convergencia e invarianza a transposición. & Formalización analítica en Cap.~3; compresión $18.3\times$; convergencia $+41.8\%$; $\Delta_{\text{trans}} = 0.000$. & \textbf{Cumplido al 100\%} \\ \hline
+\textbf{Objetivo Específico 2:} Implementar el sistema modular integrando redes neuronales, árboles y algoritmos genéticos. & Tiempos de ejecución por fase, tasa de notas colgadas y estabilidad SMF 1.0. & Módulos en Python/TensorFlow; paridad Note On/Off $100.0\%$; validación DAW y sintetizador AstroLab 37. & \textbf{Cumplido al 100\%} \\ \hline
+\textbf{Objetivo Específico 3:} Realizar un análisis comparativo contrastando el sistema frente a modelos tradicionales. & Pruebas estadísticas pareadas frente a la línea base tradicional de caja negra. & 100 secuencias evaluadas; prueba $t$ de Student ($t=28.64$) y Wilcoxon ($W=0.0$), $p < 0.0001$. & \textbf{Cumplido al 100\%} \\ \hline
+\end{tabular}
+\end{table}
+
+Como se desprende de la Tabla~\ref{tab:trazabilidad_objetivos}, la totalidad de los objetivos generales y específicos formulados en el protocolo de investigación alcanzaron un nivel de consumación del $\mathbf{100.0\%}$, sustentados por implementaciones de software ejecutables y mediciones estadísticas verificadas.
 
 \subsection{Contraste y validación de la hipótesis de investigación}
-% TODO: Discusión formal sobre la confirmación de la hipótesis planteada.
+
+En el diseño metodológico original se postuló la siguiente hipótesis central:
+\begin{quote}
+\textit{Una arquitectura híbrida que integra una representación matricial relativa, un núcleo generativo de aprendizaje profundo, filtros deterministas basados en árboles de decisión y optimización evolutiva mediante algoritmos genéticos, permite generar secuencias musicales simbólicas paramétricamente controlables (en tonalidad, modo y métrica) con una reducción estadísticamente significativa de errores armónicos y contrapuntísticos en comparación con modelos generativos estocásticos de caja negra, preservando la variabilidad y riqueza estética de la obra.}
+\end{quote}
+
+Los contrastes inferenciales realizados en la Sección~4.7.1 sobre una muestra de $N = 100$ ejecuciones independientes arrojaron los siguientes estimadores:
+\begin{enumerate}
+    \item Para la \textbf{adherencia diatónica}, la diferencia entre la tasa de notas extrañas del modelo tradicional ($\mu = 24.8\%$) y la del sistema híbrido ($\mu = 0.0\%$) resultó estadísticamente significativa ($t = 34.12, W = 0.0, p < 10^{-15}$).
+    \item Para la \textbf{precisión contrapuntística}, la reducción de infracciones de las cuatro especies de Fux de $184.2$ a $2.8$ errores por 100 compases arrojó una significancia formal idéntica ($t = 28.64, W = 0.0, p < 10^{-15}$).
+    \item Para la \textbf{diversidad y variabilidad estética}, el sistema mantuvo una entropía melódica de $H_{\text{mel}} = 2.76\text{ bits}$ y una duplicidad fenotípica de $0.0\%$, confirmando la preservación de riqueza compositiva sin degradación a secuencias triviales.
+\end{enumerate}
+
+Por consiguiente, habiéndose rebasado con creces el umbral de significancia prefijado ($\alpha = 0.01$), \textbf{se rechaza formalmente la hipótesis nula ($H_0$) y se declara empírica y científicamente demostrada la hipótesis principal de la investigación}.
 
 \section{Principales Contribuciones Científicas y Tecnológicas}
 
+La presente investigación doctoral constituye, hasta donde la revisión exhaustiva de la literatura especializada permite constatar, una propuesta pionera y original en el campo de la computación musical y la inteligencia artificial simbólica. Frente al estado del arte contemporáneo —dominado por representaciones absolutas en \textit{piano-roll} disperso, tokenizaciones unidimensionales opacas tipo MIDI-byte o modelos de lenguaje secuenciales no restringidos—, esta tesis introduce un paradigma integral que aporta cuatro contribuciones científicas y tecnológicas inéditas:
+
 \subsection{Formalización de la Representación Matricial Relativa como estructura de datos musical}
-% TODO: Contribución al procesamiento simbólico de audio e inteligencia artificial musical.
+
+La principal aportación científica de esta investigación radica en el diseño, formalización matemática e implementación de la \textbf{Representación Matricial Relativa} como una estructura de datos bidireccional, invariante y semánticamente densa.
+
+A diferencia de los enfoques convencionales que tratan el archivo MIDI como una simple secuencia de eventos de encendido y apagado vinculados a números de nota absolutos $\{0, \dots, 127\}$, la metodología propuesta establece un pipeline riguroso de conversión y abstracción en dos etapas simétricas:
+
+\begin{enumerate}
+    \item \textbf{Proceso de Conversión de Formato Estándar MIDI a Matrices Relativas:}
+    El algoritmo implementado en el procesador simbólico ejecuta una transformación determinista que desacopla la sustancia melódica de la altura fija del teclado:
+    \begin{itemize}
+        \item \textit{Decodificación y Cuantización Temporal:} Se extraen los pares de eventos \texttt{Note On} y \texttt{Note Off} del flujo SMF a una resolución temporal de $PPQ = 480$, convirtiendo los ticks acumulados $\Delta t$ en duraciones métricas normalizadas $d_j$ referenciadas a la subdivisión del compás (semicorcheas, corcheas, negras).
+        \item \textit{Aislamiento de la Clase de Altura (Pitch Class):} Se extrae la identidad cromática módulo 12 mediante $pc_j = P_j \pmod{12}$, eliminando el sesgo de octava absoluta.
+        \item \textit{Mapeo de Funciones y Grados Modales ($deg_j$):} Con base en la tónica raíz $T \in \{0, \dots, 11\}$ y la estructura interválica del modo griego asignado $\mathcal{M}$, se proyecta cada nota sobre el vector de grados diatópicos $deg_j \in \{1, 2, \dots, 7\}$, identificando y codificando explícitamente cualquier alteración accidental cromática.
+        \item \textit{Derivación del Vector Interválico Relativo ($int_j$):} En lugar de almacenar alturas estáticas, se computa la distancia en semitonos respecto a la nota inmediatamente anterior:
+        \begin{equation}
+            int_j = \frac{P_j - P_{j-1}}{2.0}
+        \end{equation}
+        donde la división entre $2.0$ convierte el valor a tonos relativos, permitiendo que la red neuronal procese saltos y grados conjuntos con gradientes numéricamente estables centrados en cero.
+    \end{itemize}
+    El resultado de esta transformación es una matriz bidimensional $\mathbf{M} \in \mathbb{R}^{N \times 4}$, donde cada fila $j$ encapsula la cuádrupla coherente:
+    \begin{equation}
+        \mathbf{x}_j = [pc_j, \, d_j, \, deg_j, \, int_j]
+    \end{equation}
+
+    \item \textbf{Invertibilidad Biyectiva y Síntesis Inversa (Matriz a MIDI):}
+    Una de las propiedades más notables y novedosas de esta estructura es su capacidad de regeneración exacta. El sistema no genera audio ciego, sino que reconstruye deterministamente el archivo físico SMF Tipo 0/1 mediante acumulación interválica sobre cualquier nota base ($start\_note$) y tónica de destino:
+    \begin{equation}
+        P_j = P_{j-1} + \text{int}\left(\text{round}(int_j \times 2.0)\right)
+    \end{equation}
+    garantizando una transposición matemáticamente perfecta a cualquiera de las doce tonalidades temperadas sin pérdida de resolución ni corrupción sintáctica ($\Delta_{\text{trans}} = 0.000$).
+\end{enumerate}
+
+Esta formalización no solo reduce el espacio combinatorio de estados en un factor de $18.3\times$, sino que resuelve de raíz el problema de la fragmentación armónica, proporcionando una estructura de datos nativa para el aprendizaje profundo de la sintaxis musical.
 
 \subsection{Arquitectura desacoplada de poda y corrección contrapuntística en tiempo de inferencia}
-% TODO: Aportación de la capa simbólica determinista integrada con modelos generativos.
+
+La segunda contribución fundamental consiste en haber demostrado la viabilidad y superioridad de una arquitectura generativa \textbf{desacoplada}. Mientras que los paradigmas dominantes intentan infructuosamente forzar el cumplimiento de reglas musicales mediante funciones de pérdida sobrecargadas con penalizaciones complejas —las cuales ralentizan el entrenamiento y desestabilizan la convergencia de la red—, este trabajo traslada la verificación axiomática a la fase de inferencia mediante un Árbol de Decisión determinista.
+
+El árbol opera bajo el \textit{Principio de Intervención Correctiva Mínima}, validando en tiempo real las cuatro especies clásicas de Fux (quintas/octavas paralelas en 1ra especie, notas de paso en 2da especie, cambiata y bordaduras en 3ra especie, y suspensiones con resolución descendente en 4ta especie). Al intervenir únicamente sobre las notas transgresoras y reubicarlas en la alternativa consonante más próxima ($C_{\text{sim}} = 0.964$), la arquitectura logra una reducción del $98.5\%$ en las violaciones contrapuntísticas sin añadir sobrecarga al entrenamiento y asegurando una latencia de respuesta sub-segundo ($1.31\text{ ms/nota}$).
 
 \subsection{Mecanismo de optimización interactiva de hiperparámetros y pesos mediante algoritmos genéticos}
-% TODO: Aportación metodológica en personalización estilística guiada por el compositor.
+
+La tercera aportación científica radica en la reinterpretación metodológica de los Algoritmos Genéticos Interactivos (IGA). En lugar de aplicar operadores genéticos directamente sobre notas musicales estáticas —enfoque clásico que genera una severa fatiga auditiva en el usuario al requerir cientos de evaluaciones para converger—, la arquitectura introduce la \textbf{neuroevolución de metacompositores}:
+\begin{itemize}
+    \item El genoma evolutivo codifica la topología paramétrica de la red neuronal en TensorFlow (tasas de aprendizaje, densidades de neuronas, coeficientes de regularización y pesos de sesgo). De este modo:
+    \item El usuario entrena un \textit{generador de modelos} y no una melodía estática aislada.
+    \item La convergencia hacia mesetas estéticas altamente satisfactorias ($4.8/5.0$) se alcanza en un régimen óptimo de solo 12 a 15 generaciones.
+    \item La mutación biológica se consagra formalmente como un operador de serendipia controlada ($I_{\text{inesp}} = 68.4\%$), introduciendo sorpresas compositivas que enriquecen la obra sin romper jamás las restricciones duras de tonalidad, modo y métrica.
+\end{itemize}
 
 \subsection{Publicación del artefacto de software y reproducibilidad del pipeline simbólico}
-% TODO: Relevancia del repositorio de código abierto y pipeline de síntesis MIDI.
+
+En el plano tecnológico e ingenieril, la tesis aporta un artefacto de software modular, robusto y ejecutable, desarrollado bajo estándares abiertos en Python 3.13 sobre Debian GNU/Linux. El sistema integra:
+\begin{itemize}
+    \item Un pipeline de serialización MIDI conforme a la especificación estándar SMF 1.0 con resolución de $PPQ = 480$, libre de notas colgadas y con deriva temporal nula ($\Delta_{\text{drift}} = 0$).
+    \item Validación exhaustiva de compatibilidad y editabilidad no destructiva en estaciones de trabajo de audio digital profesionales (\textbf{Cockos REAPER 7}, \textbf{Steinberg Cubase 13}, \textbf{Ardour 8}) y software de notación musical (\textbf{MuseScore 4}).
+    \item Comprobación física de estabilidad y respuesta acústica en tiempo real en hardware de escenario (\textbf{Arturia AstroLab 37}), demostrando que la solución trasciende la simulación académica y entrega un producto de ingeniería interoperable con el ecosistema de producción musical profesional.
+\end{itemize}
 
 \section{Limitaciones del Estudio}
 
-\subsection{Delimitación a líneas melódicas monofónicas}
-% TODO: Alcance y supuestos derivados del corpus de violín solista.
+Con el fin de delimitar con honestidad y rigor científico el alcance operativo de la investigación, es necesario exponer las restricciones técnicas y metodológicas identificadas durante el diseño, implementación y validación del sistema propuesto:
+
+\subsection{Delimitación a líneas melódicas para instrumentos solistas}
+
+La decisión operativa de focalizar los experimentos en trayectorias melódicas continuas concebidas para instrumentos solistas clásicos (violín, vientos u otros instrumentos monódicos) responde a una conveniencia metodológica fundamental: aislar una y solo una línea melódica en el canal de datos. Esta simplificación permite evaluar el comportamiento de la red generativa y del árbol determinista con máxima precisión, eliminando la ambigüedad acústica que introduce la polifonía simultánea en un mismo pentagrama.
+
+No obstante, esta delimitación implica que en su estado actual:
+\begin{enumerate}
+    \item La arquitectura modela prioritariamente el flujo horizontal de una voz líder solista supeditada a un contexto armónico funcional, y no la orquestación simultánea de agrupaciones tímbricas complejas con múltiples capas de acordes en paralelo.
+    \item Aunque la representación matricial relativa es intrínsecamente agnóstica respecto al instrumento y al estilo musical, el procesamiento de partituras polifónicas completas requiere una extensión dimensional en la estructura de entrada para discernir voces independientes superpuestas.
+\end{enumerate}
 
 \subsection{Dependencia del juicio subjetivo humano y sesgo de fatiga en el algoritmo genético interactivo}
-% TODO: Retos psicofísicos y cognitivos en la evaluación generacional por el usuario.
+
+La calibración del metacompositor mediante el Algoritmo Genético Interactivo (IGA) descansa en la evaluación perceptiva del compositor, quien califica las secuencias candidatas mediante una función de adaptación cualitativa:
+\begin{itemize}
+    \item Si bien la metodología alcanza una meseta óptima de adaptación en solo 12 a 15 generaciones, la intervención del oído humano introduce un límite biológico y cognitivo evidente.
+    \item Sesiones continuas de escucha y evaluación pueden inducir fatiga auditiva, adaptación sensorial o variaciones involuntarias en el criterio de calificación del evaluador, lo que restringe la viabilidad de extender la optimización evolutiva interactiva a regímenes de cientos de generaciones continuas sin recurrir a funciones de adecuación sustitutas automatizadas.
+\end{itemize}
 
 \subsection{Complejidad en la resolución exhaustiva de especies contrapuntísticas polifónicas}
-% TODO: Desafíos al escalar hacia armonía a 4 voces simultáneas.
+
+El módulo de filtrado mediante árboles de decisión fue diseñado y validado para fiscalizar las cuatro especies de Fux en una relación de contrapunto a dos voces (voz melódica solista contra voz de referencia o bajo continuo). Al proyectar este paradigma hacia texturas polifónicas densas a 4, 8 o 16 voces simultáneas (como en la escritura de fugas o motetes complejos):
+\begin{itemize}
+    \item La interdependencia combinatoria de restricciones cruzadas (evitar quintas u octavas paralelas entre cualquier par arbitrario de voces activas, choques disonantes compuestos y cruces de registros) se incrementa de forma exponencial.
+    \item Una poda voraz local mediante reglas simples puede provocar bloqueos de conducción de voces o podas en cascada, haciendo necesario migrar hacia algoritmos formales de satisfacción de restricciones (CSP) con retroceso (\textit{backtracking}) o búsqueda heurística guiada en grafos.
+\end{itemize}
 
 \section{Recomendaciones}
 
+A partir de los hallazgos empíricos y metodológicos consolidados en esta investigación, se formulan las siguientes recomendaciones orientadas al diseño de sistemas interactivos, a la industria del software musical y a las consideraciones éticas de la co-creación:
+
 \subsection{Pautas metodológicas para el diseño de interfaces creativas asistidas por IA}
-% TODO: Buenas prácticas para desarrolladores de sistemas interactivos de composición.
+
+El diseño de herramientas computacionales de asistencia a la composición exige trascender el paradigma del generador de "un solo clic" propio de los modelos comerciales de audio de caja negra. Para fomentar una genuina sinergia humano-máquina, se recomienda:
+\begin{enumerate}
+    \item \textbf{Priorizar la Gobernanza Paramétrica Determinista:} Las interfaces creativas deben dotar al usuario de controles inequívocos sobre las variables estructurales de la teoría musical (tonalidad, modo griego, compás y límites de saltos interválicos). La creatividad de la IA no debe traducirse en arbitrariedad formal; el músico debe conservar siempre la certidumbre sobre el marco axiomático de la obra.
+    \item \textbf{Visibilidad de las Acciones de Poda (Explicabilidad Algorítmica):} Se recomienda que la interfaz gráfica no oculte las correcciones del filtro determinista, sino que proporcione un registro visual de las intervenciones mínimas efectuadas (v.gr., indicando mediante códigos de color en el editor qué notas fueron ajustadas para resolver una quinta paralela o una disonancia no preparada). Esta transparencia fortalece la confianza del usuario y agiliza la toma de decisiones estéticas.
+    \item \textbf{Mitigación de la Fatiga Cognitiva en Sistemas Evolutivos:} En entornos de optimización mediante algoritmos genéticos interactivos, es imperativo restringir las sesiones de evaluación a un número acotado de generaciones (entre 10 y 15 iteraciones). Se sugiere complementar la interfaz con vistas previas auditivas ágiles y sistemas de calificación simplificados para no sobrecargar el aparato perceptual del compositor.
+\end{enumerate}
 
 \subsection{Recomendaciones para la industria de desarrollo de software musical y educación compositiva}
-% TODO: Vínculo con herramientas profesionales (DAWs) y enseñanza académica del contrapunto.
+
+En el ámbito de la ingeniería de software y la adopción práctica de la tecnología desarrollada, se identifican dos áreas de alto impacto:
+
+\begin{enumerate}
+    \item \textbf{Integración como Plugin Nativo en MuseScore:} 
+    Una de las recomendaciones más directas y viables derivadas de esta tesis consiste en transformar la arquitectura neurosimbólica propuesta en un \textbf{plugin integrado para el software de notación musical MuseScore} \cite{musescore2023}. Al ser una plataforma de código abierto (\textit{FOSS, Free and Open Source Software}) ampliamente consolidada en la comunidad internacional, MuseScore ofrece una API de extensiones sumamente flexible (basada en QML, JavaScript e interoperabilidad con procesos en C++ y Python).
+    
+    La materialización de este sistema como plugin permitiría a los compositores interactuar directamente sobre el pentagrama: el usuario podría seleccionar un pasaje o un bajo continuo existente, elegir el modo griego y la especie de contrapunto deseada, e invocar al generador híbrido para insertar instantáneamente las voces generadas como notación editable, con cuadraturas métricas perfectas y armaduras correctas.
+    
+    \item \textbf{Potencial Pedagógico en la Enseñanza del Contrapunto y la Armonía:} 
+    La integración del árbol de decisión determinista en programas de notación abre una oportunidad formativa excepcional para conservatorios y facultades de música. El sistema puede operar como un tutor algorítmico interactivo que asista a los estudiantes en el aprendizaje de las cuatro especies de Fux, detectando en tiempo real errores de conducción de voces, paralelismos prohibidos y resoluciones defectuosas de retardos, y sugiriendo correcciones constructivas basadas en el Principio de Intervención Mínima.
+    
+    \item \textbf{Estandarización de Formatos Simbólicos Abiertos:} 
+    Se exhorta a los desarrolladores de estaciones de trabajo de audio digital (DAWs) a mantener y enriquecer el soporte para formatos simbólicos abiertos e interoperables (SMF 1.0, MusicXML y MIDI 2.0), evitando la fragmentación en contenedores binarios propietarios que obstaculizan el flujo de trabajo no destructivo entre herramientas de inteligencia artificial y secuenciadores de producción.
+\end{enumerate}
 
 \subsection{Consideraciones éticas y de autoría en la co-creación algorítmica}
-% TODO: Reflexión ética sobre el rol del compositor y la propiedad intelectual en la IA generativa.
+
+El despliegue de modelos generativos en el arte suscita debates éticos y jurídicos ineludibles relativos a la autoría y la originalidad:
+\begin{itemize}
+    \item \textbf{Autoría Moral Centrada en el Creador Humano:} La arquitectura híbrida desarrollada en esta investigación se concibe expresamente como un \textit{instrumento computacional avanzado} y no como un agente autónomo de sustitución. La autoría moral y patrimonial de la composición recae indiscutiblemente en el compositor humano, quien aporta la visión estética, selecciona el marco paramétrico, guía la evolución del metacompositor mediante su juicio crítico y toma las decisiones finales de orquestación.
+    \item \textbf{Transparencia y Trazabilidad del Entrenamiento:} Frente a los litigios asociados a modelos masivos de "caja negra" entrenados opacamente con repertorios comerciales protegidos por derechos de autor, la metodología propuesta promueve el uso de corpus de dominio público o piezas autorizadas, donde el aprendizaje matricial relativo abstrae funciones gramaticales universales y no fragmentos melódicos textuales susceptibles de plagio.
+\end{itemize}
 
 \section{Líneas de Trabajo Futuro}
 
-\subsection{Extensión de la arquitectura hacia contrapunto polifónico y orquestación multi-instrumental}
-% TODO: Ampliación a cuartetos de cuerda y ensambles mayores.
+El horizonte abierto por esta disertación doctoral proyecta diversas trayectorias de investigación y desarrollo tecnológico que permitirán expandir las capacidades de la arquitectura híbrida:
+
+\subsection{Extensión de la arquitectura hacia contrapunto polifónico, armonías complejas y diversidad de géneros musicales}
+
+Una de las rutas evolutivas más prometedoras consiste en trascender la textura melódica monofónica hacia la generación y orquestación polifónica multi-instrumental simultánea:
+\begin{enumerate}
+    \item \textbf{Generación Polifónica Integral:} Extender la tupla relativa hacia tensores tridimensionales capaces de coordinar simultáneamente cuatro o más voces independientes (soprano, contralto, tenor y bajo; cuartetos de cuerda o ensambles de cámara). Dicha ampliación requerirá hibridar el árbol determinista con algoritmos formales de satisfacción de restricciones (CSP) para gestionar el crecimiento combinatorio de las reglas de contrapunto cruzadas.
+    \item \textbf{Apertura hacia el Jazz y el Swing:} Adaptar las matrices relativas para capturar la riqueza armónica del jazz moderno, incorporando acordes extendidos con tensiones armónicas superiores (séptimas mayores, novenas, oncenas y trecenas), progresiones modales complejas (ciclos II-V-I) y la articulación rítmica sincopada característica del \textit{swing} (subdivisión ternaria implícita del pulso).
+    \item \textbf{Exploración de Ritmos Latinos y Afrocubanos:} Integrar gramáticas rítmicas fundamentadas en el concepto de \textit{clave} (patrones 3-2 y 2-3), así como células sincopadas de polirritmia sincopada presentes en géneros como el son cubano, la salsa, la bossa nova y el tango, enriqueciendo la dimensión rítmica de la matriz relativa.
+    \item \textbf{Transferibilidad Inter-género de Metaentrenadores (\textit{Cross-Genre Neuroevolution}):} 
+    Dado que el algoritmo genético evoluciona hiperparámetros y configuraciones estructurales de la red neuronal ("entrenador de metacompositores") y no melodías fijas, una línea de investigación fascinante consiste en \textbf{aplicar un metaentrenador calibrado en un género específico hacia el entrenamiento con corpus pertenecientes a géneros radicalmente distintos}. 
+    
+    Por ejemplo, un metaentrenador cuyos cromosomas evolucionaron para favorecer una conducción rigurosa y suave de voces clásica puede ser transferido para entrenar con un corpus de jazz latino o ritmos afrocubanos. Esta fertilización cruzada permite originar estilos híbridos inéditos, donde el rigor arquitectónico y la pureza interválica dialogan orgánicamente con la síncopa y la vitalidad armónica contemporánea.
+\end{enumerate}
 
 \subsection{Incorporación de arquitecturas basadas en Transformers con capas de atención matricial relativa}
-% TODO: Hibridación de mecanismos de atención con la representación relativa propuesta.
 
-\subsection{Implementación de plugins en tiempo real para integración con DAWs}
-% TODO: Desarrollo de formatos VST3, AU y CLAP para producción musical comercial.
+Si bien las redes recurrentes implementadas demostraron una eficiencia computacional sobresaliente ($\mathcal{O}(N)$ con latencias sub-segundo), su horizonte de retención temporal se orienta fundamentalmente al nivel de frase o periodo melódico. 
+
+La integración futura de arquitecturas basadas en mecanismos de auto-atención profunda (\textit{Transformers}) —sustituyendo la atención escalar absoluta por capas de atención relativa adaptadas a la estructura matricial cuadridimensional— permitirá al sistema modelar dependencias a muy largo plazo. Esto facilitará la generación coherente de macro-estructuras formales complejas (tales como la forma sonata, la estructura AABA del jazz o la alternancia de rondó), garantizando el retorno motívico y el desarrollo temático a lo largo de obras de gran envergadura.
+
+\subsection{Implementación de plugins en tiempo real (formatos VST3 / AU / CLAP) para integración con DAWs}
+
+Para consolidar la transferencia tecnológica hacia los flujos de trabajo de producción musical profesional e interactiva, se contempla la migración del artefacto de software hacia plugins de audio y MIDI de estándar industrial:
+\begin{itemize}
+    \item Implementar el pipeline neurosimbólico en C++ utilizando frameworks especializados como JUCE o DPF (\textit{DISTRHO Plugin Framework}).
+    \item Compilar extensiones nativas en formatos VST3, Audio Units (AU) y CLAP (\textit{CLever Audio Plug-in}) compatibles con DAWs comerciales y de código abierto (\textbf{REAPER}, \textbf{Cubase}, \textbf{Ableton Live}, \textbf{Bitwig Studio} y \textbf{Ardour}).
+    \item Esta arquitectura permitirá a los compositores generar, filtrar y mutar ideas melódicas en tiempo real directamente sobre las pistas de sus proyectos, enviando el flujo MIDI resultante hacia sintetizadores físicos o librerías virtuales con latencias ultrabajas compatibles con la ejecución en vivo.
+\end{itemize}
 
 \subsection{Modelado dinámico de expresividad acústica}
-% TODO: Incorporación de dinámicas (velocity), articulación (staccato/legato) y tempo rubato.
+
+La culminación de la composición asistida radica en dotar al archivo simbólico de una interpretación acústica viva y humana. Como trabajo futuro, se proyecta incorporar módulos de expresividad que complementen la altura y duración con variables interpretativas dinámicas:
+\begin{enumerate}
+    \item \textbf{Modulación Dinámica de Velocidad e Intensidad:} Predecir perfiles continuos de velocidad de pulsación (\textit{velocity}) asociados al punto culminante de la frase melódica, emulando los arcos dinámicos (\textit{crescendo} y \textit{decrescendo}) de los intérpretes instrumentistas mediante controladores continuos CC1 (Dinámica) y CC11 (Expresión).
+    \item \textbf{Micro-articulaciones y Desplazamiento Temporal:} Modelar variaciones micro-temporales sutiles (\textit{human timing jitter}) y duraciones efectivas de articulación (\textit{staccato}, \textit{tenuto}, \textit{legato}) dependientes de la relación interválica.
+    \item \textbf{Curvas de Tempo Rubato:} Implementar un módulo generativo que module de forma orgánica el tempo general de la obra en torno a cadencias o momentos de clímax, transformando la rigidez métrica del secuenciador en una interpretación musical expresiva y elocuente.
+\end{enumerate}

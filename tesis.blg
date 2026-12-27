@@ -7,45 +7,45 @@ Warning--can't use both volume and number fields in dong2018musegan
 Warning--empty publisher in molnar2020interpretable
 Warning--empty journal in papadopoulos1999ai
 Warning--empty journal in lippit2021computational
-You've used 117 entries,
+You've used 121 entries,
             1791 wiz_defined-function locations,
-            994 strings with 18097 characters,
-and the built_in function-call counts, 22275 in all, are:
-= -- 1975
-> -- 821
+            1014 strings with 18871 characters,
+and the built_in function-call counts, 22857 in all, are:
+= -- 2028
+> -- 841
 < -- 10
-+ -- 330
-- -- 213
-* -- 1131
-:= -- 3505
-add.period$ -- 354
-call.type$ -- 117
-change.case$ -- 74
++ -- 339
+- -- 218
+* -- 1140
+:= -- 3598
+add.period$ -- 369
+call.type$ -- 121
+change.case$ -- 77
 chr.to.int$ -- 0
-cite$ -- 121
-duplicate$ -- 1172
-empty$ -- 2466
-format.name$ -- 213
-if$ -- 5082
+cite$ -- 125
+duplicate$ -- 1197
+empty$ -- 2539
+format.name$ -- 218
+if$ -- 5221
 int.to.chr$ -- 0
-int.to.str$ -- 117
-missing$ -- 146
-newline$ -- 588
-num.names$ -- 125
-pop$ -- 526
+int.to.str$ -- 121
+missing$ -- 148
+newline$ -- 611
+num.names$ -- 129
+pop$ -- 550
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 0
-skip$ -- 417
+skip$ -- 426
 stack$ -- 0
 substring$ -- 1005
-swap$ -- 194
+swap$ -- 198
 text.length$ -- 10
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 0
 warning$ -- 4
-while$ -- 212
-width$ -- 120
-write$ -- 1226
+while$ -- 216
+width$ -- 124
+write$ -- 1273
 (There were 4 warnings)

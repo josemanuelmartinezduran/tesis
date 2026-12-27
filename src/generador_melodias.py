@@ -34,38 +34,81 @@ NUM_FEATURES = 4    # [PitchClass, Duration, ScaleDegree, Interval]
 DEFAULT_EPOCHS = 35
 DEFAULT_BATCH_SIZE = 16
 
-def load_midi_dataset(folder_path=None):
+def load_midi_dataset(folder_path=None, selected_files=None, callback=None, verbose=True):
     """
-    Carga todos los archivos MIDI de la carpeta especificada y los convierte
-    a matrices relativas de 4 columnas.
+    Carga archivos MIDI de la carpeta especificada y los convierte a matrices
+    relativas de 4 columnas [PitchClass, Duration, ScaleDegree, Interval].
+    
+    Parámetros:
+      folder_path: Directorio con los archivos MIDI (por defecto 'src/datos_entrada/').
+      selected_files: Lista de nombres de archivos a incluir. Si es None o 'all', incluye
+                      TODOS los archivos MIDI disponibles en la carpeta.
+      callback: Función opcional callback(mensaje) para reportar avance en GUI o CLI.
+      verbose: Si True, imprime mensajes informativos en consola.
     """
     if folder_path is None:
         folder_path = os.path.join(SRC_DIR, 'datos_entrada')
         
-    print(f"Cargando dataset desde la carpeta: {folder_path}...")
-    data_matrices = []
-    
     if not os.path.exists(folder_path):
         os.makedirs(folder_path, exist_ok=True)
-        # Si la carpeta está vacía, poblamos con corales de Bach
         gestor_dataset.poblar_dataset_bach(30)
         
-    files = [f for f in os.listdir(folder_path) if f.lower().endswith(('.mid', '.midi'))]
-    if len(files) == 0:
-        print("Carpeta vacía. Descargando automáticamente corales de Bach...")
+    all_files = [f for f in os.listdir(folder_path) if f.lower().endswith(('.mid', '.midi'))]
+    all_files.sort()
+    
+    if len(all_files) == 0:
+        if verbose:
+            print("Carpeta vacía. Descargando automáticamente corales de Bach...")
         gestor_dataset.poblar_dataset_bach(30)
-        files = [f for f in os.listdir(folder_path) if f.lower().endswith(('.mid', '.midi'))]
+        all_files = [f for f in os.listdir(folder_path) if f.lower().endswith(('.mid', '.midi'))]
+        all_files.sort()
 
-    for filename in sorted(files):
+    # Filtrar según selected_files si se especifica
+    if selected_files is not None and selected_files != 'all':
+        if isinstance(selected_files, str):
+            selected_set = {os.path.basename(selected_files)}
+        else:
+            selected_set = {os.path.basename(f) for f in selected_files}
+        target_files = [f for f in all_files if f in selected_set]
+    else:
+        target_files = all_files
+
+    msg_init = f"Cargando dataset: {len(target_files)} piezas seleccionadas de {len(all_files)} disponibles en {folder_path}..."
+    if verbose:
+        print(msg_init)
+    if callback:
+        callback(msg_init)
+
+    data_matrices = []
+    total_notes = 0
+
+    for idx, filename in enumerate(target_files):
         filepath = os.path.join(folder_path, filename)
         try:
             matrix = midi_processor.midi_to_matrix(filepath)
             if len(matrix) > SEQ_LENGTH:
                 data_matrices.append(matrix)
+                total_notes += len(matrix)
+                msg_p = f"  [{idx+1}/{len(target_files)}] '{filename}': {len(matrix)} notas convertidas a matriz relativa [PC, Dur, Grado, Int]"
+                if verbose:
+                    print(msg_p)
+                if callback and (idx < 5 or idx % 5 == 0 or idx == len(target_files) - 1):
+                    callback(msg_p)
+            else:
+                if verbose:
+                    print(f"  Aviso: '{filename}' contiene menos de {SEQ_LENGTH+1} notas; omitida.")
         except Exception as e:
-            print(f"  Aviso: No se pudo procesar '{filename}': {e}")
+            msg_err = f"  Aviso: No se pudo procesar '{filename}': {e}"
+            if verbose:
+                print(msg_err)
+            if callback:
+                callback(msg_err)
             
-    print(f"Total de piezas cargadas exitosamente: {len(data_matrices)}")
+    summary_msg = f"Conversión concluida: {len(data_matrices)} piezas procesadas ({total_notes} eventos en matrices relativas)."
+    if verbose:
+        print(summary_msg)
+    if callback:
+        callback(summary_msg)
     return data_matrices
 
 def prepare_sequences(matrices, seq_length=SEQ_LENGTH):
@@ -107,23 +150,41 @@ def build_model(input_shape=(SEQ_LENGTH, NUM_FEATURES), structure=None):
             ]
     return network_builder.build_dynamic_model(input_shape, structure, output_dim=NUM_FEATURES)
 
-def load_or_train_model(force_retrain=False, epochs=DEFAULT_EPOCHS, batch_size=DEFAULT_BATCH_SIZE, callback=None):
+def save_tensorflow_model(model, filepath):
+    """
+    Guarda el modelo entrenado en un archivo nativo de TensorFlow/Keras (.keras o .h5).
+    Garantiza la persistencia completa de arquitectura, pesos entrenados y estado del optimizador.
+    """
+    try:
+        os.makedirs(os.path.dirname(os.path.abspath(filepath)), exist_ok=True)
+        if not filepath.lower().endswith(('.keras', '.h5', '.tf')):
+            filepath += '.keras'
+        model.save(filepath)
+        print(f"[TensorFlow] Modelo guardado exitosamente en: {filepath}")
+        return filepath
+    except Exception as e:
+        print(f"Error al guardar modelo de TensorFlow en '{filepath}': {e}")
+        raise e
+
+def load_or_train_model(force_retrain=False, epochs=DEFAULT_EPOCHS, batch_size=DEFAULT_BATCH_SIZE,
+                        callback=None, selected_files=None, save_path=DEFAULT_MODEL_PATH):
     """
     Carga el modelo guardado si existe; de lo contrario (o si force_retrain=True),
-    entrena un nuevo modelo con el dataset ampliado y lo guarda.
+    entrena un nuevo modelo con el dataset y lo guarda.
     """
-    if not force_retrain and os.path.exists(DEFAULT_MODEL_PATH):
+    if not force_retrain and os.path.exists(save_path):
         try:
-            print(f"Cargando modelo neuronal existente desde: {DEFAULT_MODEL_PATH}")
-            model = tf.keras.models.load_model(DEFAULT_MODEL_PATH)
+            print(f"Cargando modelo neuronal existente desde: {save_path}")
+            model = tf.keras.models.load_model(save_path)
             if callback:
-                callback(f"Modelo cargado desde {os.path.basename(DEFAULT_MODEL_PATH)}")
+                callback(f"Modelo cargado desde {os.path.basename(save_path)}")
             return model
         except Exception as e:
             print(f"No se pudo cargar el modelo guardado ({e}). Re-entrenando...")
 
     # Entrenar modelo
-    return train_model(epochs=epochs, batch_size=batch_size, save_path=DEFAULT_MODEL_PATH, callback=callback)
+    return train_model(epochs=epochs, batch_size=batch_size, save_path=save_path,
+                       callback=callback, selected_files=selected_files)
 
 class TrainingProgressCallback(tf.keras.callbacks.Callback):
     """Callback para reportar progreso de entrenamiento tanto en CLI como en GUI."""
@@ -143,18 +204,26 @@ class TrainingProgressCallback(tf.keras.callbacks.Callback):
             self.external_callback(epoch + 1, self.total_epochs, loss, val_loss)
 
 def train_model(epochs=DEFAULT_EPOCHS, batch_size=DEFAULT_BATCH_SIZE, structure=None,
-                save_path=DEFAULT_MODEL_PATH, callback=None, learning_rate=0.001):
+                save_path=DEFAULT_MODEL_PATH, callback=None, learning_rate=0.001,
+                selected_files=None, log_callback=None):
     """
-    Entrena el núcleo generativo sobre el dataset completo de entrada.
+    Entrena el núcleo generativo sobre las piezas seleccionadas (o todas las de la carpeta).
+    Convierte cada pieza a matriz relativa de 4 características.
     """
     # 1. Obtener y preparar datos
-    matrices = load_midi_dataset()
+    matrices = load_midi_dataset(selected_files=selected_files, callback=log_callback, verbose=True)
+    if len(matrices) == 0:
+        raise ValueError("No se encontraron secuencias suficientes para entrenar.")
+
     X, y = prepare_sequences(matrices, SEQ_LENGTH)
     
     if len(X) == 0:
         raise ValueError("No se encontraron secuencias suficientes para entrenar.")
         
-    print(f"Dataset de entrenamiento preparado: X={X.shape}, y={y.shape}")
+    msg_prep = f"Dataset de entrenamiento preparado: X={X.shape}, y={y.shape} (ventanas de {SEQ_LENGTH} notas relativas)"
+    print(msg_prep)
+    if log_callback:
+        log_callback(msg_prep)
 
     # 2. Construir red
     model = build_model((SEQ_LENGTH, NUM_FEATURES), structure=structure)
@@ -168,7 +237,11 @@ def train_model(epochs=DEFAULT_EPOCHS, batch_size=DEFAULT_BATCH_SIZE, structure=
     ]
 
     # 4. Ajustar modelo
-    print(f"Entrenando modelo por {epochs} épocas...")
+    msg_start = f"Entrenando modelo con TensorFlow por {epochs} épocas (Batch={batch_size})..."
+    print(msg_start)
+    if log_callback:
+        log_callback(msg_start)
+
     model.fit(
         X, y,
         epochs=epochs,
@@ -179,11 +252,8 @@ def train_model(epochs=DEFAULT_EPOCHS, batch_size=DEFAULT_BATCH_SIZE, structure=
     )
 
     # 5. Guardar modelo entrenado
-    try:
-        model.save(save_path)
-        print(f"Modelo guardado exitosamente en: {save_path}")
-    except Exception as e:
-        print(f"Aviso al guardar modelo: {e}")
+    if save_path:
+        save_tensorflow_model(model, save_path)
 
     return model
 
@@ -210,7 +280,7 @@ def finetune_model_on_melody(model, preferred_melody, epochs=15, learning_rate=0
 
     if save_path:
         try:
-            model.save(save_path)
+            save_tensorflow_model(model, save_path)
             print(f"[Feedback] Modelo reentrenado y guardado en: {save_path}")
         except Exception as e:
             print(f"Aviso al guardar: {e}")
@@ -269,21 +339,24 @@ def generate_candidate_population(model, num_candidates=6, length=16, base_seed=
     return candidates
 
 def full_pipeline_generation(tonic=1, greek_mode=2, max_skips=2, max_leaps=1,
-                             max_non_diatonic=1, length=16, start_note=60,
+                             max_non_diatonic=0, length=16, start_note=60,
+                             species_mode=decision_tree_filter.ESPECIE_COMPLETA,
+                             cantus_firmus=None,
                              output_raw="melodia_generada_ia_cruda.mid",
                              output_filtered="melodia_generada_ia_filtrada.mid",
+                             output_cf="bajo_cantus_firmus.mid",
                              model=None):
     """
     Ejecuta el pipeline completo de inferencia:
-    Red Neuronal -> Melodía Cruda -> Filtro Árbol de Decisión -> Melodía Filtrada -> Archivos MIDI.
+    Red Neuronal -> Melodía Cruda -> Filtro Árbol de Decisión de Fux (4 Especies) -> Melodía Filtrada -> Archivos MIDI.
     """
     if model is None:
         model = load_or_train_model()
 
-    # Generar
+    # Generar melodía cruda
     raw_matrix = generate_melody(model, length=length)
 
-    # Filtrar
+    # Filtrar mediante Árbol de Decisión y Contrapunto de 4 Especies
     filtered_matrix = decision_tree_filter.apply_decision_tree_filter(
         raw_matrix,
         tonic=tonic,
@@ -291,12 +364,33 @@ def full_pipeline_generation(tonic=1, greek_mode=2, max_skips=2, max_leaps=1,
         max_skips=max_skips,
         max_leaps=max_leaps,
         max_non_diatonic=max_non_diatonic,
-        start_note=start_note
+        start_note=start_note,
+        species_mode=species_mode,
+        cantus_firmus=cantus_firmus
     )
 
     # Exportar MIDIs
     midi_processor.matrix_to_midi(raw_matrix, output_raw, start_note=start_note)
     midi_processor.matrix_to_midi(filtered_matrix, output_filtered, start_note=start_note)
+
+    # Exportar Cantus Firmus si corresponde
+    if output_cf:
+        if cantus_firmus is None:
+            cf_pitches = decision_tree_filter.generar_bajo_funcional(len(raw_matrix), tonic=tonic, greek_mode=greek_mode, octave=3)
+        elif isinstance(cantus_firmus, str) and os.path.exists(cantus_firmus):
+            cf_pitches = decision_tree_filter.cargar_cantus_firmus_midi(cantus_firmus, target_length=len(raw_matrix))
+            if cf_pitches is None:
+                cf_pitches = decision_tree_filter.generar_bajo_funcional(len(raw_matrix), tonic=tonic, greek_mode=greek_mode, octave=3)
+        else:
+            cf_pitches = np.array(cantus_firmus, dtype=np.int32)
+        mid_cf = mido.MidiFile()
+        track = mido.MidiTrack()
+        mid_cf.tracks.append(track)
+        mid_cf.ticks_per_beat = 480
+        for p in cf_pitches:
+            track.append(mido.Message('note_on', note=int(p), velocity=70, time=0))
+            track.append(mido.Message('note_off', note=int(p), velocity=70, time=480 * 2))
+        mid_cf.save(output_cf)
 
     return raw_matrix, filtered_matrix
 
@@ -311,6 +405,9 @@ def main():
     parser.add_argument('--max-leaps', type=int, default=1, help='Máximo de saltos amplios')
     parser.add_argument('--max-non-diatonic', type=int, default=1, help='Máximo de notas no diatónicas')
     parser.add_argument('--length', type=int, default=16, help='Longitud de la melodía generada (número de notas)')
+    parser.add_argument('--all-midis', action='store_true', help='Entrenar con todos los archivos MIDI de la carpeta de datos')
+    parser.add_argument('--midis', nargs='+', default=None, help='Lista de nombres de archivos MIDI específicos para entrenar')
+    parser.add_argument('--save-model', default=DEFAULT_MODEL_PATH, help='Ruta para guardar el modelo entrenado de TensorFlow (.keras o .h5)')
     parser.add_argument('--output-raw', default='melodia_generada_ia_cruda.mid', help='Ruta para MIDI crudo')
     parser.add_argument('--output-filtered', default='melodia_generada_ia_filtrada.mid', help='Ruta para MIDI filtrado')
 
@@ -320,11 +417,21 @@ def main():
     print(" SISTEMA HÍBRIDO DE COMPOSICIÓN - NÚCLEO GENERATIVO IA ")
     print("=" * 65)
 
-    if args.train:
-        print(f"\n[Fase de Entrenamiento] Iniciando con dataset ampliado ({args.epochs} épocas)...")
-        model = train_model(epochs=args.epochs, batch_size=args.batch_size)
+    if args.train or args.all_midis or args.midis:
+        selected_files = args.midis if args.midis else None
+        print(f"\n[Fase de Entrenamiento] Iniciando entrenamiento con TensorFlow ({args.epochs} épocas)...")
+        if selected_files:
+            print(f"  Piezas seleccionadas ({len(selected_files)}): {selected_files}")
+        else:
+            print(f"  Procesando TODOS los archivos MIDI de 'src/datos_entrada/'...")
+        model = train_model(
+            epochs=args.epochs,
+            batch_size=args.batch_size,
+            save_path=args.save_model,
+            selected_files=selected_files
+        )
     else:
-        model = load_or_train_model(epochs=args.epochs, batch_size=args.batch_size)
+        model = load_or_train_model(epochs=args.epochs, batch_size=args.batch_size, save_path=args.save_model)
 
     print(f"\n[Fase de Generación] Parámetros: Tónica={args.tonic}, Modo={args.mode}")
     raw_mat, filt_mat = full_pipeline_generation(
